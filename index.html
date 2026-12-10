@@ -65,7 +65,7 @@
       --kibl-text: #0F172A;
       --kibl-subtext: #475569;
       --kibl-glass: rgba(255, 255, 255, 0.92);
-      --kibl-hero-grad: linear-gradient(135deg, #FFFFFF 0%, #EFF5FC 55%, #E4ECF7 100%);
+      --kibl-hero-grad: linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 100%);
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -77,7 +77,7 @@
         --kibl-text: #F3F4F6;
         --kibl-subtext: #9CA3AF;
         --kibl-glass: rgba(11, 13, 16, 0.94);
-        --kibl-hero-grad: linear-gradient(135deg, #181D27 0%, #13171F 55%, #0E1117 100%);
+        --kibl-hero-grad: linear-gradient(180deg, #161A22 0%, #101319 100%);
       }
     }
 
@@ -198,7 +198,6 @@
       -webkit-backdrop-filter: blur(14px);
     }
 
-    /* 벤토 글래스모피즘 리더 카드 */
     .bento-glass-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(241, 245, 249, 0.55) 100%);
       backdrop-filter: blur(12px);
@@ -214,7 +213,6 @@
       }
     }
 
-    /* 탭 전환 및 카드 등장 슬라이드업 모션 */
     @keyframes fadeSlideUp {
       0% { opacity: 0; transform: translateY(10px); }
       100% { opacity: 1; transform: translateY(0); }
@@ -223,7 +221,6 @@
       animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* 플레이오프 커트라인 구분선 */
     .po-cutline-row td {
       border-bottom: 2px dashed rgba(212, 175, 55, 0.55) !important;
     }
@@ -307,7 +304,6 @@
       mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
     }
 
-    /* 양팀 컬러 충돌(VS) 듀얼 레이저 테두리 */
     @property --laser-angle {
       syntax: '<angle>';
       initial-value: 0deg;
@@ -469,7 +465,6 @@
   <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-2.5 sm:px-4 pt-3.5 space-y-5">
     <!-- ==================== TAB 1: 홈 / 순위표 (Standings) ==================== -->
     <section id="view-standings" class="view-section space-y-4">
-      <!-- 1. 내 소속팀 즐겨찾기(MY TEAM) 선택 바 -->
       <div class="bg-kibl-card border border-kibl-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-sm shrink-0">⭐</span>
@@ -482,21 +477,21 @@
         <span id="myTeamStatusHint" class="text-[10px] sm:text-[11px] text-gray-400 truncate">선택 시 우리 팀 경기·순위 자동 강조</span>
       </div>
 
-      <!-- 2. 다음 예정 경기 카드 -->
+      <!-- 다음 예정 경기 카드 -->
       <div class="laser-card-shell gold-glow">
         <div class="laser-card-beam-fallback" aria-hidden="true"></div>
         <div class="laser-card-inner p-5 sm:p-6 min-h-[215px] sm:min-h-[240px] flex flex-col justify-between">
           <!-- 은은한 아이스하키 페이스오프 서클 & 블루라인 기하학 배경 -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.06] dark:opacity-[0.08]" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <line x1="300" y1="0" x2="300" y2="260" stroke="#F43F5E" stroke-width="4" stroke-dasharray="10 6" />
-            <line x1="165" y1="0" x2="165" y2="260" stroke="#38BDF8" stroke-width="3" />
-            <line x1="435" y1="0" x2="435" y2="260" stroke="#38BDF8" stroke-width="3" />
-            <circle cx="300" cy="130" r="64" fill="none" stroke="#38BDF8" stroke-width="2.5" />
-            <circle cx="300" cy="130" r="6" fill="#F43F5E" />
-            <circle cx="95" cy="65" r="34" fill="none" stroke="#F43F5E" stroke-width="2" />
-            <circle cx="95" cy="195" r="34" fill="none" stroke="#F43F5E" stroke-width="2" />
-            <circle cx="505" cy="65" r="34" fill="none" stroke="#F43F5E" stroke-width="2" />
-            <circle cx="505" cy="195" r="34" fill="none" stroke="#F43F5E" stroke-width="2" />
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.045] dark:opacity-[0.06]" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <line x1="300" y1="0" x2="300" y2="260" stroke="#F43F5E" stroke-width="3.5" stroke-dasharray="10 6" />
+            <line x1="165" y1="0" x2="165" y2="260" stroke="#94A3B8" stroke-width="2.5" />
+            <line x1="435" y1="0" x2="435" y2="260" stroke="#94A3B8" stroke-width="2.5" />
+            <circle cx="300" cy="130" r="64" fill="none" stroke="#94A3B8" stroke-width="2" />
+            <circle cx="300" cy="130" r="5.5" fill="#F43F5E" />
+            <circle cx="95" cy="65" r="34" fill="none" stroke="#F43F5E" stroke-width="1.8" />
+            <circle cx="95" cy="195" r="34" fill="none" stroke="#F43F5E" stroke-width="1.8" />
+            <circle cx="505" cy="65" r="34" fill="none" stroke="#F43F5E" stroke-width="1.8" />
+            <circle cx="505" cy="195" r="34" fill="none" stroke="#F43F5E" stroke-width="1.8" />
           </svg>
 
           <div class="relative z-10 flex items-center justify-between gap-2 mb-3">
@@ -510,7 +505,7 @@
         </div>
       </div>
 
-      <!-- 3. 팀 순위표 헤더 -->
+      <!-- 팀 순위표 헤더 -->
       <div class="flex flex-wrap items-end justify-between gap-2 pt-1">
         <div>
           <h2 class="text-lg sm:text-xl font-black text-white">제12회 비어리그 팀 순위표</h2>
@@ -518,7 +513,7 @@
         </div>
       </div>
 
-      <!-- 4. 팀 순위표 테이블 (4위 PO 커트라인) -->
+      <!-- 팀 순위표 테이블 -->
       <div class="bg-kibl-card border border-kibl-border rounded-3xl overflow-hidden shadow-xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse table-fixed sm:table-auto">
@@ -546,11 +541,11 @@
         </div>
       </div>
 
-      <!-- 3. 벤토 글래스 기록 선두 요약 카드 렌더링 (포인트 · 골왕 · 세이브율 각 1~3위) -->
+      <!-- 기록 선두 TOP 3 요약 -->
       <div class="bg-kibl-card border border-kibl-border rounded-3xl p-4 sm:p-5 flex flex-col justify-between shadow-lg">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[11px] font-extrabold tracking-wider uppercase text-sky-400">
-            🔥 LEAGUE LEADERS · 기록 선두 (TOP 3)
+            🔥 LEAGUE LEADERS · 기록 선두 TOP 3
           </span>
           <button type="button" onclick="switchTab('players')" class="text-xs text-gray-400 hover:text-kibl-gold font-bold">전체 기록 →</button>
         </div>
@@ -569,7 +564,6 @@
         </button>
       </div>
 
-      <!-- 예정 일정 / 종료 결과 토글 -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 bg-kibl-card border border-kibl-border p-1.5 rounded-2xl w-fit">
           <button type="button" onclick="setMatchStatusFilter('UPCOMING')" data-mfilter="UPCOMING" class="mfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition">예정 일정</button>
@@ -577,9 +571,7 @@
         </div>
       </div>
 
-      <!-- 구단별 일정 필터 칩 바 -->
       <div id="scheduleTeamFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-
       <div id="scheduleCardsList" class="space-y-3"></div>
     </section>
 
@@ -588,14 +580,14 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg sm:text-xl font-black text-white">개인 기록 리더보드</h2>
-          <p class="text-xs text-gray-400 mt-0.5">경기 결과 입력 기록 자동 합산 및 골리 승수·GAA·세이브율 공식 집계</p>
+          <p class="text-xs text-gray-400 mt-0.5">종료 경기 결과 입력 기록 자동 합산 및 골리 승수·GAA·세이브율 공식 집계</p>
         </div>
-        <button type="button" onclick="openPlayerModal()" class="admin-only hidden bg-kibl-gold hover:bg-kibl-goldLight text-black font-black text-xs px-4 py-2.5 rounded-xl transition shadow-lg">
-          + 선수 기록 추가
+        <button type="button" onclick="switchTab('manage-players')" class="admin-only hidden bg-kibl-gold hover:bg-kibl-goldLight text-black font-black text-xs px-4 py-2.5 rounded-xl transition shadow-lg">
+          🎽 선수등록 관리 →
         </button>
       </div>
 
-      <!-- 스케이터 테이블 + 포인트(P) / 득점(G) / 어시스트(A) 정렬 토글 -->
+      <!-- 스케이터 테이블 -->
       <div class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-extrabold text-kibl-gold flex items-center gap-1.5">
@@ -619,7 +611,7 @@
                   <th class="py-3 px-1.5 sm:px-2.5 text-center text-emerald-400">G</th>
                   <th class="py-3 px-1.5 sm:px-2.5 text-center text-sky-400">A</th>
                   <th class="py-3 px-2 sm:px-3 text-center text-kibl-gold bg-kibl-gold/10">P</th>
-                  <th class="admin-only hidden py-3 pr-3 pl-1 text-center">관리</th>
+                  <th class="admin-only hidden py-3 pr-3 pl-1 text-center">기록관리</th>
                 </tr>
               </thead>
               <tbody id="skatersTableBody" class="divide-y divide-kibl-border/70 text-xs sm:text-sm"></tbody>
@@ -645,7 +637,7 @@
                   <th class="py-3 px-1 sm:px-2 text-center text-emerald-400">승</th>
                   <th class="py-3 px-1 sm:px-2 text-center text-amber-400">GAA</th>
                   <th class="py-3 pr-3 pl-2 text-center text-sky-400 bg-sky-500/10">SV%</th>
-                  <th class="admin-only hidden py-3 pr-3 pl-1 text-center">관리</th>
+                  <th class="admin-only hidden py-3 pr-3 pl-1 text-center">기록관리</th>
                 </tr>
               </thead>
               <tbody id="goaliesTableBody" class="divide-y divide-kibl-border/70 text-xs sm:text-sm"></tbody>
@@ -689,27 +681,32 @@
           <h2 class="text-lg sm:text-xl font-black text-white">🎽 공식 선수 로스터 등록 및 영구 관리</h2>
           <p class="text-xs text-gray-400 mt-0.5">이곳에 등록된 선수는 <strong>선수등록 탭에서만 영구 삭제</strong>할 수 있습니다. (일정/결과·개인기록 삭제 시 해당 기록만 초기화)</p>
         </div>
-        <button type="button" onclick="openPlayerModal()" class="bg-kibl-gold hover:bg-kibl-goldLight text-black font-black text-xs px-4 py-2.5 rounded-xl transition shadow-lg">
-          + 신규 선수 등록
-        </button>
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button type="button" onclick="askResetAllPlayerStats()" class="bg-rose-500/15 hover:bg-rose-500 hover:text-white border border-rose-500/45 text-rose-400 font-black text-xs px-3.5 py-2.5 rounded-xl transition">
+            🔄 전체 선수 기록 초기화
+          </button>
+          <button type="button" onclick="openPlayerModal()" class="bg-kibl-gold hover:bg-kibl-goldLight text-black font-black text-xs px-4 py-2.5 rounded-xl transition shadow-lg">
+            + 신규 선수 등록
+          </button>
+        </div>
       </div>
 
       <!-- 구단별 필터 바 -->
       <div id="managePlayersTeamFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- 전체 등록 로스터 테이블 -->
+      <!-- 등록 선수 전체 로스터 테이블 -->
       <div class="bg-kibl-card border border-kibl-border rounded-3xl overflow-hidden shadow-xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-kibl-elevated border-b border-kibl-border text-[10px] sm:text-[11px] font-extrabold uppercase text-gray-400 whitespace-nowrap">
-                <th class="py-3 pl-3 pr-1 text-center w-12">등번호</th>
+                <th class="py-3 pl-3 pr-1.5 text-center w-14">등번호</th>
                 <th class="py-3 px-2.5">선수명</th>
                 <th class="py-3 px-2.5">소속 구단</th>
                 <th class="py-3 px-2 text-center">포지션</th>
-                <th class="py-3 px-2 text-center">출전(자동)</th>
-                <th class="py-3 px-2 text-center">현재 시즌 기록</th>
-                <th class="py-3 pr-3 pl-1 text-center">관리 (영구삭제)</th>
+                <th class="py-3 px-2 text-center">출전</th>
+                <th class="py-3 px-2.5">현재 집계 기록</th>
+                <th class="py-3 pr-3 pl-2 text-center">영구 관리</th>
               </tr>
             </thead>
             <tbody id="managePlayersTableBody" class="divide-y divide-kibl-border/70 text-xs sm:text-sm"></tbody>
@@ -727,7 +724,7 @@
         </div>
       </div>
 
-      <!-- 리그 공식 로고 설정 (Admin Only) -->
+      <!-- 리그 공식 로고 설정 -->
       <div class="bg-kibl-card border border-kibl-gold/40 rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="text-xs font-extrabold text-kibl-gold flex items-center gap-1.5">
@@ -741,7 +738,7 @@
           </div>
           <div class="flex-1 w-full space-y-2">
             <p class="text-[11px] text-gray-400 leading-relaxed">
-              원본 비율(<code class="text-kibl-gold">object-contain</code>) 그대로 찌그러짐 없이 표시됩니다. 카카오톡 링크 공유 썸네일은 GitHub 저장소의 <code class="text-kibl-gold">logo.png</code> 파일을 사용합니다.
+              원본 비율(<code class="text-kibl-gold">object-contain</code>) 그대로 찌그러짐 없이 표시됩니다.
             </p>
             <div class="flex flex-wrap items-center gap-2">
               <label class="px-3.5 py-2 rounded-xl bg-kibl-gold hover:bg-kibl-goldLight text-black font-black text-xs cursor-pointer transition shadow-sm">
@@ -790,8 +787,8 @@
   </main>
 
   <!-- ==================== 하단 고정 내비게이션 바 ==================== -->
-  <nav class="bottom-nav-bar fixed bottom-0 inset-x-0 z-40 glass-bar border-t border-kibl-border px-2 pt-1.5 shadow-[0_-8px_24px_-6px_rgba(0,0,0,0.12)]">
-    <div id="mobileNavGrid" class="max-w-4xl mx-auto grid grid-cols-5 gap-1">
+  <nav class="bottom-nav-bar fixed bottom-0 inset-x-0 z-40 glass-bar border-t border-kibl-border px-1.5 sm:px-2 pt-1.5 shadow-[0_-8px_24px_-6px_rgba(0,0,0,0.12)]">
+    <div id="mobileNavGrid" class="max-w-4xl mx-auto grid grid-cols-5 gap-1 sm:gap-1.5">
       <button type="button" onclick="switchTab('standings')" data-tab="standings" class="mob-tab relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold transition-all duration-200">
         <span class="nav-icon text-base sm:text-lg mb-0.5 transition-transform duration-200">🏆</span>
         <span>순위표</span>
@@ -934,25 +931,23 @@
               </div>
             </div>
 
-            <!-- 출전 골리 선택 (승수·GP·GAA 자동 연동) -->
+            <!-- 출전 골리 선택 및 삭제 -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label class="text-[10px] font-bold text-kibl-gold">🥅 HOME 출전 골리</label>
-                  <button type="button" onclick="clearMatchGoalie('HOME')" class="text-[10px] text-rose-400 hover:underline font-bold">삭제</button>
+                  <button type="button" id="clearHomeGoalieBtn" onclick="clearMatchGoalie('HOME')" class="hidden text-[10px] text-rose-400 hover:underline font-extrabold">삭제</button>
                 </div>
-                <select id="mHomeGoalie" class="w-full bg-kibl-card border border-kibl-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
-                  <option value="">자동 / 선택 안함</option>
+                <select id="mHomeGoalie" onchange="updateGoalieClearButtons()" class="w-full bg-kibl-card border border-kibl-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
                   <option value="NONE">출전 골리 없음 (삭제)</option>
                 </select>
               </div>
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label class="text-[10px] font-bold text-sky-400">🥅 AWAY 출전 골리</label>
-                  <button type="button" onclick="clearMatchGoalie('AWAY')" class="text-[10px] text-rose-400 hover:underline font-bold">삭제</button>
+                  <button type="button" id="clearAwayGoalieBtn" onclick="clearMatchGoalie('AWAY')" class="hidden text-[10px] text-rose-400 hover:underline font-extrabold">삭제</button>
                 </div>
-                <select id="mAwayGoalie" class="w-full bg-kibl-card border border-kibl-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
-                  <option value="">자동 / 선택 안함</option>
+                <select id="mAwayGoalie" onchange="updateGoalieClearButtons()" class="w-full bg-kibl-card border border-kibl-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
                   <option value="NONE">출전 골리 없음 (삭제)</option>
                 </select>
               </div>
@@ -971,15 +966,15 @@
               </select>
             </div>
 
-            <!-- 득점(G) & 어시스트(A) 입력 영역 -->
+            <!-- 득점(G) & 어시스트(A) 입력 및 삭제 영역 -->
             <div class="pt-3 border-t border-kibl-border/80 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <div class="text-xs font-black text-kibl-gold">🏒 득점 및 어시스트 기록</div>
-                  <div class="text-[10px] text-gray-400">이 경기의 기록만 삭제되며 선수등록 명단은 보존됩니다.</div>
+                  <div class="text-[10px] text-gray-400">등록된 구단 선수를 선택하여 골·어시스트를 입력합니다.</div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="clearAllMatchGoalRows()" class="px-2 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 hover:text-white border border-rose-500/40 text-rose-400 font-bold text-[11px] transition">
+                  <button type="button" onclick="clearAllMatchGoalRows()" class="px-2 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 hover:text-white border border-rose-500/40 text-rose-400 font-black text-[11px] transition">
                     전체 초기화
                   </button>
                   <button type="button" onclick="addMatchGoalRow()" class="px-2.5 py-1.5 rounded-xl bg-kibl-gold/20 hover:bg-kibl-gold hover:text-black border border-kibl-gold/50 text-kibl-gold font-black text-[11px] transition">
@@ -1000,11 +995,11 @@
     </div>
   </div>
 
-  <!-- ==================== 모달 3: 선수 기록 추가 / 수정 ==================== -->
+  <!-- ==================== 모달 3: 선수 등록 / 수정 (기본 로스터 정보 전용) ==================== -->
   <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="bg-kibl-card border border-kibl-border rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-kibl-border pb-3">
-        <h3 id="playerModalTitle" class="font-black text-base text-white">선수 기록 등록 / 수정</h3>
+        <h3 id="playerModalTitle" class="font-black text-base text-white">선수 등록 / 수정</h3>
         <button type="button" onclick="closeModal('playerModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
       </div>
 
@@ -1034,21 +1029,20 @@
           </select>
         </div>
 
-        <div id="skaterFields" class="bg-kibl-bg/70 border border-kibl-border rounded-2xl px-3.5 py-2.5">
-          <p class="text-[11px] text-gray-400 leading-relaxed">
-            ※ 스케이터는 <strong>등번호·이름·소속 구단</strong>만 등록됩니다.<br/>
-            ※ <strong>골(G) 및 어시스트(A)</strong>는 <span class="text-kibl-gold font-bold">[일정/결과 → 종료 결과 → 수정]</span>에서 등록된 선수를 불러와 입력할 수 있습니다.
-          </p>
+        <div id="skaterAutoInfoBox" class="bg-kibl-bg/80 border border-kibl-border rounded-2xl p-3 text-[11px] text-gray-300 space-y-1">
+          <div class="font-bold text-kibl-gold">🏒 기록 자동 연동 안내</div>
+          <p>• 출전 경기수(GP)는 소속 구단의 종료 경기(FINAL) 카운터로 자동 반영됩니다.</p>
+          <p>• 골(G)·어시스트(A)는 <strong>[일정/결과 → 종료 결과 수정]</strong>에서 등록된 선수를 선택해 기록합니다.</p>
         </div>
 
         <div id="goalieFields" class="hidden space-y-1.5">
           <div class="grid grid-cols-3 gap-2.5">
             <div>
-              <label class="block text-xs font-bold text-emerald-400 mb-1">승수 (W) · 자동연산</label>
+              <label class="block text-xs font-bold text-emerald-400 mb-1">승수 (W) · 자동</label>
               <input type="number" id="pWins" min="0" value="0" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm text-white" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-amber-400 mb-1">GAA · 자동연산</label>
+              <label class="block text-xs font-bold text-amber-400 mb-1">GAA · 자동</label>
               <input type="number" id="pGaa" step="0.01" min="0" placeholder="예: 2.45" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm text-white" />
             </div>
             <div>
@@ -1067,17 +1061,30 @@
     </div>
   </div>
 
-  <!-- ==================== 모달 4: 삭제 확인 모달 ==================== -->
+  <!-- ==================== 모달 3-2: 선수 상세 프로필 팝업 ==================== -->
+  <div id="playerDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-kibl-card border border-kibl-gold/45 rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-kibl-border pb-3">
+        <span class="text-xs font-black tracking-wider uppercase text-kibl-gold flex items-center gap-1.5">
+          <span>🏒</span> PLAYER PROFILE · 선수 상세 기록
+        </span>
+        <button type="button" onclick="closeModal('playerDetailModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
+      </div>
+      <div id="playerDetailModalBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 4: 삭제 / 초기화 확인 모달 ==================== -->
   <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-kibl-card border border-rose-500/40 rounded-3xl w-full max-w-sm p-6 shadow-2xl space-y-4 text-center">
       <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-2xl mx-auto">🗑️</div>
       <div class="space-y-1">
         <h3 id="deleteConfirmTitle" class="font-black text-base text-white">정말 삭제하시겠습니까?</h3>
-        <p id="deleteTargetLabel" class="text-xs text-gray-400">선택한 항목을 영구 삭제합니다.</p>
+        <p id="deleteTargetLabel" class="text-xs text-gray-400 leading-relaxed">선택한 항목을 삭제합니다.</p>
       </div>
       <div class="flex gap-2 pt-2">
         <button type="button" onclick="closeModal('deleteConfirmModal')" class="flex-1 py-2.5 rounded-xl bg-kibl-elevated text-gray-300 font-bold text-sm">취소</button>
-        <button type="button" id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-sm">삭제 실행</button>
+        <button type="button" id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-sm">확인 실행</button>
       </div>
     </div>
   </div>
@@ -1154,22 +1161,6 @@
         </div>
       </div>
       <button type="button" onclick="closeModal('pwaInstallModal')" class="w-full py-2.5 rounded-2xl bg-kibl-gold text-black font-black text-xs">확인</button>
-    </div>
-  </div>
-
-  <!-- ==================== 모달 8: 선수 상세 프로필 & 경기별 활약 로그 팝업 ==================== -->
-  <div id="playerDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-kibl-card border border-kibl-gold/40 rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[90vh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-kibl-border pb-3 shrink-0">
-        <span class="text-[11px] font-extrabold tracking-wider uppercase text-kibl-gold flex items-center gap-1.5">
-          <span>🏒</span> PLAYER PROFILE · 선수 상세 기록
-        </span>
-        <button type="button" onclick="closeModal('playerDetailModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
-      </div>
-      <div id="playerDetailBody" class="overflow-y-auto space-y-4 flex-1 pr-0.5"></div>
-      <div class="pt-2 border-t border-kibl-border shrink-0">
-        <button type="button" onclick="closeModal('playerDetailModal')" class="w-full py-2.5 rounded-2xl bg-kibl-elevated hover:bg-gray-700 text-gray-200 font-black text-xs transition">닫기</button>
-      </div>
     </div>
   </div>
 
@@ -1332,7 +1323,7 @@
     let matchStatusFilter = 'UPCOMING';
     let skaterSortBy = 'P';
     let managePlayersTeamFilter = 'ALL';
-    const expandedRosterTeams = new Set();
+    const expandedTeamRosters = {};
 
     /* ==================== 전광판 숫자 카운트업 유틸 ==================== */
     function animateCountUpElements(rootEl = document) {
@@ -1382,12 +1373,8 @@
       const targetDt = parseKstMatchDateTime(dateStr, timeStr);
       const hoursUntil = targetDt ? (targetDt.getTime() - Date.now()) / (1000 * 60 * 60) : diffDays * 24;
 
-      if (diffDays === 0) {
-        return { diffDays: 0, isToday: true, label: 'TODAY', hoursUntil };
-      }
-      if (diffDays > 0) {
-        return { diffDays, isToday: false, label: `D-${diffDays}`, hoursUntil };
-      }
+      if (diffDays === 0) return { diffDays: 0, isToday: true, label: 'TODAY', hoursUntil };
+      if (diffDays > 0) return { diffDays, isToday: false, label: `D-${diffDays}`, hoursUntil };
       return { diffDays, isToday: false, label: `D+${Math.abs(diffDays)}`, hoursUntil };
     }
 
@@ -1467,7 +1454,7 @@
       const dObj = parseKstMatchDateTime(m.date, m.time);
       const dayLabel = dObj ? ` (${days[dObj.getUTCDay()]})` : '';
       const text = [
-        `[제12회 KIBL 비어리그 경기 안내]`,
+        `[제12회 KIBL 비어리그 경기 일정]`,
         `📅 일시: ${m.date}${dayLabel} ${m.time} 페이스오프`,
         `🏒 매치: ${m.home} (HOME) vs ${m.away} (AWAY)`,
         `📍 장소: ${m.rink}`
@@ -1481,7 +1468,7 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('📋 경기일정이 복사되었습니다! 단체방에 붙여넣기 하세요.');
+        showToast('📋 경기일정이 복사되었습니다! 카톡방에 붙여넣기 하세요.');
       } catch (e) {
         showToast('⚠️ 복사에 실패했습니다.');
       }
@@ -1774,90 +1761,7 @@
       return [];
     }
 
-    /* ==================== 개인 기록 등록 선수 → 각 팀 종료 경기(FINAL) 자동 반영 매핑 ==================== */
-    function buildDerivedMatchDetailsMap() {
-      const derivedMap = {};
-      const finalMatchesAsc = matches
-        .filter(m => m.status === 'FINAL')
-        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-
-      finalMatchesAsc.forEach(m => {
-        derivedMap[m.id] = {
-          goals: normalizeMatchGoals(m.goals).map(gl => ({ ...gl })),
-          homeGoalieId: m.homeGoalieId || '',
-          awayGoalieId: m.awayGoalieId || '',
-          manualGoalsLocked: Boolean(m.manualGoalsLocked)
-        };
-      });
-
-      const autoRecorded = computeMatchAutoStats();
-
-      players.filter(p => p.pos !== 'G' && !p.hideFromLeaderboard).forEach(p => {
-        const teamName = p.team;
-        const playerName = (p.name || '').trim();
-        if (!teamName || !playerName) return;
-
-        const key = `${teamName}__${playerName}`;
-        const alreadyInMatch = autoRecorded[key] || { g: 0, a: 0 };
-        const totalG = (Number(p.g) || 0) + alreadyInMatch.g;
-        const totalA = (Number(p.a) || 0) + alreadyInMatch.a;
-        let remG = Math.max(0, totalG - alreadyInMatch.g);
-        let remA = Math.max(0, totalA - alreadyInMatch.a);
-        if (remG === 0 && remA === 0) return;
-
-        const teamFinals = finalMatchesAsc.filter(m => !m.manualGoalsLocked && (m.home === teamName || m.away === teamName));
-        if (!teamFinals.length) return;
-
-        let idxCursor = 0;
-        while (remG > 0) {
-          const targetM = teamFinals[idxCursor % teamFinals.length];
-          const entry = derivedMap[targetM.id];
-          const emptySlot = entry.goals.find(gl => (gl.team || targetM.home) === teamName && !(gl.scorer || '').trim());
-          if (emptySlot) {
-            emptySlot.scorer = playerName;
-          } else {
-            entry.goals.push({ period: '1P', time: '', team: teamName, scorer: playerName, assist1: '', assist2: '' });
-          }
-          remG -= 1;
-          idxCursor += 1;
-        }
-
-        idxCursor = 0;
-        while (remA > 0) {
-          const targetM = teamFinals[idxCursor % teamFinals.length];
-          const entry = derivedMap[targetM.id];
-          const slotA1 = entry.goals.find(gl => (gl.team || targetM.home) === teamName && !(gl.assist1 || '').trim() && (gl.scorer || '').trim() !== playerName && (gl.assist2 || '').trim() !== playerName);
-          const slotA2 = entry.goals.find(gl => (gl.team || targetM.home) === teamName && !(gl.assist2 || '').trim() && (gl.scorer || '').trim() !== playerName && (gl.assist1 || '').trim() !== playerName);
-          if (slotA1) {
-            slotA1.assist1 = playerName;
-          } else if (slotA2) {
-            slotA2.assist2 = playerName;
-          } else {
-            entry.goals.push({ period: '1P', time: '', team: teamName, scorer: '', assist1: playerName, assist2: '' });
-          }
-          remA -= 1;
-          idxCursor += 1;
-        }
-      });
-
-      players.filter(p => p.pos === 'G' && !p.hideFromLeaderboard).forEach(g => {
-        const teamName = g.team;
-        if (!teamName) return;
-        const teamFinals = finalMatchesAsc.filter(m => m.home === teamName || m.away === teamName);
-        teamFinals.forEach(m => {
-          const entry = derivedMap[m.id];
-          if (m.home === teamName && !entry.homeGoalieId && m.homeGoalieId !== 'NONE') {
-            entry.homeGoalieId = g.id;
-          } else if (m.away === teamName && !entry.awayGoalieId && m.awayGoalieId !== 'NONE') {
-            entry.awayGoalieId = g.id;
-          }
-        });
-      });
-
-      return derivedMap;
-    }
-
-    /* ==================== 구단별 종료 경기(FINAL) 수 및 전적 자동 계산 ==================== */
+    /* ==================== 구단별 종료 경기(FINAL) 수 및 전적 계산 ==================== */
     function getTeamFinishedMatchCount(teamName) {
       if (!teamName) return 0;
       return matches.filter(m => m.status === 'FINAL' && (m.home === teamName || m.away === teamName)).length;
@@ -1865,10 +1769,10 @@
 
     function getTeamFinishedStats(teamName) {
       if (!teamName) return { gp: 0, wins: 0, ga: 0, gaa: 0 };
-      const finished = matches.filter(m => m.status === 'FINAL' && (m.home === teamName || m.away === teamName));
+      const teamFinals = matches.filter(m => m.status === 'FINAL' && (m.home === teamName || m.away === teamName));
       let wins = 0;
       let ga = 0;
-      finished.forEach(m => {
+      teamFinals.forEach(m => {
         const isHome = m.home === teamName;
         const hs = Number(m.homeScore) || 0;
         const as = Number(m.awayScore) || 0;
@@ -1878,9 +1782,133 @@
         if (won) wins += 1;
         ga += isHome ? as : hs;
       });
-      const gp = finished.length;
+      const gp = teamFinals.length;
       const gaa = gp > 0 ? Number((ga / gp).toFixed(2)) : 0;
       return { gp, wins, ga, gaa };
+    }
+
+    /* ==================== 개인 기록 등록 선수 → 각 팀 종료 경기(FINAL) 자동 배분 ==================== */
+    function getAutoSyncedMatchData() {
+      const resultMap = {};
+      const finalMatches = matches
+        .filter(m => m.status === 'FINAL')
+        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+      finalMatches.forEach(m => {
+        resultMap[m.id] = {
+          goals: normalizeMatchGoals(m.goals),
+          homeGoalie: m.homeGoalieId === 'NONE'
+            ? null
+            : (m.homeGoalieId ? players.find(p => p.id === m.homeGoalieId) : null),
+          awayGoalie: m.awayGoalieId === 'NONE'
+            ? null
+            : (m.awayGoalieId ? players.find(p => p.id === m.awayGoalieId) : null)
+        };
+      });
+
+      teams.forEach(t => {
+        const teamName = t.name;
+        const teamFinals = finalMatches.filter(m => m.home === teamName || m.away === teamName);
+        if (!teamFinals.length) return;
+
+        const teamGoalies = players.filter(p => p.pos === 'G' && p.team === teamName && !p.hideFromLeaderboard && !p.statsResetApplied);
+        if (teamGoalies.length) {
+          const primaryGoalie = [...teamGoalies].sort((a, b) => (b.svPct || 0) - (a.svPct || 0))[0];
+          teamFinals.forEach(m => {
+            if (m.home === teamName && m.homeGoalieId !== 'NONE' && !resultMap[m.id].homeGoalie) {
+              resultMap[m.id].homeGoalie = primaryGoalie;
+            }
+            if (m.away === teamName && m.awayGoalieId !== 'NONE' && !resultMap[m.id].awayGoalie) {
+              resultMap[m.id].awayGoalie = primaryGoalie;
+            }
+          });
+        }
+
+        const teamSkaters = players.filter(p => p.pos !== 'G' && p.team === teamName && !p.hideFromLeaderboard && !p.statsResetApplied);
+        const goalPool = [];
+        const assistPool = [];
+        teamSkaters.forEach(p => {
+          const cleanName = (p.name || '').trim();
+          if (!cleanName) return;
+          for (let i = 0; i < (Number(p.g) || 0); i++) goalPool.push(cleanName);
+          for (let i = 0; i < (Number(p.a) || 0); i++) assistPool.push(cleanName);
+        });
+
+        let gIdx = 0;
+        let aIdx = 0;
+        teamFinals.forEach(m => {
+          if (m.manualGoalsLocked) return;
+
+          const existingTeamGoals = resultMap[m.id].goals.filter(gl => (gl.team || m.home) === teamName);
+          if (existingTeamGoals.length > 0) return;
+
+          const teamScore = Math.max(0, Number(m.home === teamName ? m.homeScore : m.awayScore) || 0);
+          const generatedRows = [];
+
+          for (let s = 0; s < teamScore; s++) {
+            if (gIdx >= goalPool.length) break;
+            const scorer = goalPool[gIdx++];
+            let assist1 = '';
+            let assist2 = '';
+
+            if (aIdx < assistPool.length) {
+              if (assistPool[aIdx] !== scorer) {
+                assist1 = assistPool[aIdx++];
+              } else {
+                const swapIdx = assistPool.findIndex((nm, idx) => idx > aIdx && nm !== scorer);
+                if (swapIdx > -1) {
+                  assist1 = assistPool[swapIdx];
+                  assistPool.splice(swapIdx, 1);
+                }
+              }
+            }
+            if (assist1 && aIdx < assistPool.length) {
+              if (assistPool[aIdx] !== scorer && assistPool[aIdx] !== assist1) {
+                assist2 = assistPool[aIdx++];
+              } else {
+                const swapIdx2 = assistPool.findIndex((nm, idx) => idx > aIdx && nm !== scorer && nm !== assist1);
+                if (swapIdx2 > -1) {
+                  assist2 = assistPool[swapIdx2];
+                  assistPool.splice(swapIdx2, 1);
+                }
+              }
+            }
+
+            generatedRows.push({
+              period: s === 0 ? '1P' : s === 1 ? '2P' : '3P',
+              time: '',
+              team: teamName,
+              scorer,
+              assist1,
+              assist2
+            });
+          }
+
+          while (aIdx < assistPool.length) {
+            const aName = assistPool[aIdx++];
+            const targetRow = generatedRows.find(r => (!r.assist1 && r.scorer !== aName) || (!r.assist2 && r.scorer !== aName && r.assist1 !== aName));
+            if (targetRow) {
+              if (!targetRow.assist1) targetRow.assist1 = aName;
+              else targetRow.assist2 = aName;
+            } else {
+              generatedRows.push({
+                period: '1P',
+                time: '',
+                team: teamName,
+                scorer: '',
+                assist1: aName,
+                assist2: ''
+              });
+            }
+          }
+
+          if (generatedRows.length) {
+            resultMap[m.id].goals.push(...generatedRows);
+          }
+        });
+      });
+
+      return resultMap;
     }
 
     function computeMatchAutoStats() {
@@ -1905,11 +1933,10 @@
       return map;
     }
 
-    /* ==================== 골리 출전·승수·실점 자동 집계 ==================== */
     function computeGoalieAutoStats() {
       const map = {};
       const bumpGoalie = (goalieId, won, goalsAgainst) => {
-        if (!goalieId) return;
+        if (!goalieId || goalieId === 'NONE') return;
         if (!map[goalieId]) map[goalieId] = { gp: 0, wins: 0, ga: 0 };
         map[goalieId].gp += 1;
         if (won) map[goalieId].wins += 1;
@@ -1933,12 +1960,12 @@
       const autoMap = computeGoalieAutoStats();
       return players.filter(p => p.pos === 'G').map(g => {
         const auto = autoMap[g.id] || { gp: 0, wins: 0, ga: 0 };
-        const teamStats = getTeamFinishedStats(g.team);
+        const teamStats = g.statsResetApplied ? { gp: 0, wins: 0, ga: 0, gaa: 0 } : getTeamFinishedStats(g.team);
         const baseWins = Number(g.wins) || 0;
         const baseGaa = Number(g.gaa) || 0;
 
-        const totalGp = Math.max(teamStats.gp, auto.gp);
-        const totalWins = g.hideFromLeaderboard
+        const totalGp = g.statsResetApplied ? auto.gp : Math.max(teamStats.gp, auto.gp);
+        const totalWins = (g.hideFromLeaderboard || g.statsResetApplied)
           ? auto.wins
           : (auto.gp > 0 ? (baseWins + auto.wins) : Math.max(baseWins, teamStats.wins));
         const totalGa = auto.gp > 0 ? auto.ga : (teamStats.gp > 0 && baseGaa === 0 ? teamStats.ga : (totalGp * baseGaa));
@@ -1964,7 +1991,7 @@
         const key = `${p.team}__${(p.name || '').trim()}`;
         seenKeys.add(key);
         const auto = autoMap[key] || { g: 0, a: 0 };
-        const teamFinishedGp = getTeamFinishedMatchCount(p.team);
+        const teamFinishedGp = p.statsResetApplied ? 0 : getTeamFinishedMatchCount(p.team);
         const baseG = Number(p.g) || 0;
         const baseA = Number(p.a) || 0;
         const totalG = baseG + auto.g;
@@ -2010,204 +2037,243 @@
       const clean = (playerName || '').trim();
       if (!clean) return '';
       const found = players.find(p => p.team === teamName && (p.name || '').trim() === clean);
-      const label = (found && found.number !== undefined && found.number !== null && found.number !== '')
-        ? `#${found.number} ${clean}`
-        : clean;
-      const safeTeam = (teamName || '').replace(/'/g, "\\'");
-      const safeName = clean.replace(/'/g, "\\'");
-      return `<button type="button" onclick="event.stopPropagation(); openPlayerDetail('${safeTeam}', '${safeName}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer text-inherit font-inherit">${label}</button>`;
+      if (found && found.number !== undefined && found.number !== null && found.number !== '') {
+        return `#${found.number} ${clean}`;
+      }
+      return clean;
     }
 
-    window.openPlayerDetail = function (teamName, playerName) {
+    function renderClickablePlayerLabel(teamName, playerName, textClass = 'text-xs sm:text-sm font-extrabold text-white') {
+      const clean = (playerName || '').trim();
+      if (!clean) return '';
+      const label = formatPlayerBadgeName(teamName, clean);
+      const safeTeam = teamName.replace(/'/g, "\\'");
+      const safeName = clean.replace(/'/g, "\\'");
+      return `<button type="button" onclick="event.stopPropagation(); openPlayerDetailModal('${safeTeam}', '${safeName}')" class="${textClass} hover:text-kibl-gold underline decoration-dotted decoration-white/25 underline-offset-2 transition text-left cursor-pointer">${label}</button>`;
+    }
+
+    window.openPlayerDetailModal = function (teamName, playerName, playerId = null) {
       const cleanName = (playerName || '').trim();
-      if (!cleanName) return;
+      let foundPlayer = playerId ? players.find(p => p.id === playerId) : null;
+      if (!foundPlayer) {
+        foundPlayer = players.find(p => p.team === teamName && (p.name || '').trim() === cleanName);
+      }
 
-      const allSkaters = getComputedSkaters().sort((a, b) => b.totalP - a.totalP || b.totalG - a.totalG);
-      const allGoalies = getComputedGoalies().sort((a, b) => (b.svPct || 0) - (a.svPct || 0));
+      const isGoalie = foundPlayer && foundPlayer.pos === 'G';
+      const activeTeam = foundPlayer ? foundPlayer.team : teamName;
+      const activeName = foundPlayer ? (foundPlayer.name || '').trim() : cleanName;
+      const numberBadge = (foundPlayer && foundPlayer.number !== undefined && foundPlayer.number !== '' && foundPlayer.number !== null)
+        ? `<span class="px-2 py-0.5 rounded-lg bg-kibl-gold/20 border border-kibl-gold/50 text-kibl-gold font-display font-black text-xs">#${foundPlayer.number}</span>`
+        : '';
 
-      const goalieObj = allGoalies.find(g => g.team === teamName && (g.name || '').trim() === cleanName)
-        || allGoalies.find(g => (g.name || '').trim() === cleanName);
-      const skaterObj = allSkaters.find(s => s.team === teamName && (s.name || '').trim() === cleanName)
-        || allSkaters.find(s => (s.name || '').trim() === cleanName);
-      const basePlayer = players.find(p => p.team === teamName && (p.name || '').trim() === cleanName)
-        || players.find(p => (p.name || '').trim() === cleanName);
-
-      const activeTeam = (goalieObj || skaterObj || basePlayer)?.team || teamName;
-      const playerNum = (goalieObj || skaterObj || basePlayer)?.number;
-      const isGoalie = Boolean(goalieObj && (!skaterObj || basePlayer?.pos === 'G'));
-
-      const body = document.getElementById('playerDetailBody');
-      if (!body) return;
-
-      const derivedMap = buildDerivedMatchDetailsMap();
+      const syncedMap = getAutoSyncedMatchData();
       const teamFinals = matches
         .filter(m => m.status === 'FINAL' && (m.home === activeTeam || m.away === activeTeam))
         .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
 
-      let rankBadge = '';
-      let statsGridHtml = '';
-      let gameLogsHtml = '';
+      const body = document.getElementById('playerDetailModalBody');
+      if (!body) return;
 
-      if (isGoalie && goalieObj) {
-        const svRank = allGoalies.findIndex(g => g.id === goalieObj.id) + 1;
-        rankBadge = svRank > 0 ? `<span class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 font-display font-black text-[11px]">세이브율 ${svRank}위</span>` : '';
+      if (isGoalie) {
+        const computedGoalies = getComputedGoalies().sort((a, b) => (b.svPct || 0) - (a.svPct || 0));
+        const rankIdx = computedGoalies.findIndex(x => x.id === foundPlayer.id);
+        const gStat = rankIdx > -1 ? computedGoalies[rankIdx] : {
+          totalGp: getTeamFinishedMatchCount(activeTeam),
+          totalWins: Number(foundPlayer.wins) || 0,
+          computedGaa: Number(foundPlayer.gaa) || 0,
+          svPct: Number(foundPlayer.svPct) || 0
+        };
+        const rankBadge = rankIdx > -1 ? `<span class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 font-display font-black text-xs">세이브율 ${rankIdx + 1}위</span>` : '';
 
-        statsGridHtml = `
+        const goalieLogs = teamFinals.filter(m => {
+          const s = syncedMap[m.id];
+          if (!s) return false;
+          return (m.home === activeTeam && s.homeGoalie?.id === foundPlayer.id)
+              || (m.away === activeTeam && s.awayGoalie?.id === foundPlayer.id);
+        });
+
+        body.innerHTML = `
+          <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${renderTeamLogo(activeTeam, 'w-14 h-14')}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${numberBadge}
+                  <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-400 font-black text-[11px]">GOALIE</span>
+                  ${rankBadge}
+                </div>
+                <div class="font-black text-xl text-white mt-1 truncate">${activeName}</div>
+                <div onclick="closeModal('playerDetailModal'); openTeamDetail('${activeTeam}')" role="button" class="text-xs font-bold text-gray-400 hover:text-kibl-gold cursor-pointer mt-0.5">
+                  🛡️ ${activeTeam} 구단 상세보기 →
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="grid grid-cols-4 gap-2 text-center">
             <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2.5">
-              <div class="text-[10px] font-bold text-gray-400">출전</div>
-              <div class="font-display font-black text-lg text-white mt-0.5">${goalieObj.totalGp}</div>
+              <div class="text-[10px] font-bold text-gray-400">경기 (GP)</div>
+              <div class="font-display font-black text-lg text-white mt-0.5">${gStat.totalGp}</div>
             </div>
             <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2.5">
-              <div class="text-[10px] font-bold text-emerald-400">승수</div>
-              <div class="font-display font-black text-lg text-emerald-400 mt-0.5">${goalieObj.totalWins}</div>
+              <div class="text-[10px] font-bold text-emerald-400">승수 (W)</div>
+              <div class="font-display font-black text-lg text-emerald-400 mt-0.5">${gStat.totalWins}</div>
             </div>
             <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2.5">
-              <div class="text-[10px] font-bold text-amber-400">GAA</div>
-              <div class="font-display font-black text-lg text-amber-400 mt-0.5">${goalieObj.computedGaa.toFixed(2)}</div>
+              <div class="text-[10px] font-bold text-amber-400">평균실점</div>
+              <div class="font-display font-black text-lg text-amber-400 mt-0.5">${gStat.computedGaa.toFixed(2)}</div>
             </div>
-            <div class="bg-kibl-bg border border-sky-500/30 rounded-2xl p-2.5">
-              <div class="text-[10px] font-bold text-sky-400">SV%</div>
-              <div class="font-display font-black text-lg text-sky-400 mt-0.5">${Number(goalieObj.svPct || 0).toFixed(1)}%</div>
+            <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2.5">
+              <div class="text-[10px] font-bold text-sky-400">세이브율</div>
+              <div class="font-display font-black text-lg text-sky-400 mt-0.5">${Number(gStat.svPct || 0).toFixed(1)}%</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-black text-sky-400 flex items-center justify-between">
+              <span>🥅 출전 경기 로그 (${goalieLogs.length}경기)</span>
+              <span class="text-[10px] text-gray-400">터치 시 해당 경기 일정으로 이동</span>
+            </div>
+            <div class="space-y-1.5">
+              ${goalieLogs.length ? goalieLogs.map(m => {
+                const isHome = m.home === activeTeam;
+                const opp = isHome ? m.away : m.home;
+                const mySc = Number(isHome ? m.homeScore : m.awayScore) || 0;
+                const oppSc = Number(isHome ? m.awayScore : m.homeScore) || 0;
+                const isTie = mySc === oppSc;
+                const won = mySc > oppSc || (isTie && ((isHome && m.shootoutWinner !== 'AWAY') || (!isHome && m.shootoutWinner === 'AWAY')));
+                return `
+                  <div onclick="closeModal('playerDetailModal'); goToScheduleMatch('${m.id}', 'FINAL')" role="button"
+                    class="bg-kibl-bg hover:bg-kibl-elevated border border-kibl-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${won ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${won ? '승리' : '패배'}</span>
+                      <div class="min-w-0">
+                        <div class="font-bold text-xs text-white truncate">vs ${opp}</div>
+                        <div class="text-[10px] text-gray-400">${m.date} · 실점 ${oppSc}골</div>
+                      </div>
+                    </div>
+                    <div class="font-display font-black text-sm text-white shrink-0">${mySc} : ${oppSc}</div>
+                  </div>
+                `;
+              }).join('') : `<div class="bg-kibl-bg border border-kibl-border rounded-2xl p-4 text-center text-xs text-gray-500">기록된 출전 경기 로그가 없습니다.</div>`}
             </div>
           </div>
         `;
-
-        const goalieLogs = teamFinals.map(m => {
-          const derived = derivedMap[m.id] || {};
-          const isHome = m.home === activeTeam;
-          const played = (isHome && derived.homeGoalieId === goalieObj.id) || (!isHome && derived.awayGoalieId === goalieObj.id);
-          if (!played) return '';
-          const opp = isHome ? m.away : m.home;
-          const mySc = isHome ? Number(m.homeScore) : Number(m.awayScore);
-          const oppSc = isHome ? Number(m.awayScore) : Number(m.homeScore);
-          const isTie = mySc === oppSc;
-          const won = mySc > oppSc || (isTie && ((isHome && m.shootoutWinner !== 'AWAY') || (!isHome && m.shootoutWinner === 'AWAY')));
-          return `
-            <div onclick="closeModal('playerDetailModal'); goToMatchScheduleDetail('${m.id}', 'FINAL')" role="button"
-              class="bg-kibl-bg hover:bg-kibl-elevated/70 border border-kibl-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition">
-              <div class="min-w-0">
-                <div class="text-xs font-black text-white truncate">vs ${opp} <span class="text-[10px] text-gray-400">(${m.date})</span></div>
-                <div class="text-[11px] text-gray-400 mt-0.5">스코어 ${mySc}:${oppSc} · 실점 ${oppSc}골</div>
-              </div>
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-black shrink-0 ${won ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">
-                ${won ? '승리 (W)' : '패배'}
-              </span>
-            </div>
-          `;
-        }).filter(Boolean);
-
-        gameLogsHtml = goalieLogs.length
-          ? goalieLogs.join('')
-          : `<div class="text-center py-4 text-xs text-gray-500 bg-kibl-bg/60 rounded-2xl border border-kibl-border">기록된 출전 경기 로그가 없습니다.</div>`;
       } else {
-        const sObj = skaterObj || { gp: getTeamFinishedMatchCount(activeTeam), totalG: 0, totalA: 0, totalP: 0 };
-        const ptsRank = allSkaters.findIndex(s => s.team === activeTeam && (s.name || '').trim() === cleanName) + 1;
-        const ppg = sObj.gp > 0 ? (sObj.totalP / sObj.gp).toFixed(2) : '0.00';
-        rankBadge = (ptsRank > 0 && sObj.totalP > 0) ? `<span class="px-2 py-0.5 rounded-lg bg-kibl-gold/20 text-kibl-gold font-display font-black text-[11px]">포인트 ${ptsRank}위</span>` : '';
+        const computedSkaters = getComputedSkaters().sort((a, b) => b.totalP - a.totalP || b.totalG - a.totalG);
+        const rankIdx = computedSkaters.findIndex(x => x.team === activeTeam && (x.name || '').trim() === activeName);
+        const sStat = rankIdx > -1 ? computedSkaters[rankIdx] : {
+          gp: getTeamFinishedMatchCount(activeTeam),
+          totalG: 0,
+          totalA: 0,
+          totalP: 0
+        };
+        const ppg = sStat.gp > 0 ? (sStat.totalP / sStat.gp).toFixed(2) : '0.00';
+        const rankBadge = (rankIdx > -1 && sStat.totalP > 0)
+          ? `<span class="px-2 py-0.5 rounded-lg bg-kibl-gold/20 text-kibl-gold font-display font-black text-xs">포인트 ${rankIdx + 1}위</span>`
+          : '';
 
-        statsGridHtml = `
+        const skaterLogs = [];
+        teamFinals.forEach(m => {
+          const s = syncedMap[m.id];
+          const goals = s ? s.goals : normalizeMatchGoals(m.goals);
+          let matchG = 0;
+          let matchA = 0;
+          const details = [];
+          goals.forEach(gl => {
+            if ((gl.team || m.home) !== activeTeam) return;
+            const pTag = [gl.period, gl.time].filter(Boolean).join(' ');
+            if ((gl.scorer || '').trim() === activeName) {
+              matchG += 1;
+              details.push(`${pTag ? pTag + ' ' : ''}득점(G)`);
+            }
+            if ((gl.assist1 || '').trim() === activeName || (gl.assist2 || '').trim() === activeName) {
+              matchA += 1;
+              details.push(`${pTag ? pTag + ' ' : ''}어시스트(A)`);
+            }
+          });
+          if (matchG > 0 || matchA > 0) {
+            const isHome = m.home === activeTeam;
+            const opp = isHome ? m.away : m.home;
+            skaterLogs.push({
+              matchId: m.id,
+              date: m.date,
+              opp,
+              score: `${isHome ? m.homeScore : m.awayScore} : ${isHome ? m.awayScore : m.homeScore}`,
+              matchG,
+              matchA,
+              details
+            });
+          }
+        });
+
+        body.innerHTML = `
+          <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${renderTeamLogo(activeTeam, 'w-14 h-14')}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${numberBadge}
+                  <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 font-black text-[11px]">SKATER</span>
+                  ${rankBadge}
+                </div>
+                <div class="font-black text-xl text-white mt-1 truncate">${activeName}</div>
+                <div onclick="closeModal('playerDetailModal'); openTeamDetail('${activeTeam}')" role="button" class="text-xs font-bold text-gray-400 hover:text-kibl-gold cursor-pointer mt-0.5">
+                  🛡️ ${activeTeam} 구단 상세보기 →
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="grid grid-cols-5 gap-1.5 text-center">
             <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2">
               <div class="text-[10px] font-bold text-gray-400">경기</div>
-              <div class="font-display font-black text-base text-white mt-0.5">${sObj.gp}</div>
+              <div class="font-display font-black text-base sm:text-lg text-white mt-0.5">${sStat.gp}</div>
             </div>
             <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2">
-              <div class="text-[10px] font-bold text-emerald-400">골(G)</div>
-              <div class="font-display font-black text-base text-emerald-400 mt-0.5">${sObj.totalG}</div>
+              <div class="text-[10px] font-bold text-emerald-400">골 (G)</div>
+              <div class="font-display font-black text-base sm:text-lg text-emerald-400 mt-0.5">${sStat.totalG}</div>
             </div>
             <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2">
-              <div class="text-[10px] font-bold text-sky-400">어시(A)</div>
-              <div class="font-display font-black text-base text-sky-400 mt-0.5">${sObj.totalA}</div>
+              <div class="text-[10px] font-bold text-sky-400">어시 (A)</div>
+              <div class="font-display font-black text-base sm:text-lg text-sky-400 mt-0.5">${sStat.totalA}</div>
             </div>
-            <div class="bg-kibl-bg border border-kibl-gold/40 rounded-2xl p-2">
+            <div class="bg-kibl-gold/15 border border-kibl-gold/45 rounded-2xl p-2">
               <div class="text-[10px] font-bold text-kibl-gold">포인트</div>
-              <div class="font-display font-black text-base text-kibl-gold mt-0.5">${sObj.totalP}</div>
+              <div class="font-display font-black text-base sm:text-lg text-kibl-gold mt-0.5">${sStat.totalP}</div>
             </div>
             <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2">
               <div class="text-[10px] font-bold text-gray-400">경기당P</div>
-              <div class="font-display font-black text-sm text-gray-200 mt-1">${ppg}</div>
+              <div class="font-display font-black text-sm sm:text-base text-gray-200 mt-1">${ppg}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-black text-kibl-gold flex items-center justify-between">
+              <span>🏒 경기별 득점 · 어시스트 로그 (${skaterLogs.length}경기)</span>
+              <span class="text-[10px] text-gray-400">터치 시 해당 경기 일정으로 이동</span>
+            </div>
+            <div class="space-y-1.5">
+              ${skaterLogs.length ? skaterLogs.map(lg => `
+                <div onclick="closeModal('playerDetailModal'); goToScheduleMatch('${lg.matchId}', 'FINAL')" role="button"
+                  class="bg-kibl-bg hover:bg-kibl-elevated border border-kibl-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-bold text-xs text-white truncate">vs ${lg.opp}</span>
+                      <span class="text-[10px] text-gray-400">(${lg.date})</span>
+                    </div>
+                    <div class="text-[11px] text-gray-300 mt-0.5 truncate">${lg.details.join(' · ')}</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0 font-display font-black text-xs">
+                    ${lg.matchG > 0 ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">${lg.matchG}G</span>` : ''}
+                    ${lg.matchA > 0 ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400">${lg.matchA}A</span>` : ''}
+                  </div>
+                </div>
+              `).join('') : `<div class="bg-kibl-bg border border-kibl-border rounded-2xl p-4 text-center text-xs text-gray-500">아직 기록된 득점·어시스트 로그가 없습니다.</div>`}
             </div>
           </div>
         `;
-
-        const skaterLogs = teamFinals.map(m => {
-          const derived = derivedMap[m.id] || { goals: [] };
-          const opp = m.home === activeTeam ? m.away : m.home;
-          const mySc = m.home === activeTeam ? Number(m.homeScore) : Number(m.awayScore);
-          const oppSc = m.home === activeTeam ? Number(m.awayScore) : Number(m.homeScore);
-          let gCnt = 0;
-          let aCnt = 0;
-          const events = [];
-
-          derived.goals.forEach(gl => {
-            if ((gl.team || m.home) !== activeTeam) return;
-            const pLabel = [gl.period, gl.time].filter(Boolean).join(' ');
-            if ((gl.scorer || '').trim() === cleanName) {
-              gCnt += 1;
-              events.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">🚨 골${pLabel ? ` (${pLabel})` : ''}</span>`);
-            }
-            if ((gl.assist1 || '').trim() === cleanName || (gl.assist2 || '').trim() === cleanName) {
-              aCnt += 1;
-              events.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 font-bold text-[10px]">🎯 어시${pLabel ? ` (${pLabel})` : ''}</span>`);
-            }
-          });
-
-          if (gCnt === 0 && aCnt === 0) return '';
-          return `
-            <div onclick="closeModal('playerDetailModal'); goToMatchScheduleDetail('${m.id}', 'FINAL')" role="button"
-              class="bg-kibl-bg hover:bg-kibl-elevated/70 border border-kibl-border rounded-2xl px-3.5 py-2.5 space-y-1.5 cursor-pointer transition">
-              <div class="flex items-center justify-between gap-2">
-                <div class="text-xs font-black text-white truncate">vs ${opp} <span class="text-[10px] text-gray-400">(${m.date} · ${mySc}:${oppSc})</span></div>
-                <span class="font-display font-black text-xs text-kibl-gold shrink-0">${gCnt}G ${aCnt}A</span>
-              </div>
-              <div class="flex flex-wrap gap-1">${events.join('')}</div>
-            </div>
-          `;
-        }).filter(Boolean);
-
-        gameLogsHtml = skaterLogs.length
-          ? skaterLogs.join('')
-          : `<div class="text-center py-4 text-xs text-gray-500 bg-kibl-bg/60 rounded-2xl border border-kibl-border">종료된 경기에서 기록된 득점·어시스트 내역이 없습니다.</div>`;
       }
-
-      body.innerHTML = `
-        <div class="hero-card-bg border border-kibl-gold/35 rounded-2xl p-4 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div onclick="closeModal('playerDetailModal'); openTeamDetail('${activeTeam}')" role="button" class="cursor-pointer shrink-0">
-              ${renderTeamLogo(activeTeam, 'w-14 h-14')}
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-kibl-elevated text-gray-200">${isGoalie ? 'GOALIE · 골리' : 'SKATER · 스케이터'}</span>
-                ${rankBadge}
-              </div>
-              <div class="font-black text-xl text-white mt-1 flex items-center gap-1.5 truncate">
-                ${(playerNum !== undefined && playerNum !== '' && playerNum !== null) ? `<span class="font-display text-kibl-gold">#${playerNum}</span>` : ''}
-                <span>${cleanName}</span>
-              </div>
-              <button type="button" onclick="closeModal('playerDetailModal'); openTeamDetail('${activeTeam}')" class="text-xs font-bold text-gray-400 hover:text-kibl-gold transition mt-0.5">
-                🛡️ ${activeTeam} 팀 페이지 보기 →
-              </button>
-            </div>
-          </div>
-          ${isAdmin && basePlayer ? `
-            <button type="button" onclick="closeModal('playerDetailModal'); openPlayerModal('${basePlayer.id}')" class="px-2.5 py-1.5 rounded-xl bg-kibl-elevated hover:bg-kibl-gold hover:text-black border border-kibl-border text-[11px] font-extrabold text-kibl-gold transition shrink-0">
-              정보 수정
-            </button>
-          ` : ''}
-        </div>
-
-        ${statsGridHtml}
-
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-black text-gray-300">📋 제12회 비어리그 경기별 활약 기록</h4>
-            <span class="text-[10px] text-gray-500">터치 시 해당 경기 이동</span>
-          </div>
-          <div class="space-y-2">${gameLogsHtml}</div>
-        </div>
-      `;
 
       openModal('playerDetailModal');
     };
@@ -2376,6 +2442,7 @@
         rankMap[r.team.name] = { rank: idx + 1, pts: r.pts };
       });
 
+      // 1. 다음 예정 경기 카드 렌더링
       let upcoming = matches
         .filter(m => m.status === 'UPCOMING')
         .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -2441,6 +2508,7 @@
         }
       }
 
+      // 2. 팀 순위표 테이블 렌더링
       const tbody = document.getElementById('standingsTableBody');
       if (tbody) {
         tbody.innerHTML = standings.map((r, idx) => {
@@ -2484,79 +2552,89 @@
         animateCountUpElements(tbody);
       }
 
-      // 3. 벤토 글래스 기록 선두 요약 카드 렌더링 (포인트 1~3위 · 골왕 1~3위 · 골리 세이브율 1~3위)
+      // 3. 기록 선두 TOP 3 요약 카드 렌더링
       const leadersEl = document.getElementById('topLeadersCard');
       if (leadersEl) {
-        const allSkaters = getComputedSkaters();
+        const allSkaters = getComputedSkaters().filter(p => (p.totalG > 0 || p.totalA > 0 || p.totalP > 0) && !p.hideFromLeaderboard);
         const topPointsList = [...allSkaters].sort((a, b) => b.totalP - a.totalP || b.totalG - a.totalG).slice(0, 3);
         const topGoalsList = [...allSkaters].sort((a, b) => b.totalG - a.totalG || b.totalP - a.totalP).slice(0, 3);
-        const topGoaliesList = getComputedGoalies().sort((a, b) => (b.svPct || 0) - (a.svPct || 0)).slice(0, 3);
+        const topGoaliesList = getComputedGoalies().filter(g => !g.hideFromLeaderboard).sort((a, b) => (b.svPct || 0) - (a.svPct || 0)).slice(0, 3);
 
-        const renderRankRow = (item, rankIdx, valueHtml, subHtml) => {
-          const rankNum = rankIdx + 1;
-          const medal = rankNum === 1 ? '🥇' : rankNum === 2 ? '🥈' : '🥉';
-          return `
-            <div onclick="openPlayerDetail('${item.team}', '${item.name}')" role="button" class="flex items-center justify-between gap-2 py-1.5 hover:bg-kibl-elevated/40 rounded-lg px-1 cursor-pointer transition ${rankIdx > 0 ? 'border-t border-kibl-border/60' : ''}">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xs font-display font-black w-4 text-center shrink-0">${medal}</span>
-                ${renderTeamLogo(item.team, rankNum === 1 ? 'w-7 h-7' : 'w-6 h-6')}
-                <div class="min-w-0">
-                  <div class="${rankNum === 1 ? 'font-black text-xs sm:text-sm text-white' : 'font-bold text-xs text-gray-200'} hover:text-kibl-gold truncate">${item.name}</div>
-                  <div class="text-[10px] text-gray-400 truncate">${item.team}</div>
+        const renderTop3Rows = (list, valueRenderer, accentClass) => {
+          if (!list.length) {
+            return `<div class="text-xs text-gray-500 py-3 text-center">집계된 기록이 없습니다.</div>`;
+          }
+          return `<div class="space-y-2">` + list.map((item, idx) => {
+            const rank = idx + 1;
+            const badge = rank === 1
+              ? `<span class="w-5 h-5 rounded-md bg-kibl-gold text-black font-display font-black text-[11px] inline-flex items-center justify-center shrink-0">1</span>`
+              : `<span class="w-5 h-5 rounded-md bg-kibl-elevated text-gray-400 font-display font-bold text-[11px] inline-flex items-center justify-center shrink-0">${rank}</span>`;
+            const safeTeam = (item.team || '').replace(/'/g, "\\'");
+            const safeName = (item.name || '').trim().replace(/'/g, "\\'");
+            const safeId = (item.id || '').replace(/'/g, "\\'");
+            return `
+              <div onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" role="button" class="flex items-center justify-between gap-2 cursor-pointer group hover:bg-white/5 rounded-xl p-1 -mx-1 transition ${rank === 1 ? 'pb-1.5 border-b border-kibl-border/60' : ''}">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${badge}
+                  ${renderTeamLogo(item.team, rank === 1 ? 'w-7 h-7' : 'w-6 h-6')}
+                  <div class="min-w-0">
+                    <div class="${rank === 1 ? 'font-black text-sm text-white' : 'font-bold text-xs text-gray-200'} group-hover:text-kibl-gold truncate transition">
+                      ${item.number !== undefined && item.number !== '' && item.number !== null ? `<span class="font-display text-[10px] font-black text-kibl-gold mr-0.5">#${item.number}</span>` : ''}${item.name}
+                    </div>
+                    <div class="text-[10px] text-gray-400 truncate">${item.team}</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-display ${rank === 1 ? 'font-black text-base ' + accentClass : 'font-extrabold text-xs text-gray-300'}">
+                    ${valueRenderer(item, rank)}
+                  </div>
                 </div>
               </div>
-              <div class="text-right shrink-0">
-                ${valueHtml}
-                <div class="text-[9px] text-gray-400">${subHtml}</div>
-              </div>
-            </div>
-          `;
+            `;
+          }).join('') + `</div>`;
         };
 
         leadersEl.innerHTML = `
-          <div class="bento-glass-card rounded-2xl p-3 flex flex-col justify-between">
-            <div class="text-[10px] font-extrabold text-kibl-gold flex items-center justify-between mb-1.5 pb-1 border-b border-kibl-gold/25">
-              <span class="flex items-center gap-1"><span>👑</span> 포인트 TOP 3</span>
-              <span class="text-[9px] text-gray-400">POINTS</span>
+          <div class="bento-glass-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-kibl-gold flex items-center gap-1"><span>👑</span> 포인트 TOP 3</span>
+              <span class="text-[10px] font-display text-gray-400">PTS</span>
             </div>
-            <div>
-              ${topPointsList.length ? topPointsList.map((p, i) => renderRankRow(
-                p,
-                i,
-                `<div class="font-display font-black ${i === 0 ? 'text-base text-kibl-gold' : 'text-xs text-kibl-gold/85'}" data-countup="${p.totalP}" data-suffix="P">${p.totalP}P</div>`,
-                `${p.totalG}G ${p.totalA}A`
-              )).join('') : '<div class="text-xs text-gray-500 py-2">기록 없음</div>'}
-            </div>
+            ${renderTop3Rows(
+              topPointsList,
+              (p, rank) => rank === 1
+                ? `<span data-countup="${p.totalP}" data-suffix="P">${p.totalP}P</span> <span class="text-[10px] font-normal text-gray-400">(${p.totalG}G ${p.totalA}A)</span>`
+                : `${p.totalP}P <span class="text-[10px] font-normal text-gray-400">(${p.totalG}G ${p.totalA}A)</span>`,
+              'text-kibl-gold'
+            )}
           </div>
 
-          <div class="bento-glass-card rounded-2xl p-3 flex flex-col justify-between">
-            <div class="text-[10px] font-extrabold text-emerald-400 flex items-center justify-between mb-1.5 pb-1 border-b border-emerald-500/25">
-              <span class="flex items-center gap-1"><span>🚨</span> 골왕 TOP 3</span>
-              <span class="text-[9px] text-gray-400">GOALS</span>
+          <div class="bento-glass-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-emerald-400 flex items-center gap-1"><span>🚨</span> 골왕 TOP 3</span>
+              <span class="text-[10px] font-display text-gray-400">GOALS</span>
             </div>
-            <div>
-              ${topGoalsList.length ? topGoalsList.map((p, i) => renderRankRow(
-                p,
-                i,
-                `<div class="font-display font-black ${i === 0 ? 'text-base text-emerald-400' : 'text-xs text-emerald-400/85'}" data-countup="${p.totalG}" data-suffix="G">${p.totalG}G</div>`,
-                `${p.totalP}P`
-              )).join('') : '<div class="text-xs text-gray-500 py-2">기록 없음</div>'}
-            </div>
+            ${renderTop3Rows(
+              topGoalsList,
+              (p, rank) => rank === 1
+                ? `<span data-countup="${p.totalG}" data-suffix="G">${p.totalG}G</span> <span class="text-[10px] font-normal text-gray-400">(${p.totalP}P)</span>`
+                : `${p.totalG}G <span class="text-[10px] font-normal text-gray-400">(${p.totalP}P)</span>`,
+              'text-emerald-400'
+            )}
           </div>
 
-          <div class="bento-glass-card rounded-2xl p-3 flex flex-col justify-between">
-            <div class="text-[10px] font-extrabold text-sky-400 flex items-center justify-between mb-1.5 pb-1 border-b border-sky-500/25">
-              <span class="flex items-center gap-1"><span>🛡️</span> 세이브율 TOP 3</span>
-              <span class="text-[9px] text-gray-400">SAVE %</span>
+          <div class="bento-glass-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-sky-400 flex items-center gap-1"><span>🛡️</span> 세이브율 TOP 3</span>
+              <span class="text-[10px] font-display text-gray-400">SV%</span>
             </div>
-            <div>
-              ${topGoaliesList.length ? topGoaliesList.map((g, i) => renderRankRow(
-                g,
-                i,
-                `<div class="font-display font-black ${i === 0 ? 'text-base text-sky-400' : 'text-xs text-sky-400/85'}">${Number(g.svPct || 0).toFixed(1)}%</div>`,
-                `GAA ${g.computedGaa.toFixed(2)}`
-              )).join('') : '<div class="text-xs text-gray-500 py-2">기록 없음</div>'}
-            </div>
+            ${renderTop3Rows(
+              topGoaliesList,
+              (g, rank) => rank === 1
+                ? `${Number(g.svPct || 0).toFixed(1)}% <span class="text-[10px] font-normal text-gray-400">(GAA ${g.computedGaa.toFixed(2)})</span>`
+                : `${Number(g.svPct || 0).toFixed(1)}%`,
+              'text-sky-400'
+            )}
           </div>
         `;
         animateCountUpElements(leadersEl);
@@ -2577,6 +2655,26 @@
     window.setScheduleTeamFilter = function (teamName) {
       scheduleTeamFilter = teamName || 'ALL';
       renderScheduleView();
+    };
+
+    window.goToScheduleMatch = function (matchId, targetStatus = null) {
+      const targetMatch = matches.find(m => m.id === matchId);
+      const nextStatus = targetStatus || (targetMatch ? targetMatch.status : 'FINAL');
+      scheduleTeamFilter = 'ALL';
+      setMatchStatusFilter(nextStatus, false);
+      switchTab('schedule', false);
+      renderScheduleView();
+
+      setTimeout(() => {
+        const cardEl = document.getElementById(`schedule_match_${matchId}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          cardEl.classList.add('ring-2', 'ring-kibl-gold', 'gold-glow');
+          setTimeout(() => {
+            cardEl.classList.remove('ring-2', 'ring-kibl-gold', 'gold-glow');
+          }, 2200);
+        }
+      }, 80);
     };
 
     function renderScheduleView() {
@@ -2610,6 +2708,8 @@
       const listEl = document.getElementById('scheduleCardsList');
       if (!listEl) return;
 
+      const syncedMatchMap = getAutoSyncedMatchData();
+
       const filtered = matches
         .filter(m => m.status === matchStatusFilter)
         .filter(m => scheduleTeamFilter === 'ALL' || m.home === scheduleTeamFilter || m.away === scheduleTeamFilter)
@@ -2623,8 +2723,6 @@
         return;
       }
 
-      const derivedDetailsMap = matchStatusFilter === 'FINAL' ? buildDerivedMatchDetailsMap() : {};
-
       listEl.innerHTML = filtered.map((m, idx) => {
         const isFinal = m.status === 'FINAL';
         const hs = Number(m.homeScore) || 0;
@@ -2633,13 +2731,15 @@
         const homeWon = isFinal && (hs > as || (isTie && m.shootoutWinner !== 'AWAY'));
         const awayWon = isFinal && !homeWon;
         const dday = !isFinal ? getMatchDdayInfo(m.date, m.time) : null;
-        const derived = isFinal ? (derivedDetailsMap[m.id] || { goals: normalizeMatchGoals(m.goals), homeGoalieId: m.homeGoalieId, awayGoalieId: m.awayGoalieId }) : { goals: [] };
-        const goals = derived.goals;
-        const homeGoalieObj = isFinal && derived.homeGoalieId && derived.homeGoalieId !== 'NONE' ? players.find(p => p.id === derived.homeGoalieId) : null;
-        const awayGoalieObj = isFinal && derived.awayGoalieId && derived.awayGoalieId !== 'NONE' ? players.find(p => p.id === derived.awayGoalieId) : null;
+
+        const syncedInfo = syncedMatchMap[m.id] || { goals: normalizeMatchGoals(m.goals), homeGoalie: null, awayGoalie: null };
+        const goals = syncedInfo.goals;
+        const homeGoalie = syncedInfo.homeGoalie;
+        const awayGoalie = syncedInfo.awayGoalie;
+        const hasPlayerSummary = isFinal && (goals.length > 0 || homeGoalie || awayGoalie);
 
         return `
-          <div id="match-card-${m.id}" style="animation-delay:${Math.min(idx * 35, 280)}ms" class="animate-fade-up bg-kibl-card border border-kibl-border rounded-3xl p-4 sm:p-5 space-y-3 shadow-md transition-all">
+          <div id="schedule_match_${m.id}" style="animation-delay:${Math.min(idx * 35, 280)}ms" class="animate-fade-up bg-kibl-card border border-kibl-border rounded-3xl p-4 sm:p-5 space-y-3 shadow-md transition-all duration-300">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-kibl-border/70 text-xs">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-extrabold px-2.5 py-0.5 rounded-full ${
@@ -2704,64 +2804,76 @@
               </div>
             </div>
 
-            ${(isFinal && (goals.length || homeGoalieObj || awayGoalieObj)) ? `
+            ${hasPlayerSummary ? `
               <div class="pt-2.5 border-t border-kibl-border/70 space-y-1.5">
                 <div class="text-[11px] font-extrabold text-gray-400 mb-1">🏒 득점 · 어시스트 및 출전 골리 현황</div>
+
+                ${(homeGoalie || awayGoalie) ? `
+                  <div class="flex flex-col gap-1 pb-1.5 mb-1 border-b border-kibl-border/40">
+                    ${homeGoalie ? `
+                      <div class="flex items-center justify-start gap-2 text-left">
+                        <span class="w-16 shrink-0 text-[10px] font-extrabold text-sky-400">🥅 골리</span>
+                        ${renderClickablePlayerLabel(m.home, homeGoalie.name, 'text-xs font-extrabold text-white')}
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${homeWon ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${homeWon ? '승' : '패'} · SV ${Number(homeGoalie.svPct || 0).toFixed(1)}%</span>
+                      </div>
+                    ` : ''}
+                    ${awayGoalie ? `
+                      <div class="flex items-center justify-end gap-2 text-right">
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${awayWon ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${awayWon ? '승' : '패'} · SV ${Number(awayGoalie.svPct || 0).toFixed(1)}%</span>
+                        ${renderClickablePlayerLabel(m.away, awayGoalie.name, 'text-xs font-extrabold text-white')}
+                        <span class="w-16 shrink-0 text-right text-[10px] font-extrabold text-sky-400">골리 🥅</span>
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+
                 ${goals.map(gl => {
                   const gTeam = gl.team || m.home;
-                  const isAwayGoal = gTeam === m.away;
+                  const isAwayTeam = gTeam === m.away;
                   const periodLabel = [gl.period, gl.time].filter(Boolean).join(' ');
+                  const scorerName = (gl.scorer || '').trim();
                   const assists = [gl.assist1, gl.assist2].map(x => (x || '').trim()).filter(Boolean);
-                  const hasScorer = Boolean((gl.scorer || '').trim());
+
+                  if (isAwayTeam) {
+                    return `
+                      <div class="space-y-0.5">
+                        ${scorerName ? `
+                          <div class="flex items-center justify-end gap-2 text-right">
+                            <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">1골</span>
+                            ${renderClickablePlayerLabel(gTeam, scorerName, 'text-xs sm:text-sm font-extrabold text-white')}
+                            <span class="w-16 shrink-0 text-right text-[11px] font-display font-bold text-gray-400">${periodLabel}</span>
+                          </div>
+                        ` : ''}
+                        ${assists.map(aName => `
+                          <div class="flex items-center justify-end gap-2 text-right">
+                            <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400">1어시</span>
+                            ${renderClickablePlayerLabel(gTeam, aName, 'text-[11px] sm:text-xs font-medium text-gray-300')}
+                            <span class="w-16 shrink-0 text-right text-[11px] font-display font-bold text-gray-400">${!scorerName ? periodLabel : ''}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    `;
+                  }
+
                   return `
-                    <div class="space-y-1 ${isAwayGoal ? 'text-right' : 'text-left'}">
-                      ${hasScorer ? (isAwayGoal ? `
-                        <div class="flex items-center justify-end gap-2">
-                          <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">1골</span>
-                          <span class="text-xs sm:text-sm font-extrabold text-white">${formatPlayerBadgeName(gTeam, gl.scorer)}</span>
-                          <span class="w-16 shrink-0 text-right text-[11px] font-display font-bold text-gray-400">${periodLabel}</span>
-                        </div>
-                      ` : `
-                        <div class="flex items-center gap-2">
+                    <div class="space-y-0.5 text-left">
+                      ${scorerName ? `
+                        <div class="flex items-center justify-start gap-2">
                           <span class="w-16 shrink-0 text-[11px] font-display font-bold text-gray-400">${periodLabel}</span>
-                          <span class="text-xs sm:text-sm font-extrabold text-white">${formatPlayerBadgeName(gTeam, gl.scorer)}</span>
+                          ${renderClickablePlayerLabel(gTeam, scorerName, 'text-xs sm:text-sm font-extrabold text-white')}
                           <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">1골</span>
                         </div>
-                      `) : ''}
-                      ${assists.map(aName => isAwayGoal ? `
-                        <div class="flex items-center justify-end gap-2">
-                          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400">1어시</span>
-                          <span class="text-[11px] sm:text-xs font-medium text-gray-300">${formatPlayerBadgeName(gTeam, aName)}</span>
-                          <span class="w-16 shrink-0 text-right text-[11px] font-display font-bold text-gray-400">${!hasScorer ? periodLabel : ''}</span>
-                        </div>
-                      ` : `
-                        <div class="flex items-center gap-2">
-                          <span class="w-16 shrink-0 text-[11px] font-display font-bold text-gray-400">${!hasScorer ? periodLabel : ''}</span>
-                          <span class="text-[11px] sm:text-xs font-medium text-gray-300">${formatPlayerBadgeName(gTeam, aName)}</span>
-                          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400">1어시</span>
+                      ` : ''}
+                      ${assists.map(aName => `
+                        <div class="flex items-center justify-start gap-2">
+                          <span class="w-16 shrink-0 text-[11px] font-display font-bold text-gray-400">${!scorerName ? periodLabel : ''}</span>
+                          ${renderClickablePlayerLabel(gTeam, aName, 'text-[11px] sm:text-xs font-medium text-gray-300')}
+                          <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400">1어시</span>
                         </div>
                       `).join('')}
                     </div>
                   `;
                 }).join('')}
-                ${(homeGoalieObj || awayGoalieObj) ? `
-                  <div class="flex items-center justify-between gap-2 pt-1">
-                    <div>
-                      ${homeGoalieObj ? `
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-kibl-bg border border-kibl-border text-[11px] font-bold text-sky-300">
-                          <span>🥅 ${formatPlayerBadgeName(m.home, homeGoalieObj.name)}</span>
-                        </span>
-                      ` : ''}
-                    </div>
-                    <div class="ml-auto text-right">
-                      ${awayGoalieObj ? `
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-kibl-bg border border-kibl-border text-[11px] font-bold text-sky-300">
-                          <span>🥅 ${formatPlayerBadgeName(m.away, awayGoalieObj.name)}</span>
-                        </span>
-                      ` : ''}
-                    </div>
-                  </div>
-                ` : ''}
               </div>
             ` : ''}
           </div>
@@ -2805,21 +2917,6 @@
       switchTab('team-detail', true);
     };
 
-    window.goToMatchScheduleDetail = function (matchId, status) {
-      if (!matchId) return;
-      scheduleTeamFilter = 'ALL';
-      setMatchStatusFilter(status === 'FINAL' ? 'FINAL' : 'UPCOMING', false);
-      switchTab('schedule', false);
-      setTimeout(() => {
-        const card = document.getElementById(`match-card-${matchId}`);
-        if (card) {
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          card.classList.add('ring-2', 'ring-kibl-gold', 'shadow-2xl');
-          setTimeout(() => card.classList.remove('ring-2', 'ring-kibl-gold', 'shadow-2xl'), 2600);
-        }
-      }, 120);
-    };
-
     function syncAdminUI() {
       const adminBar = document.getElementById('adminStatusBar');
       const lockIcon = document.getElementById('adminLockIcon');
@@ -2852,7 +2949,7 @@
 
       if (isAdmin) {
         container.innerHTML = `
-          <p class="text-xs text-gray-300 leading-relaxed">현재 <strong>관리자 편집 모드</strong>가 활성화되어 있습니다. 경기 결과 등록, 선수등록 로스터 관리, 구단 관리 기능을 사용하실 수 있습니다.</p>
+          <p class="text-xs text-gray-300 leading-relaxed">현재 <strong>관리자 편집 모드</strong>가 활성화되어 있습니다. 선수 등록, 경기 결과 등록, 개인 기록 수정, 구단 관리 기능을 사용하실 수 있습니다.</p>
           <div class="flex gap-2 pt-1">
             <button type="button" onclick="closeModal('adminModal'); openChangeAdminPinModal();" class="flex-1 py-2.5 rounded-xl bg-kibl-elevated text-kibl-gold font-bold text-xs border border-kibl-border">🔑 PIN 변경</button>
             <button type="button" onclick="logoutAdmin(); closeModal('adminModal');" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-black text-xs">편집 종료(잠금)</button>
@@ -2974,11 +3071,14 @@
 
       document.getElementById('skatersTableBody').innerHTML = skaters.map((p, idx) => {
         const rank = idx + 1;
+        const safeTeam = (p.team || '').replace(/'/g, "\\'");
+        const safeName = (p.name || '').trim().replace(/'/g, "\\'");
+        const safeId = (p.id || '').replace(/'/g, "\\'");
         return `
         <tr class="hover:bg-kibl-elevated/40 transition">
           <td class="py-2.5 pl-2.5 pr-1 text-center font-display font-black text-gray-400">${rank}</td>
           <td class="py-2.5 px-2 font-bold text-white whitespace-nowrap">
-            <button type="button" onclick="openPlayerDetail('${p.team}', '${p.name}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer text-left">
+            <button type="button" onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" class="hover:text-kibl-gold underline decoration-dotted decoration-white/25 underline-offset-2 transition text-left cursor-pointer">
               ${rank === 1 ? '<span class="mr-1">👑</span>' : ''}${p.number !== undefined && p.number !== '' && p.number !== null ? `<span class="font-display text-xs font-black text-kibl-gold mr-1">#${p.number}</span>` : ''}${p.name}
             </button>
           </td>
@@ -2994,22 +3094,24 @@
           <td class="py-2.5 px-2 text-center font-display font-black text-sm sm:text-base text-kibl-gold bg-kibl-gold/10">${p.totalP}</td>
           <td class="admin-only ${isAdmin ? '' : 'hidden'} py-2.5 pr-2 pl-1 text-center whitespace-nowrap">
             ${!p.isAutoOnly ? `
-              <button type="button" onclick="openPlayerModal('${p.id}')" class="text-[11px] text-kibl-gold font-bold mr-1">수정</button>
-              <button type="button" onclick="askDelete('player-stat', '${p.id}', '${p.name}')" class="text-[11px] text-rose-400 font-bold">기록삭제</button>
+              <button type="button" onclick="askDelete('player-stat', '${p.id}', '${p.name}')" class="text-[11px] text-rose-400 hover:underline font-bold">기록삭제</button>
             ` : `
-              <button type="button" onclick="askDelete('auto-player-stat', '${p.team}__${p.name}', '${p.name}')" class="text-[11px] text-rose-400 font-bold">기록삭제</button>
+              <button type="button" onclick="askDelete('auto-player-stat', '${p.team}__${p.name}', '${p.name}')" class="text-[11px] text-rose-400 hover:underline font-bold">기록삭제</button>
             `}
           </td>
         </tr>
-      `;}).join('') || `<tr><td colspan="8" class="py-6 text-center text-xs text-gray-400">등록된 스케이터 기록이 없습니다.</td></tr>`;
+      `;}).join('') || `<tr><td colspan="8" class="py-6 text-center text-xs text-gray-400">집계된 스케이터 기록이 없습니다.</td></tr>`;
 
       document.getElementById('goaliesTableBody').innerHTML = goalies.map((g, idx) => {
         const rank = idx + 1;
+        const safeTeam = (g.team || '').replace(/'/g, "\\'");
+        const safeName = (g.name || '').trim().replace(/'/g, "\\'");
+        const safeId = (g.id || '').replace(/'/g, "\\'");
         return `
         <tr class="hover:bg-kibl-elevated/40 transition">
           <td class="py-2.5 pl-2.5 pr-1 text-center font-display font-black text-gray-400">${rank}</td>
           <td class="py-2.5 px-2 font-bold text-white whitespace-nowrap">
-            <button type="button" onclick="openPlayerDetail('${g.team}', '${g.name}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer text-left">
+            <button type="button" onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" class="hover:text-kibl-gold underline decoration-dotted decoration-white/25 underline-offset-2 transition text-left cursor-pointer">
               ${rank === 1 ? '<span class="mr-1">👑</span>' : ''}${g.number !== undefined && g.number !== '' && g.number !== null ? `<span class="font-display text-xs font-black text-sky-400 mr-1">#${g.number}</span>` : ''}${g.name}
             </button>
           </td>
@@ -3024,25 +3126,25 @@
           <td class="py-2.5 px-1 text-center font-display font-bold text-amber-400">${g.computedGaa.toFixed(2)}</td>
           <td class="py-2.5 pr-2.5 pl-1.5 text-center font-display font-black text-sm sm:text-base text-sky-400 bg-sky-500/10">${Number(g.svPct || 0).toFixed(1)}%</td>
           <td class="admin-only ${isAdmin ? '' : 'hidden'} py-2.5 pr-2 pl-1 text-center whitespace-nowrap">
-            <button type="button" onclick="openPlayerModal('${g.id}')" class="text-[11px] text-kibl-gold font-bold mr-1">수정</button>
-            <button type="button" onclick="askDelete('player-stat', '${g.id}', '${g.name}')" class="text-[11px] text-rose-400 font-bold">기록삭제</button>
+            <button type="button" onclick="askDelete('player-stat', '${g.id}', '${g.name}')" class="text-[11px] text-rose-400 hover:underline font-bold">기록삭제</button>
           </td>
         </tr>
-      `;}).join('') || `<tr><td colspan="8" class="py-6 text-center text-xs text-gray-400">등록된 골리 기록이 없습니다.</td></tr>`;
+      `;}).join('') || `<tr><td colspan="8" class="py-6 text-center text-xs text-gray-400">집계된 골리 기록이 없습니다.</td></tr>`;
     };
 
+    /* ==================== 관리자 전용 선수등록 탭 렌더링 ==================== */
     window.setManagePlayersTeamFilter = function (teamName) {
       managePlayersTeamFilter = teamName || 'ALL';
       renderManagePlayersView();
     };
 
-    window.renderManagePlayersView = function () {
-      const chipBar = document.getElementById('managePlayersTeamFilterBar');
-      if (chipBar) {
+    function renderManagePlayersView() {
+      const filterBar = document.getElementById('managePlayersTeamFilterBar');
+      if (filterBar) {
         if (managePlayersTeamFilter !== 'ALL' && !teams.some(t => t.name === managePlayersTeamFilter)) {
           managePlayersTeamFilter = 'ALL';
         }
-        chipBar.innerHTML = [
+        filterBar.innerHTML = [
           `<button type="button" onclick="setManagePlayersTeamFilter('ALL')" class="px-3 py-1.5 rounded-full text-xs font-extrabold border transition shrink-0 ${
             managePlayersTeamFilter === 'ALL'
               ? 'bg-kibl-gold text-black border-kibl-gold shadow-sm'
@@ -3070,52 +3172,63 @@
 
       const computedSkaters = getComputedSkaters();
       const computedGoalies = getComputedGoalies();
+
       const filteredPlayers = players
         .filter(p => managePlayersTeamFilter === 'ALL' || p.team === managePlayersTeamFilter)
         .sort((a, b) => a.team.localeCompare(b.team) || (Number(a.number ?? 999) - Number(b.number ?? 999)) || a.name.localeCompare(b.name));
 
+      if (!filteredPlayers.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-gray-400">등록된 선수가 없습니다. 우측 상단 <strong>[+ 신규 선수 등록]</strong> 버튼으로 선수를 등록하세요.</td></tr>`;
+        return;
+      }
+
       tbody.innerHTML = filteredPlayers.map(p => {
         const isGoalie = p.pos === 'G';
-        const teamGp = getTeamFinishedMatchCount(p.team);
+        const teamGp = p.statsResetApplied ? 0 : getTeamFinishedMatchCount(p.team);
         let statSummary = '';
         if (isGoalie) {
           const gObj = computedGoalies.find(x => x.id === p.id);
-          statSummary = gObj && !p.hideFromLeaderboard
+          statSummary = gObj && !p.hideFromLeaderboard && !p.statsResetApplied
             ? `${gObj.totalWins}승 · GAA ${gObj.computedGaa.toFixed(2)} · SV ${Number(gObj.svPct || 0).toFixed(1)}%`
             : `<span class="text-gray-500">기록 초기화됨 (로스터 유지)</span>`;
         } else {
           const sObj = computedSkaters.find(x => x.id === p.id);
-          statSummary = sObj && !p.hideFromLeaderboard
+          statSummary = sObj && !p.hideFromLeaderboard && !p.statsResetApplied
             ? `${sObj.totalG}G ${sObj.totalA}A (${sObj.totalP}P)`
             : `<span class="text-gray-500">기록 초기화됨 (로스터 유지)</span>`;
         }
 
         return `
           <tr class="hover:bg-kibl-elevated/40 transition">
-            <td class="py-2.5 pl-3 pr-1 text-center font-display font-black text-kibl-gold">
+            <td class="py-2.5 pl-3 pr-1.5 text-center font-display font-black ${isGoalie ? 'text-sky-400' : 'text-kibl-gold'}">
               ${(p.number !== undefined && p.number !== '' && p.number !== null) ? `#${p.number}` : '-'}
             </td>
             <td class="py-2.5 px-2.5 font-extrabold text-white whitespace-nowrap">${p.name}</td>
             <td class="py-2.5 px-2.5">
-              <div class="flex items-center gap-1.5 text-xs font-bold text-gray-300">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-gray-300 whitespace-nowrap">
                 ${renderTeamLogo(p.team, 'w-5 h-5')}
                 <span>${p.team}</span>
               </div>
             </td>
             <td class="py-2.5 px-2 text-center">
-              <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isGoalie ? 'bg-sky-500/20 text-sky-400' : 'bg-emerald-500/20 text-emerald-400'}">
-                ${isGoalie ? '골리' : '스케이터'}
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-black ${isGoalie ? 'bg-sky-500/15 text-sky-400' : 'bg-emerald-500/15 text-emerald-400'}">
+                ${isGoalie ? '골리 (G)' : '스케이터'}
               </span>
             </td>
-            <td class="py-2.5 px-2 text-center font-display font-bold text-gray-300">${teamGp}경기</td>
-            <td class="py-2.5 px-2 text-center text-xs font-bold text-gray-200">${statSummary}</td>
-            <td class="py-2.5 pr-3 pl-1 text-center whitespace-nowrap">
-              <button type="button" onclick="openPlayerModal('${p.id}')" class="px-2 py-1 rounded-lg bg-kibl-elevated text-kibl-gold font-bold text-[11px] mr-1">수정</button>
-              <button type="button" onclick="askDelete('player-permanent', '${p.id}', '${p.name} (${p.team})')" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500 hover:text-white text-rose-400 font-black text-[11px] transition">영구삭제</button>
+            <td class="py-2.5 px-2 text-center font-display text-gray-300">${teamGp}</td>
+            <td class="py-2.5 px-2.5 text-xs font-bold text-gray-300 whitespace-nowrap">${statSummary}</td>
+            <td class="py-2.5 pr-3 pl-2 text-center whitespace-nowrap">
+              <button type="button" onclick="openPlayerModal('${p.id}')" class="text-[11px] text-kibl-gold hover:underline font-extrabold mr-2">수정</button>
+              <button type="button" onclick="askDelete('player-permanent', '${p.id}', '${p.name}')" class="text-[11px] text-rose-400 hover:underline font-extrabold">영구삭제</button>
             </td>
           </tr>
         `;
-      }).join('') || `<tr><td colspan="7" class="py-8 text-center text-xs text-gray-400">등록된 선수가 없습니다. 우측 상단 [+ 신규 선수 등록]을 눌러 추가해 주세요.</td></tr>`;
+      }).join('');
+    }
+
+    window.toggleTeamRosterPreview = function (teamId) {
+      expandedTeamRosters[teamId] = !expandedTeamRosters[teamId];
+      renderTeamsView();
     };
 
     function renderTeamsView() {
@@ -3124,20 +3237,24 @@
       const computedGoalies = getComputedGoalies();
       document.getElementById('teamsDirectoryHeading').textContent = `KIBL 참가 팀 현황 (${teams.length}팀)`;
       document.getElementById('teamsGrid').innerHTML = standings.map((r, idx) => {
-        const teamSkaters = computedSkaters.filter(p => p.team === r.team.name);
-        const teamGoalies = computedGoalies.filter(p => p.team === r.team.name);
+        const teamSkaters = computedSkaters
+          .filter(p => p.team === r.team.name)
+          .sort((a, b) => (Number(a.number ?? 999) - Number(b.number ?? 999)) || b.totalP - a.totalP);
+        const teamGoalies = computedGoalies
+          .filter(p => p.team === r.team.name)
+          .sort((a, b) => (Number(a.number ?? 999) - Number(b.number ?? 999)));
         const rosterCount = teamSkaters.length + teamGoalies.length;
         const totalTeamGoals = teamSkaters.reduce((sum, p) => sum + p.totalG, 0);
         const totalTeamAssists = teamSkaters.reduce((sum, p) => sum + p.totalA, 0);
-        const isExpanded = expandedRosterTeams.has(r.team.name);
+        const isRosterOpen = Boolean(expandedTeamRosters[r.team.id]);
 
         return `
-          <div class="bg-kibl-card border border-kibl-border hover:border-kibl-gold/50 rounded-3xl p-3.5 sm:p-5 space-y-3 transition">
+          <div class="bg-kibl-card border border-kibl-border hover:border-kibl-gold/50 rounded-3xl p-3.5 sm:p-4 space-y-2.5 transition">
             <div class="flex items-center justify-between gap-2">
               <div onclick="openTeamDetail('${r.team.name}')" role="button" tabindex="0" title="${r.team.name} 팀 상세 페이지 보기"
                 class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 cursor-pointer group">
                 <div class="transition-transform duration-200 group-hover:scale-105 shrink-0">
-                  ${renderTeamLogo(r.team.name, 'w-10 h-10 sm:w-12 sm:h-12')}
+                  ${renderTeamLogo(r.team.name, 'w-10 h-10 sm:w-11 sm:h-11')}
                 </div>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5">
@@ -3145,7 +3262,7 @@
                     <h3 class="font-black text-sm sm:text-base text-white group-hover:text-kibl-gold tracking-tight whitespace-nowrap transition">${r.team.name}</h3>
                     <span class="text-[11px] text-gray-500 group-hover:text-kibl-gold transition shrink-0">›</span>
                   </div>
-                  <p class="text-[11px] sm:text-xs text-gray-400 truncate mt-0.5">📍 ${r.team.homeRink || '수도권 빙상장'}</p>
+                  <p class="text-[11px] text-gray-400 truncate mt-0.5">📍 ${r.team.homeRink || '수도권 빙상장'}</p>
                 </div>
               </div>
               <div class="text-right shrink-0 pl-1">
@@ -3154,78 +3271,71 @@
               </div>
             </div>
 
-            <div class="pt-2.5 border-t border-kibl-border/70 space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="pt-2 border-t border-kibl-border/70 space-y-2">
+              <div class="flex items-center justify-between gap-2">
                 <div class="text-[11px] font-bold text-gray-400">
-                  등록 선수 (${rosterCount}명) · 팀 합계 <span class="text-emerald-400 font-extrabold">${totalTeamGoals}G</span> <span class="text-sky-400 font-extrabold">${totalTeamAssists}A</span> (<span class="text-kibl-gold font-extrabold">${totalTeamGoals + totalTeamAssists}P</span>)
+                  팀 합계 <span class="text-emerald-400 font-extrabold">${totalTeamGoals}G</span> <span class="text-sky-400 font-extrabold">${totalTeamAssists}A</span> (<span class="text-kibl-gold font-extrabold">${totalTeamGoals + totalTeamAssists}P</span>)
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="toggleTeamRosterPreview('${r.team.name}')" class="px-2.5 py-1 rounded-xl ${isExpanded ? 'bg-kibl-gold text-black border-kibl-gold' : 'bg-kibl-elevated hover:bg-kibl-gold/20 text-white border-kibl-border'} border font-extrabold text-[11px] transition">
-                    ${isExpanded ? '▲ 선수접기' : `👥 선수보기 (${rosterCount})`}
+                  <button type="button" onclick="toggleTeamRosterPreview('${r.team.id}')"
+                    class="px-2.5 py-1 rounded-xl ${isRosterOpen ? 'bg-kibl-gold text-black border-kibl-gold' : 'bg-kibl-elevated hover:bg-kibl-gold/20 text-white border-kibl-border'} border font-extrabold text-[11px] transition">
+                    ${isRosterOpen ? `▲ 선수접기 (${rosterCount})` : `👥 선수보기 (${rosterCount})`}
                   </button>
                   <button type="button" onclick="openTeamDetail('${r.team.name}')" class="px-2.5 py-1 rounded-xl bg-kibl-elevated hover:bg-kibl-gold/20 text-kibl-gold border border-kibl-border font-extrabold text-[11px] transition">
                     상세보기 →
                   </button>
                   ${isAdmin ? `
                     <button type="button" onclick="openPlayerModal(null, '${r.team.name}')" class="px-2.5 py-1 rounded-xl bg-kibl-gold hover:bg-kibl-goldLight text-black font-black text-[11px] transition shadow-sm">
-                      + 선수 등록
+                      + 등록
                     </button>
                   ` : ''}
                 </div>
               </div>
 
-              ${isExpanded ? `
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1 pt-1.5 border-t border-kibl-border/40 animate-fade-up">
-                  ${rosterCount ? [
-                    ...teamSkaters.map(p => `
-                      <div class="flex items-center justify-between gap-1 py-0.5 text-[11px] text-gray-300 border-b border-kibl-border/40 min-w-0">
-                        <button type="button" onclick="openPlayerDetail('${p.team}', '${p.name}')" class="flex items-center gap-1 min-w-0 hover:text-kibl-gold cursor-pointer text-left">
+              ${isRosterOpen ? (rosterCount ? `
+                <div class="grid grid-cols-2 min-[440px]:grid-cols-3 gap-x-2.5 gap-y-1 pt-1.5 border-t border-kibl-border/40 text-[11px] leading-snug">
+                  ${[
+                    ...teamSkaters.map(p => {
+                      const safeTeam = (p.team || '').replace(/'/g, "\\'");
+                      const safeName = (p.name || '').trim().replace(/'/g, "\\'");
+                      const safeId = (p.id || '').replace(/'/g, "\\'");
+                      return `
+                      <div onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" role="button" class="flex items-center justify-between gap-1 py-0.5 min-w-0 cursor-pointer group hover:bg-white/5 rounded px-1 -mx-1 transition">
+                        <div class="flex items-center gap-1 min-w-0 truncate">
                           ${p.number !== undefined && p.number !== '' && p.number !== null ? `<span class="font-display font-black text-kibl-gold shrink-0">#${p.number}</span>` : ''}
-                          <span class="font-bold text-white hover:text-kibl-gold truncate">${p.name}</span>
-                        </button>
+                          <span class="font-bold text-white group-hover:text-kibl-gold truncate transition">${p.name}</span>
+                        </div>
                         <div class="flex items-center gap-1 shrink-0 font-display text-[10px]">
                           <span class="text-emerald-400 font-bold">${p.totalG}G</span>
                           <span class="text-sky-400 font-bold">${p.totalA}A</span>
                           <span class="text-kibl-gold font-black">${p.totalP}P</span>
-                          ${(isAdmin && !p.isAutoOnly) ? `
-                            <button type="button" onclick="openPlayerModal('${p.id}')" title="선수 수정" class="ml-0.5 text-[10px] text-kibl-gold hover:underline font-bold">수정</button>
-                          ` : ''}
                         </div>
                       </div>
-                    `),
-                    ...teamGoalies.map(g => `
-                      <div class="flex items-center justify-between gap-1 py-0.5 text-[11px] text-gray-300 border-b border-kibl-border/40 min-w-0">
-                        <button type="button" onclick="openPlayerDetail('${g.team}', '${g.name}')" class="flex items-center gap-1 min-w-0 hover:text-kibl-gold cursor-pointer text-left">
+                    `;}),
+                    ...teamGoalies.map(g => {
+                      const safeTeam = (g.team || '').replace(/'/g, "\\'");
+                      const safeName = (g.name || '').trim().replace(/'/g, "\\'");
+                      const safeId = (g.id || '').replace(/'/g, "\\'");
+                      return `
+                      <div onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" role="button" class="flex items-center justify-between gap-1 py-0.5 min-w-0 cursor-pointer group hover:bg-white/5 rounded px-1 -mx-1 transition">
+                        <div class="flex items-center gap-1 min-w-0 truncate">
                           ${g.number !== undefined && g.number !== '' && g.number !== null ? `<span class="font-display font-black text-sky-400 shrink-0">#${g.number}</span>` : ''}
-                          <span class="font-bold text-white hover:text-kibl-gold truncate">${g.name}</span>
-                          <span class="text-[9px] text-sky-400 font-extrabold shrink-0">(G)</span>
-                        </button>
-                        <div class="flex items-center gap-1 shrink-0 font-display text-[10px]">
-                          <span class="text-sky-400 font-bold">${Number(g.svPct || 0).toFixed(1)}%</span>
-                          ${isAdmin ? `
-                            <button type="button" onclick="openPlayerModal('${g.id}')" title="골리 수정" class="ml-0.5 text-[10px] text-kibl-gold hover:underline font-bold">수정</button>
-                          ` : ''}
+                          <span class="font-bold text-white group-hover:text-kibl-gold truncate transition">${g.name}</span>
+                          <span class="text-[9px] text-sky-400 font-bold shrink-0">(G)</span>
+                        </div>
+                        <div class="shrink-0 font-display text-[10px] text-sky-400 font-bold">
+                          ${Number(g.svPct || 0).toFixed(1)}%
                         </div>
                       </div>
-                    `)
-                  ].join('') : '<span class="col-span-full text-xs text-gray-500">등록된 선수 기록 없음</span>'}
+                    `;})
+                  ].join('')}
                 </div>
-              ` : ''}
+              ` : '<div class="text-xs text-gray-500 pt-1">등록된 선수 명단이 없습니다.</div>') : ''}
             </div>
           </div>
         `;
       }).join('');
     }
-
-    window.toggleTeamRosterPreview = function (teamName) {
-      if (!teamName) return;
-      if (expandedRosterTeams.has(teamName)) {
-        expandedRosterTeams.delete(teamName);
-      } else {
-        expandedRosterTeams.add(teamName);
-      }
-      renderTeamsView();
-    };
 
     function renderTeamDetailView() {
       const targetName = selectedDetailTeamName || teams[0]?.name;
@@ -3364,15 +3474,21 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-kibl-border/70 text-xs sm:text-sm">
-                  ${teamSkaters.length ? teamSkaters.map(p => `
+                  ${teamSkaters.length ? teamSkaters.map(p => {
+                    const safeTeam = (p.team || '').replace(/'/g, "\\'");
+                    const safeName = (p.name || '').trim().replace(/'/g, "\\'");
+                    const safeId = (p.id || '').replace(/'/g, "\\'");
+                    return `
                     <tr class="hover:bg-kibl-elevated/40 transition">
                       <td class="py-2.5 pl-3 pr-1.5 text-center font-display font-black text-kibl-gold">
-                        <button type="button" onclick="openPlayerDetail('${p.team}', '${p.name}')" class="hover:underline cursor-pointer">
+                        <button type="button" onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" class="hover:underline cursor-pointer">
                           ${(p.number !== undefined && p.number !== '' && p.number !== null) ? `#${p.number}` : '-'}
                         </button>
                       </td>
                       <td class="py-2.5 px-2.5 font-extrabold text-white whitespace-nowrap">
-                        <button type="button" onclick="openPlayerDetail('${p.team}', '${p.name}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer">${p.name}</button>
+                        <button type="button" onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" class="hover:text-kibl-gold underline decoration-dotted decoration-white/25 underline-offset-2 transition cursor-pointer">
+                          ${p.name}
+                        </button>
                       </td>
                       <td class="py-2.5 px-2 text-center font-display text-gray-300">${p.gp}</td>
                       <td class="py-2.5 px-2 text-center font-display font-bold text-emerald-400">${p.totalG}</td>
@@ -3380,12 +3496,11 @@
                       <td class="py-2.5 px-3 text-center font-display font-black text-sm sm:text-base text-kibl-gold bg-kibl-gold/10">${p.totalP}</td>
                       <td class="admin-only ${isAdmin ? '' : 'hidden'} py-2.5 pr-3 pl-1 text-center whitespace-nowrap">
                         ${!p.isAutoOnly ? `
-                          <button type="button" onclick="openPlayerModal('${p.id}')" class="text-[11px] text-kibl-gold font-bold mr-1.5">수정</button>
-                          <button type="button" onclick="askDelete('player-stat', '${p.id}', '${p.name}')" class="text-[11px] text-rose-400 font-bold">기록삭제</button>
+                          <button type="button" onclick="openPlayerModal('${p.id}')" class="text-[11px] text-kibl-gold font-bold">수정</button>
                         ` : `<span class="text-[10px] text-gray-500">경기자동</span>`}
                       </td>
                     </tr>
-                  `).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-gray-400">등록된 스케이터 선수가 없습니다.</td></tr>`}
+                  `;}).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-gray-400">등록된 스케이터 선수가 없습니다.</td></tr>`}
                 </tbody>
               </table>
             </div>
@@ -3412,26 +3527,31 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-kibl-border/70 text-xs sm:text-sm">
-                  ${teamGoalies.length ? teamGoalies.map(g => `
+                  ${teamGoalies.length ? teamGoalies.map(g => {
+                    const safeTeam = (g.team || '').replace(/'/g, "\\'");
+                    const safeName = (g.name || '').trim().replace(/'/g, "\\'");
+                    const safeId = (g.id || '').replace(/'/g, "\\'");
+                    return `
                     <tr class="hover:bg-kibl-elevated/40 transition">
                       <td class="py-2.5 pl-3 pr-1.5 text-center font-display font-black text-sky-400">
-                        <button type="button" onclick="openPlayerDetail('${g.team}', '${g.name}')" class="hover:underline cursor-pointer">
+                        <button type="button" onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" class="hover:underline cursor-pointer">
                           ${(g.number !== undefined && g.number !== '' && g.number !== null) ? `#${g.number}` : '-'}
                         </button>
                       </td>
                       <td class="py-2.5 px-2.5 font-extrabold text-white whitespace-nowrap">
-                        <button type="button" onclick="openPlayerDetail('${g.team}', '${g.name}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer">${g.name}</button>
+                        <button type="button" onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" class="hover:text-kibl-gold underline decoration-dotted decoration-white/25 underline-offset-2 transition cursor-pointer">
+                          ${g.name}
+                        </button>
                       </td>
                       <td class="py-2.5 px-2 text-center font-display text-gray-300">${g.totalGp}</td>
                       <td class="py-2.5 px-2 text-center font-display font-bold text-emerald-400">${g.totalWins}</td>
                       <td class="py-2.5 px-2 text-center font-display font-bold text-amber-400">${g.computedGaa.toFixed(2)}</td>
                       <td class="py-2.5 px-3 text-center font-display font-black text-sm sm:text-base text-sky-400 bg-sky-500/10">${Number(g.svPct || 0).toFixed(1)}%</td>
                       <td class="admin-only ${isAdmin ? '' : 'hidden'} py-2.5 pr-3 pl-1 text-center whitespace-nowrap">
-                        <button type="button" onclick="openPlayerModal('${g.id}')" class="text-[11px] text-kibl-gold font-bold mr-1.5">수정</button>
-                        <button type="button" onclick="askDelete('player-stat', '${g.id}', '${g.name}')" class="text-[11px] text-rose-400 font-bold">기록삭제</button>
+                        <button type="button" onclick="openPlayerModal('${g.id}')" class="text-[11px] text-kibl-gold font-bold">수정</button>
                       </td>
                     </tr>
-                  `).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-gray-400">등록된 골리가 없습니다.</td></tr>`}
+                  `;}).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-gray-400">등록된 골리가 없습니다.</td></tr>`}
                 </tbody>
               </table>
             </div>
@@ -3439,9 +3559,12 @@
         </div>
 
         <div class="space-y-2.5">
-          <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-1.5">
-            <span>📅</span> ${targetName} 시즌 경기 일정 및 결과 (${teamMatches.length}경기)
-          </h3>
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-1.5">
+              <span>📅</span> ${targetName} 시즌 경기 일정 및 결과 (${teamMatches.length}경기)
+            </h3>
+            <span class="text-[11px] text-gray-400">터치 시 일정/결과 상세 이동</span>
+          </div>
           <div class="space-y-2">
             ${teamMatches.length ? teamMatches.map(m => {
               const isFinal = m.status === 'FINAL';
@@ -3453,7 +3576,7 @@
               const won = isFinal && (myScore > oppScore || (isTieSO && ((isHome && m.shootoutWinner !== 'AWAY') || (!isHome && m.shootoutWinner === 'AWAY'))));
 
               return `
-                <div onclick="goToMatchScheduleDetail('${m.id}', '${m.status}')" role="button" tabindex="0" title="터치 시 일정/결과 상세 페이지로 이동"
+                <div onclick="goToScheduleMatch('${m.id}', '${m.status}')" role="button" tabindex="0"
                   class="bg-kibl-card hover:bg-kibl-elevated/60 border border-kibl-border hover:border-kibl-gold/50 rounded-2xl px-4 py-3 flex items-center justify-between gap-2 cursor-pointer transition group">
                   <div class="flex items-center gap-2.5 min-w-0">
                     <span class="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${
@@ -3465,8 +3588,10 @@
                       <div class="text-[11px] text-gray-400">${m.date} · ${m.time} · 📍 ${m.rink}</div>
                     </div>
                   </div>
-                  <div class="shrink-0 flex items-center gap-1.5 font-display font-black text-base sm:text-lg ${isFinal ? (won ? 'text-kibl-gold' : 'text-gray-400') : 'text-sky-400 text-xs'}">
-                    <span>${isFinal ? `${myScore} : ${oppScore}` : 'VS'}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="font-display font-black text-base sm:text-lg ${isFinal ? (won ? 'text-kibl-gold' : 'text-gray-400') : 'text-sky-400 text-xs'}">
+                      ${isFinal ? `${myScore} : ${oppScore}` : 'VS'}
+                    </span>
                     <span class="text-xs text-gray-500 group-hover:text-kibl-gold transition">›</span>
                   </div>
                 </div>
@@ -3479,7 +3604,6 @@
 
     function renderManageTeamsView() {
       const grid = document.getElementById('manageTeamsGrid');
-      if (!grid) return;
       grid.innerHTML = teams.map(t => `
         <div class="bg-kibl-card border border-kibl-border rounded-3xl p-4 sm:p-5 space-y-3.5">
           <div class="flex items-center justify-between gap-3">
@@ -3625,16 +3749,7 @@
     window.clearAllMatchGoalRows = function () {
       draftMatchGoals = [];
       renderMatchGoalsEditor();
-      showToast('🗑️ 이 경기의 득점 및 어시스트 목록을 모두 비웠습니다. [저장]을 누르면 반영됩니다.');
-    };
-
-    window.clearMatchGoalie = function (side) {
-      const selId = side === 'AWAY' ? 'mAwayGoalie' : 'mHomeGoalie';
-      const sel = document.getElementById(selId);
-      if (sel) {
-        sel.value = 'NONE';
-        showToast(`🗑️ ${side} 출전 골리가 삭제(선택 해제)되었습니다. [저장]을 누르면 반영됩니다.`);
-      }
+      showToast('🗑️ 해당 경기의 득점·어시스트 목록을 비웠습니다. [저장]을 눌러 확정하세요.');
     };
 
     window.updateMatchGoalField = function (idx, field, val) {
@@ -3652,15 +3767,30 @@
       const away = document.getElementById('mAway').value;
 
       if (!draftMatchGoals.length) {
-        container.innerHTML = `<div class="text-center py-3 text-[11px] text-gray-500 bg-kibl-card/60 rounded-xl border border-dashed border-kibl-border">위 점수를 입력하거나 우측 상단 <strong>[+ 득점 추가]</strong>를 누르면 득점 기록 칸이 생성됩니다.</div>`;
+        container.innerHTML = `<div class="text-center py-3 text-[11px] text-gray-500 bg-kibl-card/60 rounded-xl border border-dashed border-kibl-border">등록된 득점 기록이 없습니다. <strong>[+ 득점 추가]</strong>를 눌러 등록된 선수를 불러오세요.</div>`;
         return;
       }
 
       container.innerHTML = draftMatchGoals.map((gl, idx) => {
         const activeTeam = (gl.team === home || gl.team === away) ? gl.team : home;
         gl.team = activeTeam;
-        const teamRoster = players.filter(p => p.team === activeTeam);
-        const datalistId = `roster_dl_${idx}`;
+        const teamRoster = players
+          .filter(p => p.team === activeTeam)
+          .sort((a, b) => (Number(a.number ?? 999) - Number(b.number ?? 999)) || a.name.localeCompare(b.name));
+
+        const buildRosterOptions = (selectedVal, placeholderText) => {
+          const cleanSelected = (selectedVal || '').trim();
+          const hasMatch = cleanSelected && teamRoster.some(p => (p.name || '').trim() === cleanSelected);
+          return `
+            <option value="">${placeholderText}</option>
+            ${!hasMatch && cleanSelected ? `<option value="${cleanSelected}" selected>${cleanSelected}</option>` : ''}
+            ${teamRoster.map(p => {
+              const pName = (p.name || '').trim();
+              const label = `${p.number !== undefined && p.number !== '' && p.number !== null ? '#' + p.number + ' ' : ''}${pName}${p.pos === 'G' ? ' (G)' : ''}`;
+              return `<option value="${pName}" ${cleanSelected === pName ? 'selected' : ''}>${label}</option>`;
+            }).join('')}
+          `;
+        };
 
         return `
           <div class="bg-kibl-card border border-kibl-border rounded-2xl p-2.5 space-y-2">
@@ -3673,7 +3803,7 @@
                   <option value="3P" ${gl.period === '3P' ? 'selected' : ''}>3P</option>
                   <option value="OT" ${gl.period === 'OT' ? 'selected' : ''}>OT</option>
                 </select>
-                <input type="text" value="${gl.time || ''}" oninput="updateMatchGoalField(${idx}, 'time', this.value)" placeholder="시간 (예: 04:12)"
+                <input type="text" value="${gl.time || ''}" oninput="updateMatchGoalField(${idx}, 'time', this.value)" placeholder="시간 (04:12)"
                   class="w-24 bg-kibl-bg border border-kibl-border rounded-lg px-2 py-1 text-xs text-white focus:border-kibl-gold focus:outline-none" />
                 <select onchange="updateMatchGoalField(${idx}, 'team', this.value)" class="bg-kibl-elevated border border-kibl-border rounded-lg px-2 py-1 text-xs font-bold text-white">
                   <option value="${home}" ${activeTeam === home ? 'selected' : ''}>${home}</option>
@@ -3683,42 +3813,50 @@
               <button type="button" onclick="removeMatchGoalRow(${idx})" class="text-[11px] text-rose-400 hover:underline font-bold shrink-0">삭제</button>
             </div>
 
-            <datalist id="${datalistId}">
-              ${teamRoster.map(p => `<option value="${p.name}">${p.number ? '#' + p.number + ' ' : ''}${p.name}</option>`).join('')}
-            </datalist>
-
             <div class="grid grid-cols-3 gap-1.5">
               <div>
-                <label class="block text-[10px] font-bold text-emerald-400 mb-0.5">골 (G) · 등록선수 *</label>
+                <label class="block text-[10px] font-bold text-emerald-400 mb-0.5">골 (G) *</label>
                 <select onchange="updateMatchGoalField(${idx}, 'scorer', this.value)"
-                  class="w-full bg-kibl-bg border border-kibl-border rounded-lg px-2 py-1.5 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
-                  <option value="">-- 선수 선택 --</option>
-                  ${teamRoster.map(p => `<option value="${p.name}" ${(gl.scorer || '').trim() === p.name ? 'selected' : ''}>${p.number !== undefined && p.number !== '' && p.number !== null ? '#' + p.number + ' ' : ''}${p.name}</option>`).join('')}
-                  ${(gl.scorer && !teamRoster.some(p => p.name === gl.scorer.trim())) ? `<option value="${gl.scorer}" selected>${gl.scorer}</option>` : ''}
+                  class="w-full bg-kibl-bg border border-kibl-border rounded-lg px-1.5 py-1.5 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
+                  ${buildRosterOptions(gl.scorer, '득점 선수 선택')}
                 </select>
               </div>
               <div>
                 <label class="block text-[10px] font-bold text-sky-400 mb-0.5">어시스트 1 (A)</label>
                 <select onchange="updateMatchGoalField(${idx}, 'assist1', this.value)"
-                  class="w-full bg-kibl-bg border border-kibl-border rounded-lg px-2 py-1.5 text-xs text-white focus:border-kibl-gold focus:outline-none">
-                  <option value="">없음</option>
-                  ${teamRoster.map(p => `<option value="${p.name}" ${(gl.assist1 || '').trim() === p.name ? 'selected' : ''}>${p.number !== undefined && p.number !== '' && p.number !== null ? '#' + p.number + ' ' : ''}${p.name}</option>`).join('')}
-                  ${(gl.assist1 && !teamRoster.some(p => p.name === gl.assist1.trim())) ? `<option value="${gl.assist1}" selected>${gl.assist1}</option>` : ''}
+                  class="w-full bg-kibl-bg border border-kibl-border rounded-lg px-1.5 py-1.5 text-xs text-white focus:border-kibl-gold focus:outline-none">
+                  ${buildRosterOptions(gl.assist1, '어시스트 1')}
                 </select>
               </div>
               <div>
                 <label class="block text-[10px] font-bold text-sky-400 mb-0.5">어시스트 2 (A)</label>
                 <select onchange="updateMatchGoalField(${idx}, 'assist2', this.value)"
-                  class="w-full bg-kibl-bg border border-kibl-border rounded-lg px-2 py-1.5 text-xs text-white focus:border-kibl-gold focus:outline-none">
-                  <option value="">없음</option>
-                  ${teamRoster.map(p => `<option value="${p.name}" ${(gl.assist2 || '').trim() === p.name ? 'selected' : ''}>${p.number !== undefined && p.number !== '' && p.number !== null ? '#' + p.number + ' ' : ''}${p.name}</option>`).join('')}
-                  ${(gl.assist2 && !teamRoster.some(p => p.name === gl.assist2.trim())) ? `<option value="${gl.assist2}" selected>${gl.assist2}</option>` : ''}
+                  class="w-full bg-kibl-bg border border-kibl-border rounded-lg px-1.5 py-1.5 text-xs text-white focus:border-kibl-gold focus:outline-none">
+                  ${buildRosterOptions(gl.assist2, '어시스트 2')}
                 </select>
               </div>
             </div>
           </div>
         `;
       }).join('');
+    };
+
+    window.updateGoalieClearButtons = function () {
+      const hVal = document.getElementById('mHomeGoalie')?.value;
+      const aVal = document.getElementById('mAwayGoalie')?.value;
+      const hBtn = document.getElementById('clearHomeGoalieBtn');
+      const aBtn = document.getElementById('clearAwayGoalieBtn');
+      if (hBtn) hBtn.classList.toggle('hidden', !hVal || hVal === 'NONE');
+      if (aBtn) aBtn.classList.toggle('hidden', !aVal || aVal === 'NONE');
+    };
+
+    window.clearMatchGoalie = function (side) {
+      const sel = document.getElementById(side === 'HOME' ? 'mHomeGoalie' : 'mAwayGoalie');
+      if (sel) {
+        sel.value = 'NONE';
+        window.updateGoalieClearButtons();
+        showToast(`🥅 ${side} 출전 골리를 삭제(미출전) 처리했습니다.`);
+      }
     };
 
     function populateMatchGoalieDropdowns(presetHomeGoalieId = '', presetAwayGoalieId = '') {
@@ -3731,17 +3869,20 @@
       const aGoalies = players.filter(p => p.pos === 'G' && p.team === aTeam);
 
       if (hSelect) {
-        const currentH = presetHomeGoalieId !== undefined && presetHomeGoalieId !== null ? presetHomeGoalieId : hSelect.value;
-        hSelect.innerHTML = `<option value="">자동 / 선택 안함</option><option value="NONE">출전 골리 없음 (삭제)</option>` +
+        const currentH = presetHomeGoalieId || hSelect.value || 'NONE';
+        hSelect.innerHTML = `<option value="NONE">출전 골리 없음 (삭제)</option>` +
           hGoalies.map(g => `<option value="${g.id}">${g.number ? '#' + g.number + ' ' : ''}${g.name}</option>`).join('');
-        if (currentH === 'NONE' || (currentH && hGoalies.some(g => g.id === currentH))) hSelect.value = currentH;
+        if (currentH === 'NONE' || hGoalies.some(g => g.id === currentH)) hSelect.value = currentH;
+        else hSelect.value = 'NONE';
       }
       if (aSelect) {
-        const currentA = presetAwayGoalieId !== undefined && presetAwayGoalieId !== null ? presetAwayGoalieId : aSelect.value;
-        aSelect.innerHTML = `<option value="">자동 / 선택 안함</option><option value="NONE">출전 골리 없음 (삭제)</option>` +
+        const currentA = presetAwayGoalieId || aSelect.value || 'NONE';
+        aSelect.innerHTML = `<option value="NONE">출전 골리 없음 (삭제)</option>` +
           aGoalies.map(g => `<option value="${g.id}">${g.number ? '#' + g.number + ' ' : ''}${g.name}</option>`).join('');
-        if (currentA === 'NONE' || (currentA && aGoalies.some(g => g.id === currentA))) aSelect.value = currentA;
+        if (currentA === 'NONE' || aGoalies.some(g => g.id === currentA)) aSelect.value = currentA;
+        else aSelect.value = 'NONE';
       }
+      window.updateGoalieClearButtons();
     }
 
     window.openMatchModal = function (matchId = null) {
@@ -3751,12 +3892,8 @@
       if (matchId) {
         const m = matches.find(x => x.id === matchId);
         if (!m) return;
-        const derivedMap = m.status === 'FINAL' ? buildDerivedMatchDetailsMap() : {};
-        const derived = derivedMap[m.id] || {
-          goals: normalizeMatchGoals(m.goals),
-          homeGoalieId: m.homeGoalieId || '',
-          awayGoalieId: m.awayGoalieId || ''
-        };
+        const syncedMap = getAutoSyncedMatchData();
+        const synced = syncedMap[m.id];
 
         document.getElementById('matchModalTitle').textContent = '경기 일정 / 결과 수정';
         editId.value = m.id;
@@ -3770,8 +3907,19 @@
         document.getElementById('mAwayScore').value = m.awayScore !== null ? m.awayScore : 0;
         document.getElementById('mIsOT').checked = Boolean(m.isOT);
         document.getElementById('mShootoutWinner').value = m.shootoutWinner || 'HOME';
-        draftMatchGoals = JSON.parse(JSON.stringify(derived.goals));
-        populateMatchGoalieDropdowns(m.homeGoalieId || derived.homeGoalieId || '', m.awayGoalieId || derived.awayGoalieId || '');
+
+        const effectiveGoals = (m.status === 'FINAL' && synced)
+          ? synced.goals
+          : normalizeMatchGoals(m.goals);
+        draftMatchGoals = JSON.parse(JSON.stringify(effectiveGoals));
+
+        const effectiveHomeGoalieId = m.homeGoalieId === 'NONE'
+          ? 'NONE'
+          : (m.homeGoalieId || (synced?.homeGoalie?.id || 'NONE'));
+        const effectiveAwayGoalieId = m.awayGoalieId === 'NONE'
+          ? 'NONE'
+          : (m.awayGoalieId || (synced?.awayGoalie?.id || 'NONE'));
+        populateMatchGoalieDropdowns(effectiveHomeGoalieId, effectiveAwayGoalieId);
       } else {
         document.getElementById('matchModalTitle').textContent = '새 경기 일정 / 결과 등록';
         editId.value = '';
@@ -3788,7 +3936,7 @@
         document.getElementById('mIsOT').checked = false;
         document.getElementById('mShootoutWinner').value = 'HOME';
         draftMatchGoals = [];
-        populateMatchGoalieDropdowns('', '');
+        populateMatchGoalieDropdowns('NONE', 'NONE');
       }
       window.toggleScoreArea();
       window.updateMatchModalPreviews();
@@ -3856,6 +4004,9 @@
             .filter(gl => gl.scorer !== '' || gl.assist1 !== '' || gl.assist2 !== '')
         : [];
 
+      const homeGoalieVal = status === 'FINAL' ? (document.getElementById('mHomeGoalie')?.value || 'NONE') : '';
+      const awayGoalieVal = status === 'FINAL' ? (document.getElementById('mAwayGoalie')?.value || 'NONE') : '';
+
       const payload = {
         id,
         date: document.getElementById('mDate').value,
@@ -3865,8 +4016,8 @@
         away,
         homeScore: hs,
         awayScore: as,
-        homeGoalieId: status === 'FINAL' ? (document.getElementById('mHomeGoalie')?.value || '') : '',
-        awayGoalieId: status === 'FINAL' ? (document.getElementById('mAwayGoalie')?.value || '') : '',
+        homeGoalieId: homeGoalieVal,
+        awayGoalieId: awayGoalieVal,
         isOT: status === 'FINAL' ? (isTie ? true : document.getElementById('mIsOT').checked) : false,
         shootoutWinner: isTie ? document.getElementById('mShootoutWinner').value : null,
         status,
@@ -3874,25 +4025,45 @@
         manualGoalsLocked: status === 'FINAL' ? true : false
       };
 
+      if (status === 'FINAL') {
+        players = players.map(p => (p.team === home || p.team === away) ? { ...p, statsResetApplied: false } : p);
+      }
+
       const idx = matches.findIndex(x => x.id === id);
       if (idx > -1) matches[idx] = payload;
       else matches.push(payload);
 
       saveLocalBackup();
-      if (db) await set(ref(db, `kibl_season12/matches/${id}`), payload);
+      if (db) {
+        await set(ref(db, `kibl_season12/matches/${id}`), payload);
+        await set(ref(db, 'kibl_season12/players'), Object.fromEntries(players.map(p => [p.id, p])));
+      }
 
       closeModal('matchModal');
       renderAll();
-      showToast('✅ 경기 결과, 골리 기록 및 득점·어시스트가 자동 합산되었습니다.');
+      showToast('✅ 경기 결과, 골리 기록 및 득점·어시스트가 반영되었습니다.');
     };
+
+    /* ==================== 선수 등록 / 수정 모달 로직 ==================== */
+    function autoPopulateGoalieFieldsByTeam(teamName, isNewPlayer = true) {
+      const stats = getTeamFinishedStats(teamName);
+      const goalieHintEl = document.getElementById('goalieAutoHint');
+      if (isNewPlayer) {
+        document.getElementById('pWins').value = stats.wins;
+        document.getElementById('pGaa').value = stats.gaa.toFixed(2);
+      }
+      if (goalieHintEl) {
+        goalieHintEl.textContent = stats.gp > 0
+          ? `※ [${teamName}] 종료 경기(${stats.gp}경기) 기준 자동 반영: ${stats.wins}승 · GAA ${stats.gaa.toFixed(2)}`
+          : `※ [${teamName}] 종료된 경기가 아직 없습니다. 경기 결과 입력 시 자동 연산됩니다.`;
+      }
+    }
 
     window.onPlayerTeamSelectChange = function () {
       const editId = document.getElementById('editPlayerId')?.value;
       const selectedTeam = document.getElementById('pTeam')?.value;
-      if (!editId && selectedTeam) {
-        const teamStats = getTeamFinishedStats(selectedTeam);
-        document.getElementById('pWins').value = teamStats.wins;
-        document.getElementById('pGaa').value = teamStats.gaa.toFixed(2);
+      if (selectedTeam) {
+        autoPopulateGoalieFieldsByTeam(selectedTeam, !editId);
       }
     };
 
@@ -3900,28 +4071,26 @@
       if (!isAdmin) return;
       populateTeamSelects();
       const editId = document.getElementById('editPlayerId');
-      const goalieHintEl = document.getElementById('goalieAutoHint');
       if (playerId) {
         const p = players.find(x => x.id === playerId);
         if (!p) return;
         const teamStats = getTeamFinishedStats(p.team);
-        document.getElementById('playerModalTitle').textContent = '선수 정보 수정';
+        const gAutoMap = computeGoalieAutoStats();
+        const gAuto = gAutoMap[p.id] || { gp: 0, wins: 0 };
+
+        document.getElementById('playerModalTitle').textContent = '선수 로스터 정보 수정';
         editId.value = p.id;
         document.getElementById('pNumber').value = (p.number !== undefined && p.number !== null) ? p.number : '';
         document.getElementById('pName').value = p.name;
         document.getElementById('pTeam').value = p.team;
         document.getElementById('pPos').value = p.pos === 'G' ? 'G' : 'FW';
-        document.getElementById('pWins').value = Math.max(teamStats.wins, Number(p.wins) || 0);
-        document.getElementById('pGaa').value = p.gaa || teamStats.gaa.toFixed(2);
-        document.getElementById('pSvPct').value = p.svPct || 90.0;
 
-        const gAutoMap = computeGoalieAutoStats();
-        const gAuto = gAutoMap[p.id] || { gp: 0, wins: 0 };
-        if (goalieHintEl) {
-          goalieHintEl.textContent = gAuto.gp > 0
-            ? `※ 경기 결과 출전 자동 합산: +${gAuto.gp}경기, +${gAuto.wins}승 (GAA 자동 계산됨)`
-            : `※ 소속팀 종료 ${teamStats.gp}경기(${teamStats.wins}승 · GAA ${teamStats.gaa.toFixed(2)}) 데이터가 자동 연산됩니다.`;
-        }
+        const autoWins = gAuto.gp > 0 ? ((Number(p.wins) || 0) + gAuto.wins) : Math.max(Number(p.wins) || 0, teamStats.wins);
+        document.getElementById('pWins').value = autoWins;
+        document.getElementById('pGaa').value = (Number(p.gaa) || teamStats.gaa).toFixed(2);
+        document.getElementById('pSvPct').value = p.svPct || 91.0;
+
+        autoPopulateGoalieFieldsByTeam(p.team, false);
       } else {
         document.getElementById('playerModalTitle').textContent = presetTeamName ? `[${presetTeamName}] 신규 선수 등록` : '신규 선수 등록';
         editId.value = '';
@@ -3931,12 +4100,9 @@
           document.getElementById('pTeam').value = presetTeamName;
         }
         const activeTeam = document.getElementById('pTeam').value;
-        const teamStats = getTeamFinishedStats(activeTeam);
         document.getElementById('pPos').value = 'FW';
-        document.getElementById('pWins').value = teamStats.wins;
-        document.getElementById('pGaa').value = teamStats.gaa.toFixed(2);
         document.getElementById('pSvPct').value = '91.0';
-        if (goalieHintEl) goalieHintEl.textContent = `※ 소속팀 종료 ${teamStats.gp}경기(${teamStats.wins}승 · GAA ${teamStats.gaa.toFixed(2)})가 자동 연산됩니다.`;
+        autoPopulateGoalieFieldsByTeam(activeTeam, true);
       }
       window.toggleGoalieInput();
       openModal('playerModal');
@@ -3944,8 +4110,14 @@
 
     window.toggleGoalieInput = function () {
       const isGoalie = document.getElementById('pPos').value === 'G';
-      document.getElementById('skaterFields').classList.toggle('hidden', isGoalie);
+      const skaterBox = document.getElementById('skaterAutoInfoBox');
+      if (skaterBox) skaterBox.classList.toggle('hidden', isGoalie);
       document.getElementById('goalieFields').classList.toggle('hidden', !isGoalie);
+      if (isGoalie) {
+        const activeTeam = document.getElementById('pTeam')?.value;
+        const isNew = !document.getElementById('editPlayerId')?.value;
+        if (activeTeam) autoPopulateGoalieFieldsByTeam(activeTeam, isNew);
+      }
     };
 
     window.submitPlayerForm = async function (e) {
@@ -3971,7 +4143,8 @@
         wins: pos === 'G' ? Math.max(teamStats.wins, Number(document.getElementById('pWins').value) || 0) : 0,
         gaa: pos === 'G' ? (Number(document.getElementById('pGaa').value) || teamStats.gaa) : 0,
         svPct: pos === 'G' ? (Number(document.getElementById('pSvPct').value) || 0) : 0,
-        hideFromLeaderboard: false
+        hideFromLeaderboard: false,
+        statsResetApplied: false
       };
 
       const idx = players.findIndex(x => x.id === id);
@@ -3979,13 +4152,11 @@
       else players.push(payload);
 
       saveLocalBackup();
-      if (db) {
-        await set(ref(db, `kibl_season12/players/${id}`), payload);
-      }
+      if (db) await set(ref(db, `kibl_season12/players/${id}`), payload);
 
       closeModal('playerModal');
       renderAll();
-      showToast('✅ 선수가 등록되었습니다. 골·어시스트는 [일정/결과 → 종료 결과 → 수정]에서 등록해 주세요.');
+      showToast(`✅ [${playerName}] 선수가 등록되었습니다. (골·어시스트는 종료 경기 결과에서 입력)`);
     };
 
     window.handleLogoFileUpload = function (e, teamId) {
@@ -4102,23 +4273,70 @@
       showToast(`✅ 신규 구단 [${name}]이 추가되었습니다.`);
     };
 
+    /* ==================== 전체 선수 기록 초기화 (로스터 유지 + 기록만 0 초기화) ==================== */
+    window.askResetAllPlayerStats = function () {
+      if (!isAdmin) return;
+      const titleEl = document.getElementById('deleteConfirmTitle');
+      const labelEl = document.getElementById('deleteTargetLabel');
+      const btn = document.getElementById('confirmDeleteBtn');
+
+      if (titleEl) titleEl.textContent = '모든 선수의 기록을 초기화하시겠습니까?';
+      if (labelEl) labelEl.innerHTML = '등록된 모든 선수의 <strong>등번호 · 선수명 · 소속 구단</strong>은 그대로 유지되며,<br/><strong>골 · 어시스트 · 출전 경기수 · 골리 승수</strong> 기록만 모두 0으로 초기화됩니다.';
+      if (btn) {
+        btn.textContent = '전체 기록 초기화 실행';
+        btn.onclick = async () => {
+          players = players.map(p => ({
+            ...p,
+            gp: 0,
+            g: 0,
+            a: 0,
+            wins: 0,
+            gaa: 0,
+            svPct: 0,
+            hideFromLeaderboard: false,
+            statsResetApplied: true
+          }));
+
+          matches = matches.map(m => ({
+            ...m,
+            goals: [],
+            homeGoalieId: m.status === 'FINAL' ? 'NONE' : (m.homeGoalieId || ''),
+            awayGoalieId: m.status === 'FINAL' ? 'NONE' : (m.awayGoalieId || ''),
+            manualGoalsLocked: m.status === 'FINAL' ? true : Boolean(m.manualGoalsLocked)
+          }));
+
+          saveLocalBackup();
+          if (db) {
+            await set(ref(db, 'kibl_season12/players'), Object.fromEntries(players.map(p => [p.id, p])));
+            await set(ref(db, 'kibl_season12/matches'), Object.fromEntries(matches.map(m => [m.id, m])));
+          }
+
+          closeModal('deleteConfirmModal');
+          renderAll();
+          showToast('🔄 모든 선수의 골·출전 기록이 초기화되었습니다. (선수 명단 보존)');
+        };
+      }
+      openModal('deleteConfirmModal');
+    };
+
     window.askDelete = function (type, id, label) {
       if (!isAdmin) return;
       const titleEl = document.getElementById('deleteConfirmTitle');
       const labelEl = document.getElementById('deleteTargetLabel');
+      const btn = document.getElementById('confirmDeleteBtn');
+      if (btn) btn.textContent = '삭제 실행';
 
       if (type === 'player-permanent') {
         if (titleEl) titleEl.textContent = '선수를 영구 삭제하시겠습니까?';
-        if (labelEl) labelEl.textContent = `[${label}] 선수를 구단 로스터 및 모든 기록에서 영구 삭제합니다.`;
+        if (labelEl) labelEl.textContent = `[${label}] 선수를 구단 로스터 및 리그 전체에서 영구 삭제합니다.`;
       } else if (type === 'player-stat' || type === 'auto-player-stat') {
-        if (titleEl) titleEl.textContent = '개인기록에서만 삭제하시겠습니까?';
-        if (labelEl) labelEl.textContent = `[${label}]의 개인기록만 초기화되며, 선수등록 탭의 구단 명단은 그대로 유지됩니다.`;
+        if (titleEl) titleEl.textContent = '개인 기록만 삭제하시겠습니까?';
+        if (labelEl) labelEl.textContent = `[${label}] 선수의 개인기록만 초기화합니다. (선수등록 탭의 구단 명단은 보존됩니다)`;
       } else {
         if (titleEl) titleEl.textContent = '정말 삭제하시겠습니까?';
-        if (labelEl) labelEl.textContent = `[${label}] 항목을 삭제합니다.`;
+        if (labelEl) labelEl.textContent = `[${label}] 항목을 영구 삭제합니다.`;
       }
 
-      const btn = document.getElementById('confirmDeleteBtn');
       btn.onclick = async () => {
         if (type === 'match') {
           matches = matches.filter(x => x.id !== id);
@@ -4207,7 +4425,11 @@
                 };
               })
               .filter(gl => (gl.scorer || '').trim() || (gl.assist1 || '').trim() || (gl.assist2 || '').trim());
-            return { ...m, goals: cleanedGoals, manualGoalsLocked: true };
+            return {
+              ...m,
+              goals: cleanedGoals,
+              manualGoalsLocked: true
+            };
           });
           if (db) await set(ref(db, 'kibl_season12/matches'), Object.fromEntries(matches.map(m => [m.id, m])));
         } else if (type === 'team') {
