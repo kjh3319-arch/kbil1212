@@ -5,8 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KIBL 비어리그" />
   <meta name="format-detection" content="telephone=no" />
   <title>KOREA ICEHOCKEY BEER LEAGUE (KIBL)</title>
+
+  <!-- 카카오톡 / SNS 링크 공유 미리보기(Open Graph) & 파비콘 설정 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KOREA ICEHOCKEY BEER LEAGUE (KIBL)" />
+  <meta property="og:title" content="KOREA ICEHOCKEY BEER LEAGUE (KIBL) · 제12회 비어리그" />
+  <meta property="og:description" content="제12회 코리아 아이스하키 비어리그 실시간 팀 순위표, 심야 경기 일정/결과 및 개인 기록 대시보드" />
+  <meta property="og:url" content="https://kjh3319-arch.github.io/kbil1212/" />
+  <meta property="og:image" content="https://kjh3319-arch.github.io/kbil1212/logo.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="KOREA ICEHOCKEY BEER LEAGUE (KIBL)" />
+  <meta name="twitter:description" content="제12회 코리아 아이스하키 비어리그 실시간 팀 순위표 및 경기 일정/결과" />
+  <meta name="twitter:image" content="https://kjh3319-arch.github.io/kbil1212/logo.png" />
+  <link rel="apple-touch-icon" href="https://kjh3319-arch.github.io/kbil1212/logo.png" />
+  <link rel="icon" type="image/png" href="https://kjh3319-arch.github.io/kbil1212/logo.png" />
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 6 280 448'%3E%3Cpolygon points='180,44 316,112 316,282 180,350 44,282 44,112' fill='%23083D4F' stroke='%23E5B83B' stroke-width='12'/%3E%3Crect x='148' y='96' width='64' height='68' rx='6' fill='%23F59E0B'/%3E%3Ctext x='180' y='225' text-anchor='middle' fill='%23FFFBEB' font-family='sans-serif' font-weight='900' font-size='54'%3EBEER%3C/text%3E%3C/svg%3E" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +96,7 @@
       padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
     }
 
+    /* iOS Safari 입력창 터치 시 강제 화면 줌인 방지 */
     @supports (-webkit-touch-callout: none) {
       input[type="text"],
       input[type="number"],
@@ -89,6 +109,7 @@
       }
     }
 
+    /* 상단 헤더 & 하단 바 아이폰 노치/홈 인디케이터 안전 영역 대응 */
     header {
       padding-top: env(safe-area-inset-top, 0px);
     }
@@ -96,6 +117,7 @@
       padding-bottom: calc(0.45rem + env(safe-area-inset-bottom, 0px));
     }
 
+    /* 고정 워터마크 배경 */
     #leagueWatermarkBg {
       position: fixed;
       inset: 0;
@@ -119,6 +141,7 @@
       }
     }
 
+    /* 라이트 모드 텍스트 가독성 보정 */
     @media (prefers-color-scheme: light) {
       .text-white { color: #0F172A !important; }
       .text-gray-200 { color: #1E293B !important; }
@@ -135,6 +158,7 @@
       .mob-tab.active-nav-tab span { color: #FFFFFF !important; }
     }
 
+    /* 하단 내비게이션 선택 탭 강조 */
     .mob-tab {
       position: relative;
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -175,6 +199,7 @@
       -webkit-backdrop-filter: blur(14px);
     }
 
+    /* iOS Safari 테이블 내 정원 로고 찌그러짐 완벽 방지 */
     .team-logo-circle {
       aspect-ratio: 1 / 1;
       object-fit: cover;
@@ -236,6 +261,7 @@
       pointer-events: none;
     }
 
+    /* 무한 연속 마퀴 애니메이션 (iOS GPU 가속 적용) */
     @keyframes teamMarqueeLeftToRight {
       0% { transform: translate3d(-50%, 0, 0); }
       100% { transform: translate3d(0%, 0, 0); }
@@ -392,7 +418,9 @@
         <span>🔓 관리자 편집 모드 활성화됨</span>
         <span class="text-gray-400 hidden sm:inline">· 제12회 비어리그 공식 데이터 및 실시간 편집 활성화</span>
       </div>
-      <div class="flex items-center gap-3 shrink-0">
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 flex-wrap">
+        <button type="button" onclick="downloadOfficialLogoPng()" class="text-emerald-400 hover:underline font-extrabold">🖼️ 로고 파일(logo.png) 다운로드</button>
+        <span class="text-gray-500">|</span>
         <button type="button" onclick="openChangeAdminPinModal()" class="text-kibl-gold hover:underline font-extrabold">🔑 비밀번호 변경</button>
         <span class="text-gray-500">|</span>
         <button type="button" onclick="logoutAdmin()" class="text-gray-300 hover:text-white underline font-semibold">편집 종료(잠금)</button>
@@ -1309,7 +1337,6 @@
         });
       });
 
-      // 경기 기록에만 이름이 입력되고 선수 명단에 아직 없는 경우에도 자동 집계에 포함
       Object.entries(autoMap).forEach(([key, stats]) => {
         if (seenKeys.has(key)) return;
         const [team, name] = key.split('__');
@@ -1757,29 +1784,38 @@
           : 'UPCOMING · 예정';
 
         const scoringSummaryHtml = (isFinal && goalsList.length > 0) ? `
-          <div class="pt-3 border-t border-kibl-border/70 space-y-1.5">
+          <div class="pt-3 border-t border-kibl-border/70 space-y-2">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-kibl-gold flex items-center gap-1">
               <span>🏒</span> SCORING SUMMARY · 득점 및 어시스트
             </div>
-            <div class="space-y-1.5">
+            <div class="space-y-2">
               ${goalsList.map((gl, i) => {
                 const gTeam = gl.team || m.home;
+                const isAwayGoal = gTeam === m.away;
                 const scorerLabel = formatPlayerBadgeName(gTeam, gl.scorer) || '득점자 미입력';
                 const assists = [gl.assist1, gl.assist2]
                   .map(a => formatPlayerBadgeName(gTeam, a))
                   .filter(Boolean);
                 const timeBadge = [gl.period, gl.time].filter(Boolean).join(' ');
+
                 return `
-                  <div class="bg-kibl-bg/85 border border-kibl-border/80 rounded-xl px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="font-display font-black text-[10px] px-1.5 py-0.5 rounded bg-kibl-gold/15 text-kibl-gold shrink-0">${timeBadge || `#${i + 1}`}</span>
+                  <div class="bg-kibl-bg/85 border border-kibl-border/80 rounded-2xl px-3 py-2 flex flex-col gap-1.5 ${isAwayGoal ? 'items-end text-right' : 'items-start text-left'}">
+                    <!-- 1줄: 피리어드/시간 + 구단 로고 + 골 넣은 선수 + 1골 배지 -->
+                    <div class="flex items-center gap-1.5 flex-wrap ${isAwayGoal ? 'justify-end' : 'justify-start'}">
+                      ${!isAwayGoal ? `<span class="font-display font-black text-[10px] px-1.5 py-0.5 rounded bg-kibl-gold/15 text-kibl-gold shrink-0">${timeBadge || `#${i + 1}`}</span>` : ''}
                       ${renderTeamLogo(gTeam, 'w-4 h-4')}
-                      <span class="font-extrabold text-white">${scorerLabel}</span>
-                      <span class="text-[10px] text-gray-400">(${gTeam})</span>
+                      <span class="font-extrabold text-xs sm:text-sm text-white">${scorerLabel}</span>
+                      <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">1골</span>
+                      ${isAwayGoal ? `<span class="font-display font-black text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400 shrink-0">${timeBadge || `#${i + 1}`}</span>` : ''}
                     </div>
-                    <div class="text-[11px] text-sky-400 font-semibold">
-                      ${assists.length ? `어시스트: ${assists.join(', ')}` : '<span class="text-gray-500">단독 득점</span>'}
-                    </div>
+                    <!-- 2줄: 어시스트 선수 (골 넣은 선수 아래쪽 + 구단 로고 포함) -->
+                    ${assists.length ? `
+                      <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-sky-400 font-semibold ${isAwayGoal ? 'justify-end' : 'justify-start'}">
+                        ${renderTeamLogo(gTeam, 'w-4 h-4')}
+                        <span class="text-gray-400 font-bold">어시스트</span>
+                        <span class="text-sky-400 font-bold">${assists.join(', ')}</span>
+                      </div>
+                    ` : ''}
                   </div>
                 `;
               }).join('')}
@@ -2530,6 +2566,82 @@
 
     window.closeModal = closeModal;
     window.openModal = openModal;
+
+    /* ==================== 카카오톡 공유용 공식 BEER LEAGUE 로고(logo.png) 원클릭 생성 다운로드 ==================== */
+    window.downloadOfficialLogoPng = function () {
+      const svgMarkup = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+          <defs>
+            <radialGradient id="bgGrad" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#132232"/>
+              <stop offset="100%" stop-color="#080D14"/>
+            </radialGradient>
+          </defs>
+          <rect width="512" height="512" rx="96" fill="url(#bgGrad)"/>
+          <g transform="translate(88, 36) scale(0.93)">
+            <rect x="171" y="10" width="18" height="42" rx="5" fill="#0A4D63" stroke="#D4AF37" stroke-width="4"/>
+            <rect x="169" y="8" width="22" height="8" rx="3" fill="#E5B83B"/>
+            <path d="M188 338V386C188 416 164 434 128 441L74 451C62 453 53 445 53 434C53 424 61 416 72 414L124 405C150 400 168 388 168 364V338H188Z" fill="#0A4D63" stroke="#D4AF37" stroke-width="4"/>
+            <path d="M74 451L98 446.5V409.5L72 414C61 416 53 424 53 434C53 445 62 453 74 451Z" fill="#4B7988"/>
+            <polygon points="180,44 316,112 316,282 180,350 44,282 44,112" fill="#083D4F" stroke="#E5B83B" stroke-width="9" stroke-linejoin="round"/>
+            <polygon points="180,54 307,117 307,277 180,340 53,277 53,117" fill="none" stroke="#F3D06B" stroke-width="2.5" stroke-linejoin="round"/>
+            <g fill="#E5B83B">
+              <ellipse cx="118" cy="134" rx="5" ry="12" transform="rotate(-38 118 134)"/>
+              <ellipse cx="105" cy="118" rx="5" ry="12" transform="rotate(-38 105 118)"/>
+              <ellipse cx="93" cy="102" rx="4.5" ry="11" transform="rotate(-38 93 102)"/>
+              <ellipse cx="103" cy="146" rx="5" ry="12" transform="rotate(-55 103 146)"/>
+              <ellipse cx="87" cy="133" rx="5" ry="12" transform="rotate(-55 87 133)"/>
+              <ellipse cx="73" cy="121" rx="4.5" ry="11" transform="rotate(-55 73 121)"/>
+              <ellipse cx="242" cy="134" rx="5" ry="12" transform="rotate(38 242 134)"/>
+              <ellipse cx="255" cy="118" rx="5" ry="12" transform="rotate(38 255 118)"/>
+              <ellipse cx="267" cy="102" rx="4.5" ry="11" transform="rotate(38 267 102)"/>
+              <ellipse cx="257" cy="146" rx="5" ry="12" transform="rotate(55 257 146)"/>
+              <ellipse cx="273" cy="133" rx="5" ry="12" transform="rotate(55 273 133)"/>
+              <ellipse cx="287" cy="121" rx="4.5" ry="11" transform="rotate(55 287 121)"/>
+            </g>
+            <rect x="148" y="96" width="64" height="68" rx="6" fill="#F59E0B" stroke="#E5B83B" stroke-width="3"/>
+            <rect x="155" y="102" width="12" height="54" rx="4" fill="#FDE68A" opacity="0.65"/>
+            <path d="M142 94C142 84 150 78 160 79C165 71 177 69 185 75C193 69 205 72 209 80C218 81 223 89 220 98C218 103 212 105 206 104V116C206 119 203 121 200 121C197 121 195 119 195 116V104H162V112C162 115 159 117 156 117C153 117 151 115 151 112V104C145 104 142 99 142 94Z" fill="#FFFBEB" stroke="#E5B83B" stroke-width="2.5"/>
+            <polygon points="56,164 304,132 304,234 56,266" fill="#073545" stroke="#E5B83B" stroke-width="4"/>
+            <g transform="skewY(-7.4)">
+              <text x="180" y="216" text-anchor="middle" fill="#FFFBEB" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="48" letter-spacing="2">BEER</text>
+              <text x="180" y="264" text-anchor="middle" fill="#FFFBEB" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="45" letter-spacing="1.5">LEAGUE</text>
+            </g>
+            <line x1="106" y1="274" x2="254" y2="256" stroke="#E5B83B" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="#E5B83B">
+              <polygon points="180,268 183,275 191,275 185,280 187,287 180,283 173,287 175,280 169,275 177,275"/>
+              <polygon points="154,282 156.5,288 163,288 158,292 160,298 154,294.5 148,298 150,292 145,288 151.5,288"/>
+              <polygon points="206,277 208.5,283 215,283 210,287 212,293 206,289.5 200,293 202,287 197,283 203.5,283"/>
+              <polygon points="180,293 182.5,299 189,299 184,303 186,309 180,305.5 174,309 176,303 171,299 177.5,299"/>
+            </g>
+          </g>
+        </svg>
+      `;
+
+      const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 512, 512);
+        URL.revokeObjectURL(url);
+
+        canvas.toBlob((pngBlob) => {
+          if (!pngBlob) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(pngBlob);
+          a.download = 'logo.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('🖼️ logo.png 파일이 다운로드되었습니다! GitHub 저장소에 함께 올려주세요.');
+        }, 'image/png');
+      };
+      img.src = url;
+    };
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initApp);
