@@ -973,18 +973,12 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-400 mb-1">구분 (스케이터 / 골리)</label>
-            <select id="pPos" onchange="toggleGoalieInput(); renderPlayerModalFinishedMatches();" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm font-bold text-white">
-              <option value="FW">스케이터 (Skater)</option>
-              <option value="G">골리 (Goalie)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-400 mb-1">기본 출전 경기수 (GP)</label>
-            <input type="number" id="pGp" min="0" value="1" required class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm text-white" />
-          </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1">구분 (스케이터 / 골리)</label>
+          <select id="pPos" onchange="toggleGoalieInput(); renderPlayerModalFinishedMatches();" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm font-bold text-white">
+            <option value="FW">스케이터 (Skater)</option>
+            <option value="G">골리 (Goalie)</option>
+          </select>
         </div>
 
         <div id="skaterFields" class="space-y-1.5">
@@ -1886,13 +1880,13 @@
       return players.filter(p => p.pos === 'G').map(g => {
         const auto = autoMap[g.id] || { gp: 0, wins: 0, ga: 0 };
         const teamStats = getTeamFinishedStats(g.team);
-        const baseGp = Number(g.gp) || 0;
         const baseWins = Number(g.wins) || 0;
         const baseGaa = Number(g.gaa) || 0;
 
-        const totalGp = Math.max(teamStats.gp, baseGp, auto.gp);
+        // 소속 구단의 종료 경기 카운터로 출전 경기수(GP) 자동 적용
+        const totalGp = Math.max(teamStats.gp, auto.gp);
         const totalWins = auto.gp > 0 ? (baseWins + auto.wins) : Math.max(baseWins, teamStats.wins);
-        const totalGa = auto.gp > 0 ? ((baseGp * baseGaa) + auto.ga) : (teamStats.gp > 0 && baseGaa === 0 ? teamStats.ga : (totalGp * baseGaa));
+        const totalGa = auto.gp > 0 ? auto.ga : (teamStats.gp > 0 && baseGaa === 0 ? teamStats.ga : (totalGp * baseGaa));
         const computedGaa = totalGp > 0 ? (totalGa / totalGp) : baseGaa;
 
         return {
@@ -1920,10 +1914,9 @@
         const baseA = Number(p.a) || 0;
         const totalG = baseG + auto.g;
         const totalA = baseA + auto.a;
-        const effectiveGp = Math.max(teamFinishedGp, Number(p.gp) || 0);
         result.push({
           ...p,
-          gp: effectiveGp,
+          gp: teamFinishedGp,
           baseG,
           baseA,
           autoG: auto.g,
@@ -3455,7 +3448,6 @@
       const selectedTeam = document.getElementById('pTeam')?.value;
       if (!editId && selectedTeam) {
         const teamStats = getTeamFinishedStats(selectedTeam);
-        document.getElementById('pGp').value = teamStats.gp;
         document.getElementById('pWins').value = teamStats.wins;
         document.getElementById('pGaa').value = teamStats.gaa.toFixed(2);
       }
@@ -3478,7 +3470,6 @@
         document.getElementById('pName').value = p.name;
         document.getElementById('pTeam').value = p.team;
         document.getElementById('pPos').value = p.pos === 'G' ? 'G' : 'FW';
-        document.getElementById('pGp').value = Math.max(teamStats.gp, Number(p.gp) || 0);
         document.getElementById('pG').value = p.g || 0;
         document.getElementById('pA').value = p.a || 0;
         document.getElementById('pWins').value = Math.max(teamStats.wins, Number(p.wins) || 0);
@@ -3489,8 +3480,8 @@
         const auto = autoMap[`${p.team}__${(p.name || '').trim()}`] || { g: 0, a: 0 };
         if (hintEl) {
           hintEl.textContent = (auto.g > 0 || auto.a > 0)
-            ? `※ 경기 결과에서 자동 합산된 기록: +${auto.g}G +${auto.a}A (위 기본값과 자동 합산되어 표시됩니다)`
-            : '※ 경기 결과에 득점/어시스트를 입력하면 위 값에 자동으로 더해집니다.';
+            ? `※ 출전 경기수는 소속팀 종료 경기(${teamStats.gp}경기)로 자동 반영 · 경기 기록 +${auto.g}G +${auto.a}A 합산됨`
+            : `※ 출전 경기수는 소속팀 종료 경기 카운터(${teamStats.gp}경기)로 자동 반영됩니다.`;
         }
 
         const gAutoMap = computeGoalieAutoStats();
@@ -3511,13 +3502,12 @@
         const activeTeam = document.getElementById('pTeam').value;
         const teamStats = getTeamFinishedStats(activeTeam);
         document.getElementById('pPos').value = 'FW';
-        document.getElementById('pGp').value = teamStats.gp;
         document.getElementById('pG').value = 0;
         document.getElementById('pA').value = 0;
         document.getElementById('pWins').value = teamStats.wins;
         document.getElementById('pGaa').value = teamStats.gaa.toFixed(2);
         document.getElementById('pSvPct').value = '91.0';
-        if (hintEl) hintEl.textContent = `※ 소속팀 종료 ${teamStats.gp}경기가 자동 반영되며, 입력한 골·어시스트는 종료 경기 일정에도 자동 표기됩니다.`;
+        if (hintEl) hintEl.textContent = `※ 출전 경기수는 소속팀 종료 경기(${teamStats.gp}경기)로 자동 반영되며, 입력한 골·어시스트는 종료 경기 일정에도 자동 표기됩니다.`;
         if (goalieHintEl) goalieHintEl.textContent = `※ 소속팀 종료 ${teamStats.gp}경기(${teamStats.wins}승 · GAA ${teamStats.gaa.toFixed(2)})가 자동 연산됩니다.`;
       }
       window.toggleGoalieInput();
@@ -3629,7 +3619,7 @@
           name: pName,
           team: pTeam,
           pos,
-          gp: Math.max(teamStats.gp, Number(document.getElementById('pGp').value) || 0),
+          gp: teamStats.gp,
           g: pos === 'G' ? 0 : (Number(document.getElementById('pG').value) || 0),
           a: pos === 'G' ? 0 : (Number(document.getElementById('pA').value) || 0),
           wins: pos === 'G' ? Math.max(teamStats.wins, Number(document.getElementById('pWins').value) || 0) : 0,
@@ -3749,7 +3739,7 @@
         name: playerName,
         team: teamName,
         pos,
-        gp: Math.max(teamStats.gp, Number(document.getElementById('pGp').value) || 0),
+        gp: teamStats.gp,
         g: baseG,
         a: baseA,
         wins: pos === 'G' ? Math.max(teamStats.wins, Number(document.getElementById('pWins').value) || 0) : 0,
