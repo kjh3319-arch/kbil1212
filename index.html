@@ -691,8 +691,8 @@
         </div>
       </div>
 
-      <!-- 구단별 필터 바 -->
-      <div id="managePlayersTeamFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <!-- 구단별 선택 드롭다운 박스 -->
+      <div id="managePlayersTeamFilterBar" class="bg-kibl-card border border-kibl-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm"></div>
 
       <!-- 등록 선수 전체 로스터 테이블 -->
       <div class="bg-kibl-card border border-kibl-border rounded-3xl overflow-hidden shadow-xl">
@@ -3158,27 +3158,25 @@
         if (managePlayersTeamFilter !== 'ALL' && !teams.some(t => t.name === managePlayersTeamFilter)) {
           managePlayersTeamFilter = 'ALL';
         }
-        filterBar.innerHTML = [
-          `<button type="button" onclick="setManagePlayersTeamFilter('ALL')" class="px-3 py-1.5 rounded-full text-xs font-extrabold border transition shrink-0 ${
-            managePlayersTeamFilter === 'ALL'
-              ? 'bg-kibl-gold text-black border-kibl-gold shadow-sm'
-              : 'bg-kibl-card text-gray-300 border-kibl-border hover:border-kibl-gold/50'
-          }">전체 선수 (${players.length}명)</button>`,
-          ...teams.map(t => {
-            const cnt = players.filter(p => p.team === t.name).length;
-            const active = managePlayersTeamFilter === t.name;
-            return `
-              <button type="button" onclick="setManagePlayersTeamFilter('${t.name}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold border transition shrink-0 ${
-                active
-                  ? 'bg-kibl-gold text-black border-kibl-gold shadow-sm'
-                  : 'bg-kibl-card text-gray-300 border-kibl-border hover:border-kibl-gold/50'
-              }">
-                ${renderTeamLogo(t.name, 'w-4 h-4')}
-                <span>${t.name} (${cnt})</span>
-              </button>
-            `;
-          })
-        ].join('');
+        const selectedCount = managePlayersTeamFilter === 'ALL'
+          ? players.length
+          : players.filter(p => p.team === managePlayersTeamFilter).length;
+
+        filterBar.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="text-sm shrink-0">🛡️</span>
+            <label for="managePlayersTeamSelect" class="text-xs font-extrabold text-gray-300 whitespace-nowrap shrink-0">구단 선택:</label>
+            <select id="managePlayersTeamSelect" onchange="setManagePlayersTeamFilter(this.value)"
+              class="flex-1 sm:flex-initial sm:min-w-[210px] bg-kibl-elevated border border-kibl-border rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black text-kibl-gold focus:border-kibl-gold focus:outline-none">
+              <option value="ALL" ${managePlayersTeamFilter === 'ALL' ? 'selected' : ''}>전체 구단 보기 (${players.length}명)</option>
+              ${teams.map(t => {
+                const cnt = players.filter(p => p.team === t.name).length;
+                return `<option value="${t.name}" ${managePlayersTeamFilter === t.name ? 'selected' : ''}>${t.name} (${cnt}명)</option>`;
+              }).join('')}
+            </select>
+          </div>
+          <span class="text-[11px] font-extrabold text-gray-400 shrink-0">표시 인원 <strong class="text-white font-display">${selectedCount}</strong>명</span>
+        `;
       }
 
       const tbody = document.getElementById('managePlayersTableBody');
