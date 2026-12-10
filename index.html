@@ -1157,6 +1157,22 @@
     </div>
   </div>
 
+  <!-- ==================== 모달 8: 선수 상세 프로필 & 경기별 활약 로그 팝업 ==================== -->
+  <div id="playerDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-kibl-card border border-kibl-gold/40 rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-kibl-border pb-3 shrink-0">
+        <span class="text-[11px] font-extrabold tracking-wider uppercase text-kibl-gold flex items-center gap-1.5">
+          <span>🏒</span> PLAYER PROFILE · 선수 상세 기록
+        </span>
+        <button type="button" onclick="closeModal('playerDetailModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
+      </div>
+      <div id="playerDetailBody" class="overflow-y-auto space-y-4 flex-1 pr-0.5"></div>
+      <div class="pt-2 border-t border-kibl-border shrink-0">
+        <button type="button" onclick="closeModal('playerDetailModal')" class="w-full py-2.5 rounded-2xl bg-kibl-elevated hover:bg-gray-700 text-gray-200 font-black text-xs transition">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== Firebase Realtime Database & 전 브라우저 호환 앱 로직 ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1994,11 +2010,207 @@
       const clean = (playerName || '').trim();
       if (!clean) return '';
       const found = players.find(p => p.team === teamName && (p.name || '').trim() === clean);
-      if (found && found.number !== undefined && found.number !== null && found.number !== '') {
-        return `#${found.number} ${clean}`;
-      }
-      return clean;
+      const label = (found && found.number !== undefined && found.number !== null && found.number !== '')
+        ? `#${found.number} ${clean}`
+        : clean;
+      const safeTeam = (teamName || '').replace(/'/g, "\\'");
+      const safeName = clean.replace(/'/g, "\\'");
+      return `<button type="button" onclick="event.stopPropagation(); openPlayerDetail('${safeTeam}', '${safeName}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer text-inherit font-inherit">${label}</button>`;
     }
+
+    window.openPlayerDetail = function (teamName, playerName) {
+      const cleanName = (playerName || '').trim();
+      if (!cleanName) return;
+
+      const allSkaters = getComputedSkaters().sort((a, b) => b.totalP - a.totalP || b.totalG - a.totalG);
+      const allGoalies = getComputedGoalies().sort((a, b) => (b.svPct || 0) - (a.svPct || 0));
+
+      const goalieObj = allGoalies.find(g => g.team === teamName && (g.name || '').trim() === cleanName)
+        || allGoalies.find(g => (g.name || '').trim() === cleanName);
+      const skaterObj = allSkaters.find(s => s.team === teamName && (s.name || '').trim() === cleanName)
+        || allSkaters.find(s => (s.name || '').trim() === cleanName);
+      const basePlayer = players.find(p => p.team === teamName && (p.name || '').trim() === cleanName)
+        || players.find(p => (p.name || '').trim() === cleanName);
+
+      const activeTeam = (goalieObj || skaterObj || basePlayer)?.team || teamName;
+      const playerNum = (goalieObj || skaterObj || basePlayer)?.number;
+      const isGoalie = Boolean(goalieObj && (!skaterObj || basePlayer?.pos === 'G'));
+
+      const body = document.getElementById('playerDetailBody');
+      if (!body) return;
+
+      const derivedMap = buildDerivedMatchDetailsMap();
+      const teamFinals = matches
+        .filter(m => m.status === 'FINAL' && (m.home === activeTeam || m.away === activeTeam))
+        .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+      let rankBadge = '';
+      let statsGridHtml = '';
+      let gameLogsHtml = '';
+
+      if (isGoalie && goalieObj) {
+        const svRank = allGoalies.findIndex(g => g.id === goalieObj.id) + 1;
+        rankBadge = svRank > 0 ? `<span class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 font-display font-black text-[11px]">세이브율 ${svRank}위</span>` : '';
+
+        statsGridHtml = `
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2.5">
+              <div class="text-[10px] font-bold text-gray-400">출전</div>
+              <div class="font-display font-black text-lg text-white mt-0.5">${goalieObj.totalGp}</div>
+            </div>
+            <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2.5">
+              <div class="text-[10px] font-bold text-emerald-400">승수</div>
+              <div class="font-display font-black text-lg text-emerald-400 mt-0.5">${goalieObj.totalWins}</div>
+            </div>
+            <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2.5">
+              <div class="text-[10px] font-bold text-amber-400">GAA</div>
+              <div class="font-display font-black text-lg text-amber-400 mt-0.5">${goalieObj.computedGaa.toFixed(2)}</div>
+            </div>
+            <div class="bg-kibl-bg border border-sky-500/30 rounded-2xl p-2.5">
+              <div class="text-[10px] font-bold text-sky-400">SV%</div>
+              <div class="font-display font-black text-lg text-sky-400 mt-0.5">${Number(goalieObj.svPct || 0).toFixed(1)}%</div>
+            </div>
+          </div>
+        `;
+
+        const goalieLogs = teamFinals.map(m => {
+          const derived = derivedMap[m.id] || {};
+          const isHome = m.home === activeTeam;
+          const played = (isHome && derived.homeGoalieId === goalieObj.id) || (!isHome && derived.awayGoalieId === goalieObj.id);
+          if (!played) return '';
+          const opp = isHome ? m.away : m.home;
+          const mySc = isHome ? Number(m.homeScore) : Number(m.awayScore);
+          const oppSc = isHome ? Number(m.awayScore) : Number(m.homeScore);
+          const isTie = mySc === oppSc;
+          const won = mySc > oppSc || (isTie && ((isHome && m.shootoutWinner !== 'AWAY') || (!isHome && m.shootoutWinner === 'AWAY')));
+          return `
+            <div onclick="closeModal('playerDetailModal'); goToMatchScheduleDetail('${m.id}', 'FINAL')" role="button"
+              class="bg-kibl-bg hover:bg-kibl-elevated/70 border border-kibl-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition">
+              <div class="min-w-0">
+                <div class="text-xs font-black text-white truncate">vs ${opp} <span class="text-[10px] text-gray-400">(${m.date})</span></div>
+                <div class="text-[11px] text-gray-400 mt-0.5">스코어 ${mySc}:${oppSc} · 실점 ${oppSc}골</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-black shrink-0 ${won ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">
+                ${won ? '승리 (W)' : '패배'}
+              </span>
+            </div>
+          `;
+        }).filter(Boolean);
+
+        gameLogsHtml = goalieLogs.length
+          ? goalieLogs.join('')
+          : `<div class="text-center py-4 text-xs text-gray-500 bg-kibl-bg/60 rounded-2xl border border-kibl-border">기록된 출전 경기 로그가 없습니다.</div>`;
+      } else {
+        const sObj = skaterObj || { gp: getTeamFinishedMatchCount(activeTeam), totalG: 0, totalA: 0, totalP: 0 };
+        const ptsRank = allSkaters.findIndex(s => s.team === activeTeam && (s.name || '').trim() === cleanName) + 1;
+        const ppg = sObj.gp > 0 ? (sObj.totalP / sObj.gp).toFixed(2) : '0.00';
+        rankBadge = (ptsRank > 0 && sObj.totalP > 0) ? `<span class="px-2 py-0.5 rounded-lg bg-kibl-gold/20 text-kibl-gold font-display font-black text-[11px]">포인트 ${ptsRank}위</span>` : '';
+
+        statsGridHtml = `
+          <div class="grid grid-cols-5 gap-1.5 text-center">
+            <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2">
+              <div class="text-[10px] font-bold text-gray-400">경기</div>
+              <div class="font-display font-black text-base text-white mt-0.5">${sObj.gp}</div>
+            </div>
+            <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2">
+              <div class="text-[10px] font-bold text-emerald-400">골(G)</div>
+              <div class="font-display font-black text-base text-emerald-400 mt-0.5">${sObj.totalG}</div>
+            </div>
+            <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2">
+              <div class="text-[10px] font-bold text-sky-400">어시(A)</div>
+              <div class="font-display font-black text-base text-sky-400 mt-0.5">${sObj.totalA}</div>
+            </div>
+            <div class="bg-kibl-bg border border-kibl-gold/40 rounded-2xl p-2">
+              <div class="text-[10px] font-bold text-kibl-gold">포인트</div>
+              <div class="font-display font-black text-base text-kibl-gold mt-0.5">${sObj.totalP}</div>
+            </div>
+            <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-2">
+              <div class="text-[10px] font-bold text-gray-400">경기당P</div>
+              <div class="font-display font-black text-sm text-gray-200 mt-1">${ppg}</div>
+            </div>
+          </div>
+        `;
+
+        const skaterLogs = teamFinals.map(m => {
+          const derived = derivedMap[m.id] || { goals: [] };
+          const opp = m.home === activeTeam ? m.away : m.home;
+          const mySc = m.home === activeTeam ? Number(m.homeScore) : Number(m.awayScore);
+          const oppSc = m.home === activeTeam ? Number(m.awayScore) : Number(m.homeScore);
+          let gCnt = 0;
+          let aCnt = 0;
+          const events = [];
+
+          derived.goals.forEach(gl => {
+            if ((gl.team || m.home) !== activeTeam) return;
+            const pLabel = [gl.period, gl.time].filter(Boolean).join(' ');
+            if ((gl.scorer || '').trim() === cleanName) {
+              gCnt += 1;
+              events.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">🚨 골${pLabel ? ` (${pLabel})` : ''}</span>`);
+            }
+            if ((gl.assist1 || '').trim() === cleanName || (gl.assist2 || '').trim() === cleanName) {
+              aCnt += 1;
+              events.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 font-bold text-[10px]">🎯 어시${pLabel ? ` (${pLabel})` : ''}</span>`);
+            }
+          });
+
+          if (gCnt === 0 && aCnt === 0) return '';
+          return `
+            <div onclick="closeModal('playerDetailModal'); goToMatchScheduleDetail('${m.id}', 'FINAL')" role="button"
+              class="bg-kibl-bg hover:bg-kibl-elevated/70 border border-kibl-border rounded-2xl px-3.5 py-2.5 space-y-1.5 cursor-pointer transition">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-black text-white truncate">vs ${opp} <span class="text-[10px] text-gray-400">(${m.date} · ${mySc}:${oppSc})</span></div>
+                <span class="font-display font-black text-xs text-kibl-gold shrink-0">${gCnt}G ${aCnt}A</span>
+              </div>
+              <div class="flex flex-wrap gap-1">${events.join('')}</div>
+            </div>
+          `;
+        }).filter(Boolean);
+
+        gameLogsHtml = skaterLogs.length
+          ? skaterLogs.join('')
+          : `<div class="text-center py-4 text-xs text-gray-500 bg-kibl-bg/60 rounded-2xl border border-kibl-border">종료된 경기에서 기록된 득점·어시스트 내역이 없습니다.</div>`;
+      }
+
+      body.innerHTML = `
+        <div class="hero-card-bg border border-kibl-gold/35 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div onclick="closeModal('playerDetailModal'); openTeamDetail('${activeTeam}')" role="button" class="cursor-pointer shrink-0">
+              ${renderTeamLogo(activeTeam, 'w-14 h-14')}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-kibl-elevated text-gray-200">${isGoalie ? 'GOALIE · 골리' : 'SKATER · 스케이터'}</span>
+                ${rankBadge}
+              </div>
+              <div class="font-black text-xl text-white mt-1 flex items-center gap-1.5 truncate">
+                ${(playerNum !== undefined && playerNum !== '' && playerNum !== null) ? `<span class="font-display text-kibl-gold">#${playerNum}</span>` : ''}
+                <span>${cleanName}</span>
+              </div>
+              <button type="button" onclick="closeModal('playerDetailModal'); openTeamDetail('${activeTeam}')" class="text-xs font-bold text-gray-400 hover:text-kibl-gold transition mt-0.5">
+                🛡️ ${activeTeam} 팀 페이지 보기 →
+              </button>
+            </div>
+          </div>
+          ${isAdmin && basePlayer ? `
+            <button type="button" onclick="closeModal('playerDetailModal'); openPlayerModal('${basePlayer.id}')" class="px-2.5 py-1.5 rounded-xl bg-kibl-elevated hover:bg-kibl-gold hover:text-black border border-kibl-border text-[11px] font-extrabold text-kibl-gold transition shrink-0">
+              정보 수정
+            </button>
+          ` : ''}
+        </div>
+
+        ${statsGridHtml}
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-black text-gray-300">📋 제12회 비어리그 경기별 활약 기록</h4>
+            <span class="text-[10px] text-gray-500">터치 시 해당 경기 이동</span>
+          </div>
+          <div class="space-y-2">${gameLogsHtml}</div>
+        </div>
+      `;
+
+      openModal('playerDetailModal');
+    };
 
     async function initApp() {
       loadLocalBackup();
@@ -2284,12 +2496,12 @@
           const rankNum = rankIdx + 1;
           const medal = rankNum === 1 ? '🥇' : rankNum === 2 ? '🥈' : '🥉';
           return `
-            <div class="flex items-center justify-between gap-2 py-1.5 ${rankIdx > 0 ? 'border-t border-kibl-border/60' : ''}">
+            <div onclick="openPlayerDetail('${item.team}', '${item.name}')" role="button" class="flex items-center justify-between gap-2 py-1.5 hover:bg-kibl-elevated/40 rounded-lg px-1 cursor-pointer transition ${rankIdx > 0 ? 'border-t border-kibl-border/60' : ''}">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="text-xs font-display font-black w-4 text-center shrink-0">${medal}</span>
                 ${renderTeamLogo(item.team, rankNum === 1 ? 'w-7 h-7' : 'w-6 h-6')}
                 <div class="min-w-0">
-                  <div class="${rankNum === 1 ? 'font-black text-xs sm:text-sm text-white' : 'font-bold text-xs text-gray-200'} truncate">${item.name}</div>
+                  <div class="${rankNum === 1 ? 'font-black text-xs sm:text-sm text-white' : 'font-bold text-xs text-gray-200'} hover:text-kibl-gold truncate">${item.name}</div>
                   <div class="text-[10px] text-gray-400 truncate">${item.team}</div>
                 </div>
               </div>
@@ -2765,7 +2977,11 @@
         return `
         <tr class="hover:bg-kibl-elevated/40 transition">
           <td class="py-2.5 pl-2.5 pr-1 text-center font-display font-black text-gray-400">${rank}</td>
-          <td class="py-2.5 px-2 font-bold text-white whitespace-nowrap">${rank === 1 ? '<span class="mr-1">👑</span>' : ''}${p.number !== undefined && p.number !== '' && p.number !== null ? `<span class="font-display text-xs font-black text-kibl-gold mr-1">#${p.number}</span>` : ''}${p.name}</td>
+          <td class="py-2.5 px-2 font-bold text-white whitespace-nowrap">
+            <button type="button" onclick="openPlayerDetail('${p.team}', '${p.name}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer text-left">
+              ${rank === 1 ? '<span class="mr-1">👑</span>' : ''}${p.number !== undefined && p.number !== '' && p.number !== null ? `<span class="font-display text-xs font-black text-kibl-gold mr-1">#${p.number}</span>` : ''}${p.name}
+            </button>
+          </td>
           <td class="py-2.5 px-2">
             <div onclick="openTeamDetail('${p.team}')" role="button" class="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-gray-300 hover:text-kibl-gold cursor-pointer">
               ${renderTeamLogo(p.team, 'w-5 h-5')}
@@ -2792,7 +3008,11 @@
         return `
         <tr class="hover:bg-kibl-elevated/40 transition">
           <td class="py-2.5 pl-2.5 pr-1 text-center font-display font-black text-gray-400">${rank}</td>
-          <td class="py-2.5 px-2 font-bold text-white whitespace-nowrap">${rank === 1 ? '<span class="mr-1">👑</span>' : ''}${g.number !== undefined && g.number !== '' && g.number !== null ? `<span class="font-display text-xs font-black text-sky-400 mr-1">#${g.number}</span>` : ''}${g.name}</td>
+          <td class="py-2.5 px-2 font-bold text-white whitespace-nowrap">
+            <button type="button" onclick="openPlayerDetail('${g.team}', '${g.name}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer text-left">
+              ${rank === 1 ? '<span class="mr-1">👑</span>' : ''}${g.number !== undefined && g.number !== '' && g.number !== null ? `<span class="font-display text-xs font-black text-sky-400 mr-1">#${g.number}</span>` : ''}${g.name}
+            </button>
+          </td>
           <td class="py-2.5 px-2">
             <div onclick="openTeamDetail('${g.team}')" role="button" class="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-gray-300 hover:text-kibl-gold cursor-pointer">
               ${renderTeamLogo(g.team, 'w-5 h-5')}
@@ -2959,10 +3179,10 @@
                   ${rosterCount ? [
                     ...teamSkaters.map(p => `
                       <div class="flex items-center justify-between gap-1 py-0.5 text-[11px] text-gray-300 border-b border-kibl-border/40 min-w-0">
-                        <div class="flex items-center gap-1 min-w-0">
+                        <button type="button" onclick="openPlayerDetail('${p.team}', '${p.name}')" class="flex items-center gap-1 min-w-0 hover:text-kibl-gold cursor-pointer text-left">
                           ${p.number !== undefined && p.number !== '' && p.number !== null ? `<span class="font-display font-black text-kibl-gold shrink-0">#${p.number}</span>` : ''}
-                          <span class="font-bold text-white truncate">${p.name}</span>
-                        </div>
+                          <span class="font-bold text-white hover:text-kibl-gold truncate">${p.name}</span>
+                        </button>
                         <div class="flex items-center gap-1 shrink-0 font-display text-[10px]">
                           <span class="text-emerald-400 font-bold">${p.totalG}G</span>
                           <span class="text-sky-400 font-bold">${p.totalA}A</span>
@@ -2975,11 +3195,11 @@
                     `),
                     ...teamGoalies.map(g => `
                       <div class="flex items-center justify-between gap-1 py-0.5 text-[11px] text-gray-300 border-b border-kibl-border/40 min-w-0">
-                        <div class="flex items-center gap-1 min-w-0">
+                        <button type="button" onclick="openPlayerDetail('${g.team}', '${g.name}')" class="flex items-center gap-1 min-w-0 hover:text-kibl-gold cursor-pointer text-left">
                           ${g.number !== undefined && g.number !== '' && g.number !== null ? `<span class="font-display font-black text-sky-400 shrink-0">#${g.number}</span>` : ''}
-                          <span class="font-bold text-white truncate">${g.name}</span>
+                          <span class="font-bold text-white hover:text-kibl-gold truncate">${g.name}</span>
                           <span class="text-[9px] text-sky-400 font-extrabold shrink-0">(G)</span>
-                        </div>
+                        </button>
                         <div class="flex items-center gap-1 shrink-0 font-display text-[10px]">
                           <span class="text-sky-400 font-bold">${Number(g.svPct || 0).toFixed(1)}%</span>
                           ${isAdmin ? `
@@ -3147,9 +3367,13 @@
                   ${teamSkaters.length ? teamSkaters.map(p => `
                     <tr class="hover:bg-kibl-elevated/40 transition">
                       <td class="py-2.5 pl-3 pr-1.5 text-center font-display font-black text-kibl-gold">
-                        ${(p.number !== undefined && p.number !== '' && p.number !== null) ? `#${p.number}` : '-'}
+                        <button type="button" onclick="openPlayerDetail('${p.team}', '${p.name}')" class="hover:underline cursor-pointer">
+                          ${(p.number !== undefined && p.number !== '' && p.number !== null) ? `#${p.number}` : '-'}
+                        </button>
                       </td>
-                      <td class="py-2.5 px-2.5 font-extrabold text-white whitespace-nowrap">${p.name}</td>
+                      <td class="py-2.5 px-2.5 font-extrabold text-white whitespace-nowrap">
+                        <button type="button" onclick="openPlayerDetail('${p.team}', '${p.name}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer">${p.name}</button>
+                      </td>
                       <td class="py-2.5 px-2 text-center font-display text-gray-300">${p.gp}</td>
                       <td class="py-2.5 px-2 text-center font-display font-bold text-emerald-400">${p.totalG}</td>
                       <td class="py-2.5 px-2 text-center font-display font-bold text-sky-400">${p.totalA}</td>
@@ -3191,9 +3415,13 @@
                   ${teamGoalies.length ? teamGoalies.map(g => `
                     <tr class="hover:bg-kibl-elevated/40 transition">
                       <td class="py-2.5 pl-3 pr-1.5 text-center font-display font-black text-sky-400">
-                        ${(g.number !== undefined && g.number !== '' && g.number !== null) ? `#${g.number}` : '-'}
+                        <button type="button" onclick="openPlayerDetail('${g.team}', '${g.name}')" class="hover:underline cursor-pointer">
+                          ${(g.number !== undefined && g.number !== '' && g.number !== null) ? `#${g.number}` : '-'}
+                        </button>
                       </td>
-                      <td class="py-2.5 px-2.5 font-extrabold text-white whitespace-nowrap">${g.name}</td>
+                      <td class="py-2.5 px-2.5 font-extrabold text-white whitespace-nowrap">
+                        <button type="button" onclick="openPlayerDetail('${g.team}', '${g.name}')" class="hover:text-kibl-gold hover:underline transition cursor-pointer">${g.name}</button>
+                      </td>
                       <td class="py-2.5 px-2 text-center font-display text-gray-300">${g.totalGp}</td>
                       <td class="py-2.5 px-2 text-center font-display font-bold text-emerald-400">${g.totalWins}</td>
                       <td class="py-2.5 px-2 text-center font-display font-bold text-amber-400">${g.computedGaa.toFixed(2)}</td>
