@@ -1725,6 +1725,90 @@
       return [];
     }
 
+    /* ==================== 개인 기록 등록 선수 → 각 팀 종료 경기(FINAL) 자동 반영 매핑 ==================== */
+    function buildDerivedMatchDetailsMap() {
+      const derivedMap = {};
+      const finalMatchesAsc = matches
+        .filter(m => m.status === 'FINAL')
+        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+      finalMatchesAsc.forEach(m => {
+        derivedMap[m.id] = {
+          goals: normalizeMatchGoals(m.goals).map(gl => ({ ...gl })),
+          homeGoalieId: m.homeGoalieId || '',
+          awayGoalieId: m.awayGoalieId || ''
+        };
+      });
+
+      const autoRecorded = computeMatchAutoStats();
+
+      // 1. 개인 기록에 등록된 스케이터의 잔여 G/A를 각 팀의 종료 경기에 자동 반영
+      players.filter(p => p.pos !== 'G').forEach(p => {
+        const teamName = p.team;
+        const playerName = (p.name || '').trim();
+        if (!teamName || !playerName) return;
+
+        const key = `${teamName}__${playerName}`;
+        const alreadyInMatch = autoRecorded[key] || { g: 0, a: 0 };
+        const totalG = (Number(p.g) || 0) + alreadyInMatch.g;
+        const totalA = (Number(p.a) || 0) + alreadyInMatch.a;
+        let remG = Math.max(0, totalG - alreadyInMatch.g);
+        let remA = Math.max(0, totalA - alreadyInMatch.a);
+        if (remG === 0 && remA === 0) return;
+
+        const teamFinals = finalMatchesAsc.filter(m => m.home === teamName || m.away === teamName);
+        if (!teamFinals.length) return;
+
+        let idxCursor = 0;
+        while (remG > 0) {
+          const targetM = teamFinals[idxCursor % teamFinals.length];
+          const entry = derivedMap[targetM.id];
+          const emptySlot = entry.goals.find(gl => (gl.team || targetM.home) === teamName && !(gl.scorer || '').trim());
+          if (emptySlot) {
+            emptySlot.scorer = playerName;
+          } else {
+            entry.goals.push({ period: '1P', time: '', team: teamName, scorer: playerName, assist1: '', assist2: '' });
+          }
+          remG -= 1;
+          idxCursor += 1;
+        }
+
+        idxCursor = 0;
+        while (remA > 0) {
+          const targetM = teamFinals[idxCursor % teamFinals.length];
+          const entry = derivedMap[targetM.id];
+          const slotA1 = entry.goals.find(gl => (gl.team || targetM.home) === teamName && !(gl.assist1 || '').trim() && (gl.scorer || '').trim() !== playerName && (gl.assist2 || '').trim() !== playerName);
+          const slotA2 = entry.goals.find(gl => (gl.team || targetM.home) === teamName && !(gl.assist2 || '').trim() && (gl.scorer || '').trim() !== playerName && (gl.assist1 || '').trim() !== playerName);
+          if (slotA1) {
+            slotA1.assist1 = playerName;
+          } else if (slotA2) {
+            slotA2.assist2 = playerName;
+          } else {
+            entry.goals.push({ period: '1P', time: '', team: teamName, scorer: '', assist1: playerName, assist2: '' });
+          }
+          remA -= 1;
+          idxCursor += 1;
+        }
+      });
+
+      // 2. 개인 기록에 등록된 골리를 각 팀의 종료 경기에 자동 반영
+      players.filter(p => p.pos === 'G').forEach(g => {
+        const teamName = g.team;
+        if (!teamName) return;
+        const teamFinals = finalMatchesAsc.filter(m => m.home === teamName || m.away === teamName);
+        teamFinals.forEach(m => {
+          const entry = derivedMap[m.id];
+          if (m.home === teamName && !entry.homeGoalieId) {
+            entry.homeGoalieId = g.id;
+          } else if (m.away === teamName && !entry.awayGoalieId) {
+            entry.awayGoalieId = g.id;
+          }
+        });
+      });
+
+      return derivedMap;
+    }
+
     /* ==================== 구단별 종료 경기(FINAL) 수 및 전적 자동 계산 ==================== */
     function getTeamFinishedMatchCount(teamName) {
       if (!teamName) return 0;
@@ -2276,6 +2360,8 @@
         return;
       }
 
+      const derivedDetailsMap = matchStatusFilter === 'FINAL' ? buildDerivedMatchDetailsMap() : {};
+
       listEl.innerHTML = filtered.map((m, idx) => {
         const isFinal = m.status === 'FINAL';
         const hs = Number(m.homeScore) || 0;
@@ -2284,9 +2370,10 @@
         const homeWon = isFinal && (hs > as || (isTie && m.shootoutWinner !== 'AWAY'));
         const awayWon = isFinal && !homeWon;
         const dday = !isFinal ? getMatchDdayInfo(m.date, m.time) : null;
-        const goals = normalizeMatchGoals(m.goals);
-        const homeGoalieObj = isFinal && m.homeGoalieId ? players.find(p => p.id === m.homeGoalieId) : null;
-        const awayGoalieObj = isFinal && m.awayGoalieId ? players.find(p => p.id === m.awayGoalieId) : null;
+        const derived = isFinal ? (derivedDetailsMap[m.id] || { goals: normalizeMatchGoals(m.goals), homeGoalieId: m.homeGoalieId, awayGoalieId: m.awayGoalieId }) : { goals: [] };
+        const goals = derived.goals;
+        const homeGoalieObj = isFinal && derived.homeGoalieId ? players.find(p => p.id === derived.homeGoalieId) : null;
+        const awayGoalieObj = isFinal && derived.awayGoalieId ? players.find(p => p.id === derived.awayGoalieId) : null;
 
         return `
           <div id="match-card-${m.id}" style="animation-delay:${Math.min(idx * 35, 280)}ms" class="animate-fade-up bg-kibl-card border border-kibl-border rounded-3xl p-4 sm:p-5 space-y-3 shadow-md transition-all">
@@ -2359,44 +2446,57 @@
                 <div class="text-[11px] font-extrabold text-gray-400 mb-1">🏒 득점 · 어시스트 및 출전 골리 현황</div>
                 ${goals.map(gl => {
                   const gTeam = gl.team || m.home;
+                  const isAwayGoal = gTeam === m.away;
                   const periodLabel = [gl.period, gl.time].filter(Boolean).join(' ');
                   const assists = [gl.assist1, gl.assist2].map(x => (x || '').trim()).filter(Boolean);
                   const hasScorer = Boolean((gl.scorer || '').trim());
                   return `
-                    <div class="space-y-1 text-left">
-                      ${hasScorer ? `
+                    <div class="space-y-1 ${isAwayGoal ? 'text-right' : 'text-left'}">
+                      ${hasScorer ? (isAwayGoal ? `
+                        <div class="flex items-center justify-end gap-2">
+                          <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">1골</span>
+                          <span class="text-xs sm:text-sm font-extrabold text-white">${formatPlayerBadgeName(gTeam, gl.scorer)}</span>
+                          <span class="w-16 shrink-0 text-right text-[11px] font-display font-bold text-gray-400">${periodLabel}</span>
+                        </div>
+                      ` : `
                         <div class="flex items-center gap-2">
                           <span class="w-16 shrink-0 text-[11px] font-display font-bold text-gray-400">${periodLabel}</span>
-                          ${renderTeamLogo(gTeam, 'w-5 h-5')}
                           <span class="text-xs sm:text-sm font-extrabold text-white">${formatPlayerBadgeName(gTeam, gl.scorer)}</span>
                           <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">1골</span>
                         </div>
-                      ` : ''}
-                      ${assists.map(aName => `
+                      `) : ''}
+                      ${assists.map(aName => isAwayGoal ? `
+                        <div class="flex items-center justify-end gap-2">
+                          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400">1어시</span>
+                          <span class="text-[11px] sm:text-xs font-medium text-gray-300">${formatPlayerBadgeName(gTeam, aName)}</span>
+                          <span class="w-16 shrink-0 text-right text-[11px] font-display font-bold text-gray-400">${!hasScorer ? periodLabel : ''}</span>
+                        </div>
+                      ` : `
                         <div class="flex items-center gap-2">
                           <span class="w-16 shrink-0 text-[11px] font-display font-bold text-gray-400">${!hasScorer ? periodLabel : ''}</span>
-                          ${renderTeamLogo(gTeam, 'w-5 h-5')}
-                          <span class="text-xs sm:text-sm font-extrabold text-white">${formatPlayerBadgeName(gTeam, aName)}</span>
-                          <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400">1어시</span>
+                          <span class="text-[11px] sm:text-xs font-medium text-gray-300">${formatPlayerBadgeName(gTeam, aName)}</span>
+                          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400">1어시</span>
                         </div>
                       `).join('')}
                     </div>
                   `;
                 }).join('')}
                 ${(homeGoalieObj || awayGoalieObj) ? `
-                  <div class="flex flex-wrap items-center gap-2 pt-1">
-                    ${homeGoalieObj ? `
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-kibl-bg border border-kibl-border text-[11px] font-bold text-sky-300">
-                        ${renderTeamLogo(m.home, 'w-4 h-4')}
-                        <span>🥅 ${formatPlayerBadgeName(m.home, homeGoalieObj.name)}</span>
-                      </span>
-                    ` : ''}
-                    ${awayGoalieObj ? `
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-kibl-bg border border-kibl-border text-[11px] font-bold text-sky-300">
-                        ${renderTeamLogo(m.away, 'w-4 h-4')}
-                        <span>🥅 ${formatPlayerBadgeName(m.away, awayGoalieObj.name)}</span>
-                      </span>
-                    ` : ''}
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <div>
+                      ${homeGoalieObj ? `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-kibl-bg border border-kibl-border text-[11px] font-bold text-sky-300">
+                          <span>🥅 ${formatPlayerBadgeName(m.home, homeGoalieObj.name)}</span>
+                        </span>
+                      ` : ''}
+                    </div>
+                    <div class="ml-auto text-right">
+                      ${awayGoalieObj ? `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-kibl-bg border border-kibl-border text-[11px] font-bold text-sky-300">
+                          <span>🥅 ${formatPlayerBadgeName(m.away, awayGoalieObj.name)}</span>
+                        </span>
+                      ` : ''}
+                    </div>
                   </div>
                 ` : ''}
               </div>
