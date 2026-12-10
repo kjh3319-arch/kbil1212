@@ -3185,9 +3185,24 @@
       const computedSkaters = getComputedSkaters();
       const computedGoalies = getComputedGoalies();
 
+      const getPlayerRegOrder = (p, fallbackIdx) => {
+        if (typeof p.createdAt === 'number') return p.createdAt;
+        const idNum = Number(String(p.id || '').replace(/\D+/g, ''));
+        return idNum > 0 ? idNum : fallbackIdx;
+      };
+
       const filteredPlayers = players
+        .map((p, idx) => ({ ...p, _regOrder: getPlayerRegOrder(p, idx) }))
         .filter(p => managePlayersTeamFilter === 'ALL' || p.team === managePlayersTeamFilter)
-        .sort((a, b) => a.team.localeCompare(b.team) || (Number(a.number ?? 999) - Number(b.number ?? 999)) || a.name.localeCompare(b.name));
+        .sort((a, b) => {
+          const numA = (a.number !== undefined && a.number !== '' && a.number !== null) ? Number(a.number) : 9999;
+          const numB = (b.number !== undefined && b.number !== '' && b.number !== null) ? Number(b.number) : 9999;
+          if (numA !== numB) return numA - numB;
+          if (managePlayersTeamFilter === 'ALL' && a._regOrder !== b._regOrder) {
+            return a._regOrder - b._regOrder;
+          }
+          return a.name.localeCompare(b.name);
+        });
 
       if (!filteredPlayers.length) {
         tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-gray-400">등록된 선수가 없습니다. 우측 상단 <strong>[+ 신규 선수 등록]</strong> 버튼으로 선수를 등록하세요.</td></tr>`;
