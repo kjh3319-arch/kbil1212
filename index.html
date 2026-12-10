@@ -897,15 +897,23 @@
             <!-- 출전 골리 선택 (승수·GP·GAA 자동 연동) -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <div>
-                <label class="block text-[10px] font-bold text-kibl-gold mb-1">🥅 HOME 출전 골리 (선택)</label>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[10px] font-bold text-kibl-gold">🥅 HOME 출전 골리</label>
+                  <button type="button" onclick="clearMatchGoalie('HOME')" class="text-[10px] text-rose-400 hover:underline font-bold">삭제</button>
+                </div>
                 <select id="mHomeGoalie" class="w-full bg-kibl-card border border-kibl-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
-                  <option value="">선택 안함</option>
+                  <option value="">자동 / 선택 안함</option>
+                  <option value="NONE">출전 골리 없음 (삭제)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-sky-400 mb-1">🥅 AWAY 출전 골리 (선택)</label>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[10px] font-bold text-sky-400">🥅 AWAY 출전 골리</label>
+                  <button type="button" onclick="clearMatchGoalie('AWAY')" class="text-[10px] text-rose-400 hover:underline font-bold">삭제</button>
+                </div>
                 <select id="mAwayGoalie" class="w-full bg-kibl-card border border-kibl-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
-                  <option value="">선택 안함</option>
+                  <option value="">자동 / 선택 안함</option>
+                  <option value="NONE">출전 골리 없음 (삭제)</option>
                 </select>
               </div>
             </div>
@@ -928,11 +936,16 @@
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <div class="text-xs font-black text-kibl-gold">🏒 득점 및 어시스트 기록</div>
-                  <div class="text-[10px] text-gray-400">점수를 입력하면 득점 칸이 자동 생성됩니다.</div>
+                  <div class="text-[10px] text-gray-400">개별 삭제 또는 전체 초기화로 기록을 지울 수 있습니다.</div>
                 </div>
-                <button type="button" onclick="addMatchGoalRow()" class="px-2.5 py-1.5 rounded-xl bg-kibl-gold/20 hover:bg-kibl-gold hover:text-black border border-kibl-gold/50 text-kibl-gold font-black text-[11px] transition shrink-0">
-                  + 득점 추가
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="clearAllMatchGoalRows()" class="px-2 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 hover:text-white border border-rose-500/40 text-rose-400 font-bold text-[11px] transition">
+                    전체 초기화
+                  </button>
+                  <button type="button" onclick="addMatchGoalRow()" class="px-2.5 py-1.5 rounded-xl bg-kibl-gold/20 hover:bg-kibl-gold hover:text-black border border-kibl-gold/50 text-kibl-gold font-black text-[11px] transition">
+                    + 득점 추가
+                  </button>
+                </div>
               </div>
               <div id="matchGoalsEditorList" class="space-y-2"></div>
             </div>
@@ -1730,13 +1743,14 @@
         derivedMap[m.id] = {
           goals: normalizeMatchGoals(m.goals).map(gl => ({ ...gl })),
           homeGoalieId: m.homeGoalieId || '',
-          awayGoalieId: m.awayGoalieId || ''
+          awayGoalieId: m.awayGoalieId || '',
+          manualGoalsLocked: Boolean(m.manualGoalsLocked)
         };
       });
 
       const autoRecorded = computeMatchAutoStats();
 
-      // 1. 개인 기록에 등록된 스케이터의 잔여 G/A를 각 팀의 종료 경기에 자동 반영
+      // 1. 개인 기록에 등록된 스케이터의 잔여 G/A를 각 팀의 종료 경기에 자동 반영 (관리자가 수동 초기화/수정한 경기는 제외)
       players.filter(p => p.pos !== 'G').forEach(p => {
         const teamName = p.team;
         const playerName = (p.name || '').trim();
@@ -1750,7 +1764,7 @@
         let remA = Math.max(0, totalA - alreadyInMatch.a);
         if (remG === 0 && remA === 0) return;
 
-        const teamFinals = finalMatchesAsc.filter(m => m.home === teamName || m.away === teamName);
+        const teamFinals = finalMatchesAsc.filter(m => !m.manualGoalsLocked && (m.home === teamName || m.away === teamName));
         if (!teamFinals.length) return;
 
         let idxCursor = 0;
@@ -1785,16 +1799,16 @@
         }
       });
 
-      // 2. 개인 기록에 등록된 골리를 각 팀의 종료 경기에 자동 반영
+      // 2. 개인 기록에 등록된 골리를 각 팀의 종료 경기에 자동 반영 ('NONE'으로 명시 삭제된 경우 제외)
       players.filter(p => p.pos === 'G').forEach(g => {
         const teamName = g.team;
         if (!teamName) return;
         const teamFinals = finalMatchesAsc.filter(m => m.home === teamName || m.away === teamName);
         teamFinals.forEach(m => {
           const entry = derivedMap[m.id];
-          if (m.home === teamName && !entry.homeGoalieId) {
+          if (m.home === teamName && !entry.homeGoalieId && m.homeGoalieId !== 'NONE') {
             entry.homeGoalieId = g.id;
-          } else if (m.away === teamName && !entry.awayGoalieId) {
+          } else if (m.away === teamName && !entry.awayGoalieId && m.awayGoalieId !== 'NONE') {
             entry.awayGoalieId = g.id;
           }
         });
@@ -1869,8 +1883,8 @@
         const homeWon = hs > as || (isTie && m.shootoutWinner !== 'AWAY');
         const awayWon = !homeWon;
 
-        if (m.homeGoalieId) bumpGoalie(m.homeGoalieId, homeWon, as);
-        if (m.awayGoalieId) bumpGoalie(m.awayGoalieId, awayWon, hs);
+        if (m.homeGoalieId && m.homeGoalieId !== 'NONE') bumpGoalie(m.homeGoalieId, homeWon, as);
+        if (m.awayGoalieId && m.awayGoalieId !== 'NONE') bumpGoalie(m.awayGoalieId, awayWon, hs);
       });
       return map;
     }
@@ -2365,8 +2379,8 @@
         const dday = !isFinal ? getMatchDdayInfo(m.date, m.time) : null;
         const derived = isFinal ? (derivedDetailsMap[m.id] || { goals: normalizeMatchGoals(m.goals), homeGoalieId: m.homeGoalieId, awayGoalieId: m.awayGoalieId }) : { goals: [] };
         const goals = derived.goals;
-        const homeGoalieObj = isFinal && derived.homeGoalieId ? players.find(p => p.id === derived.homeGoalieId) : null;
-        const awayGoalieObj = isFinal && derived.awayGoalieId ? players.find(p => p.id === derived.awayGoalieId) : null;
+        const homeGoalieObj = isFinal && derived.homeGoalieId && derived.homeGoalieId !== 'NONE' ? players.find(p => p.id === derived.homeGoalieId) : null;
+        const awayGoalieObj = isFinal && derived.awayGoalieId && derived.awayGoalieId !== 'NONE' ? players.find(p => p.id === derived.awayGoalieId) : null;
 
         return `
           <div id="match-card-${m.id}" style="animation-delay:${Math.min(idx * 35, 280)}ms" class="animate-fade-up bg-kibl-card border border-kibl-border rounded-3xl p-4 sm:p-5 space-y-3 shadow-md transition-all">
@@ -3214,6 +3228,21 @@
       renderMatchGoalsEditor();
     };
 
+    window.clearAllMatchGoalRows = function () {
+      draftMatchGoals = [];
+      renderMatchGoalsEditor();
+      showToast('🗑️ 이 경기의 득점 및 어시스트 목록을 모두 비웠습니다. [저장]을 누르면 반영됩니다.');
+    };
+
+    window.clearMatchGoalie = function (side) {
+      const selId = side === 'AWAY' ? 'mAwayGoalie' : 'mHomeGoalie';
+      const sel = document.getElementById(selId);
+      if (sel) {
+        sel.value = 'NONE';
+        showToast(`🗑️ ${side} 출전 골리가 삭제(선택 해제)되었습니다. [저장]을 누르면 반영됩니다.`);
+      }
+    };
+
     window.updateMatchGoalField = function (idx, field, val) {
       if (!draftMatchGoals[idx]) return;
       draftMatchGoals[idx][field] = val;
@@ -3296,16 +3325,16 @@
       const aGoalies = players.filter(p => p.pos === 'G' && p.team === aTeam);
 
       if (hSelect) {
-        const currentH = presetHomeGoalieId || hSelect.value;
-        hSelect.innerHTML = `<option value="">선택 안함</option>` +
+        const currentH = presetHomeGoalieId !== undefined && presetHomeGoalieId !== null ? presetHomeGoalieId : hSelect.value;
+        hSelect.innerHTML = `<option value="">자동 / 선택 안함</option><option value="NONE">출전 골리 없음 (삭제)</option>` +
           hGoalies.map(g => `<option value="${g.id}">${g.number ? '#' + g.number + ' ' : ''}${g.name}</option>`).join('');
-        if (currentH && hGoalies.some(g => g.id === currentH)) hSelect.value = currentH;
+        if (currentH === 'NONE' || (currentH && hGoalies.some(g => g.id === currentH))) hSelect.value = currentH;
       }
       if (aSelect) {
-        const currentA = presetAwayGoalieId || aSelect.value;
-        aSelect.innerHTML = `<option value="">선택 안함</option>` +
+        const currentA = presetAwayGoalieId !== undefined && presetAwayGoalieId !== null ? presetAwayGoalieId : aSelect.value;
+        aSelect.innerHTML = `<option value="">자동 / 선택 안함</option><option value="NONE">출전 골리 없음 (삭제)</option>` +
           aGoalies.map(g => `<option value="${g.id}">${g.number ? '#' + g.number + ' ' : ''}${g.name}</option>`).join('');
-        if (currentA && aGoalies.some(g => g.id === currentA)) aSelect.value = currentA;
+        if (currentA === 'NONE' || (currentA && aGoalies.some(g => g.id === currentA))) aSelect.value = currentA;
       }
     }
 
@@ -3316,6 +3345,13 @@
       if (matchId) {
         const m = matches.find(x => x.id === matchId);
         if (!m) return;
+        const derivedMap = m.status === 'FINAL' ? buildDerivedMatchDetailsMap() : {};
+        const derived = derivedMap[m.id] || {
+          goals: normalizeMatchGoals(m.goals),
+          homeGoalieId: m.homeGoalieId || '',
+          awayGoalieId: m.awayGoalieId || ''
+        };
+
         document.getElementById('matchModalTitle').textContent = '경기 일정 / 결과 수정';
         editId.value = m.id;
         document.getElementById('mDate').value = m.date;
@@ -3328,8 +3364,8 @@
         document.getElementById('mAwayScore').value = m.awayScore !== null ? m.awayScore : 0;
         document.getElementById('mIsOT').checked = Boolean(m.isOT);
         document.getElementById('mShootoutWinner').value = m.shootoutWinner || 'HOME';
-        draftMatchGoals = JSON.parse(JSON.stringify(normalizeMatchGoals(m.goals)));
-        populateMatchGoalieDropdowns(m.homeGoalieId || '', m.awayGoalieId || '');
+        draftMatchGoals = JSON.parse(JSON.stringify(derived.goals));
+        populateMatchGoalieDropdowns(m.homeGoalieId || derived.homeGoalieId || '', m.awayGoalieId || derived.awayGoalieId || '');
       } else {
         document.getElementById('matchModalTitle').textContent = '새 경기 일정 / 결과 등록';
         editId.value = '';
@@ -3428,7 +3464,8 @@
         isOT: status === 'FINAL' ? (isTie ? true : document.getElementById('mIsOT').checked) : false,
         shootoutWinner: isTie ? document.getElementById('mShootoutWinner').value : null,
         status,
-        goals: cleanGoals
+        goals: cleanGoals,
+        manualGoalsLocked: status === 'FINAL' ? true : false
       };
 
       const idx = matches.findIndex(x => x.id === id);
