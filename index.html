@@ -969,7 +969,7 @@
           </div>
           <div class="col-span-5">
             <label class="block text-xs font-bold text-gray-400 mb-1">소속 구단</label>
-            <select id="pTeam" onchange="renderPlayerModalFinishedMatches()" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-2.5 py-2 text-sm font-bold text-white"></select>
+            <select id="pTeam" onchange="onPlayerTeamSelectChange()" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-2.5 py-2 text-sm font-bold text-white"></select>
           </div>
         </div>
 
@@ -1725,6 +1725,12 @@
       return [];
     }
 
+    /* ==================== 구단별 종료 경기(FINAL) 수 계산 ==================== */
+    function getTeamFinishedMatchCount(teamName) {
+      if (!teamName) return 0;
+      return matches.filter(m => m.status === 'FINAL' && (m.home === teamName || m.away === teamName)).length;
+    }
+
     function computeMatchAutoStats() {
       const map = {};
       const bump = (team, name, field) => {
@@ -1775,11 +1781,12 @@
       const autoMap = computeGoalieAutoStats();
       return players.filter(p => p.pos === 'G').map(g => {
         const auto = autoMap[g.id] || { gp: 0, wins: 0, ga: 0 };
+        const teamFinishedGp = getTeamFinishedMatchCount(g.team);
         const baseGp = Number(g.gp) || 0;
         const baseWins = Number(g.wins) || 0;
         const baseGaa = Number(g.gaa) || 0;
 
-        const totalGp = baseGp + auto.gp;
+        const totalGp = Math.max(teamFinishedGp, baseGp, auto.gp);
         const totalWins = baseWins + auto.wins;
         const totalGa = (baseGp * baseGaa) + auto.ga;
         const computedGaa = totalGp > 0 ? (totalGa / totalGp) : baseGaa;
@@ -1804,12 +1811,15 @@
         const key = `${p.team}__${(p.name || '').trim()}`;
         seenKeys.add(key);
         const auto = autoMap[key] || { g: 0, a: 0 };
+        const teamFinishedGp = getTeamFinishedMatchCount(p.team);
         const baseG = Number(p.g) || 0;
         const baseA = Number(p.a) || 0;
         const totalG = baseG + auto.g;
         const totalA = baseA + auto.a;
+        const effectiveGp = Math.max(teamFinishedGp, Number(p.gp) || 0);
         result.push({
           ...p,
+          gp: effectiveGp,
           baseG,
           baseA,
           autoG: auto.g,
@@ -1823,12 +1833,13 @@
       Object.entries(autoMap).forEach(([key, stats]) => {
         if (seenKeys.has(key)) return;
         const [team, name] = key.split('__');
+        const teamFinishedGp = Math.max(1, getTeamFinishedMatchCount(team));
         result.push({
           id: 'auto_' + key,
           name,
           team,
           pos: 'FW',
-          gp: 1,
+          gp: teamFinishedGp,
           baseG: 0,
           baseA: 0,
           autoG: stats.g,
@@ -3278,6 +3289,15 @@
       showToast('✅ 경기 결과, 골리 기록 및 득점·어시스트가 자동 합산되었습니다.');
     };
 
+    window.onPlayerTeamSelectChange = function () {
+      const editId = document.getElementById('editPlayerId')?.value;
+      const selectedTeam = document.getElementById('pTeam')?.value;
+      if (!editId && selectedTeam) {
+        document.getElementById('pGp').value = getTeamFinishedMatchCount(selectedTeam);
+      }
+      window.renderPlayerModalFinishedMatches();
+    };
+
     window.openPlayerModal = function (playerId = null, presetTeamName = null) {
       if (!isAdmin) return;
       populateTeamSelects();
@@ -3287,13 +3307,14 @@
       if (playerId) {
         const p = players.find(x => x.id === playerId);
         if (!p) return;
+        const teamFinishedGp = getTeamFinishedMatchCount(p.team);
         document.getElementById('playerModalTitle').textContent = '선수 등록 및 기록 수정';
         editId.value = p.id;
         document.getElementById('pNumber').value = (p.number !== undefined && p.number !== null) ? p.number : '';
         document.getElementById('pName').value = p.name;
         document.getElementById('pTeam').value = p.team;
         document.getElementById('pPos').value = p.pos === 'G' ? 'G' : 'FW';
-        document.getElementById('pGp').value = p.gp || 1;
+        document.getElementById('pGp').value = Math.max(teamFinishedGp, Number(p.gp) || 0);
         document.getElementById('pG').value = p.g || 0;
         document.getElementById('pA').value = p.a || 0;
         document.getElementById('pWins').value = p.wins || 0;
@@ -3323,8 +3344,9 @@
         if (presetTeamName && teams.some(t => t.name === presetTeamName)) {
           document.getElementById('pTeam').value = presetTeamName;
         }
+        const activeTeam = document.getElementById('pTeam').value;
         document.getElementById('pPos').value = 'FW';
-        document.getElementById('pGp').value = 1;
+        document.getElementById('pGp').value = getTeamFinishedMatchCount(activeTeam);
         document.getElementById('pG').value = 0;
         document.getElementById('pA').value = 0;
         document.getElementById('pWins').value = 0;
