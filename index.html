@@ -969,14 +969,14 @@
           </div>
           <div class="col-span-5">
             <label class="block text-xs font-bold text-gray-400 mb-1">소속 구단</label>
-            <select id="pTeam" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-2.5 py-2 text-sm font-bold text-white"></select>
+            <select id="pTeam" onchange="renderPlayerModalFinishedMatches()" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-2.5 py-2 text-sm font-bold text-white"></select>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-gray-400 mb-1">구분 (스케이터 / 골리)</label>
-            <select id="pPos" onchange="toggleGoalieInput()" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm font-bold text-white">
+            <select id="pPos" onchange="toggleGoalieInput(); renderPlayerModalFinishedMatches();" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm font-bold text-white">
               <option value="FW">스케이터 (Skater)</option>
               <option value="G">골리 (Goalie)</option>
             </select>
@@ -1017,6 +1017,15 @@
             </div>
           </div>
           <p id="goalieAutoHint" class="text-[11px] text-gray-400"></p>
+        </div>
+
+        <!-- 종료된 경기 결과(FINAL) 직접 반영 및 자동 합산 영역 -->
+        <div class="pt-2.5 border-t border-kibl-border/80 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-kibl-gold">📋 종료된 경기 결과(FINAL) 반영</span>
+            <span class="text-[10px] text-gray-400">선택 시 공식 기록 & 수치 자동 합산</span>
+          </div>
+          <div id="playerFinishedMatchesBox" class="bg-kibl-bg border border-kibl-border rounded-2xl p-3 space-y-2"></div>
         </div>
 
         <div class="flex gap-2 pt-2">
@@ -3325,7 +3334,151 @@
         if (goalieHintEl) goalieHintEl.textContent = '※ 경기 결과 입력 시 출전 골리로 선택하면 자동 합산됩니다.';
       }
       window.toggleGoalieInput();
+      window.renderPlayerModalFinishedMatches();
       openModal('playerModal');
+    };
+
+    window.renderPlayerModalFinishedMatches = function () {
+      const box = document.getElementById('playerFinishedMatchesBox');
+      if (!box) return;
+      const teamName = document.getElementById('pTeam')?.value;
+      const pos = document.getElementById('pPos')?.value;
+      const playerName = (document.getElementById('pName')?.value || '').trim();
+      const editId = document.getElementById('editPlayerId')?.value;
+
+      const teamFinalMatches = matches
+        .filter(m => m.status === 'FINAL' && (m.home === teamName || m.away === teamName))
+        .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+      if (!teamFinalMatches.length) {
+        box.innerHTML = `<div class="text-[11px] text-gray-500 text-center py-1">해당 구단의 종료된 경기(FINAL)가 없습니다.</div>`;
+        return;
+      }
+
+      const prevSelected = document.getElementById('pTargetFinalMatch')?.value;
+      const optionsHtml = teamFinalMatches.map(m => {
+        const opp = m.home === teamName ? m.away : m.home;
+        const mySc = m.home === teamName ? m.homeScore : m.awayScore;
+        const oppSc = m.home === teamName ? m.awayScore : m.homeScore;
+        return `<option value="${m.id}" ${prevSelected === m.id ? 'selected' : ''}>${m.date} vs ${opp} (${mySc}:${oppSc})</option>`;
+      }).join('');
+
+      const activeMatchId = prevSelected && teamFinalMatches.some(m => m.id === prevSelected)
+        ? prevSelected
+        : teamFinalMatches[0].id;
+      const activeMatch = teamFinalMatches.find(m => m.id === activeMatchId);
+      const goals = activeMatch ? normalizeMatchGoals(activeMatch.goals) : [];
+
+      let linkedSummary = '';
+      if (activeMatch && pos === 'G') {
+        const isAssigned = (activeMatch.home === teamName && activeMatch.homeGoalieId === editId)
+                        || (activeMatch.away === teamName && activeMatch.awayGoalieId === editId);
+        linkedSummary = isAssigned ? '✅ 현재 이 경기 출전 골리로 반영됨' : '미반영 상태';
+      } else if (activeMatch && playerName) {
+        let gCnt = 0, aCnt = 0;
+        goals.forEach(gl => {
+          if ((gl.team || activeMatch.home) === teamName) {
+            if ((gl.scorer || '').trim() === playerName) gCnt++;
+            if ((gl.assist1 || '').trim() === playerName) aCnt++;
+            if ((gl.assist2 || '').trim() === playerName) aCnt++;
+          }
+        });
+        linkedSummary = `현재 이 경기 반영 수치: ${gCnt}G ${aCnt}A`;
+      }
+
+      box.innerHTML = `
+        <select id="pTargetFinalMatch" onchange="renderPlayerModalFinishedMatches()"
+          class="w-full bg-kibl-elevated border border-kibl-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
+          ${optionsHtml}
+        </select>
+        ${pos === 'G' ? `
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] text-sky-400 font-bold">${linkedSummary}</span>
+            <button type="button" onclick="applyPlayerToFinalMatch('GOALIE')"
+              class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500 hover:text-black border border-sky-400/50 text-sky-300 font-black text-[11px] transition shrink-0">
+              🥅 이 경기 출전 골리 반영
+            </button>
+          </div>
+        ` : `
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
+            <span class="text-[10px] text-gray-400">${linkedSummary || '선수 이름 입력 후 아래 버튼 클릭'}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="applyPlayerToFinalMatch('G')"
+                class="px-2.5 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 hover:text-black border border-emerald-400/50 text-emerald-300 font-black text-[11px] transition">
+                + 골(G) 1 반영
+              </button>
+              <button type="button" onclick="applyPlayerToFinalMatch('A')"
+                class="px-2.5 py-1 rounded-xl bg-sky-500/20 hover:bg-sky-500 hover:text-black border border-sky-400/50 text-sky-300 font-black text-[11px] transition">
+                + 어시(A) 1 반영
+              </button>
+            </div>
+          </div>
+        `}
+      `;
+    };
+
+    window.applyPlayerToFinalMatch = async function (actionType) {
+      if (!isAdmin) return;
+      const pName = document.getElementById('pName').value.trim();
+      const pTeam = document.getElementById('pTeam').value;
+      const matchId = document.getElementById('pTargetFinalMatch')?.value;
+      if (!pName) {
+        showToast('⚠️ 먼저 선수 이름을 입력해 주세요.');
+        return;
+      }
+      const mIdx = matches.findIndex(m => m.id === matchId);
+      if (mIdx === -1) return;
+
+      // 선수가 아직 미등록 상태라면 먼저 자동 등록 확보
+      let editId = document.getElementById('editPlayerId').value;
+      if (!editId) {
+        editId = 'p_' + Date.now();
+        document.getElementById('editPlayerId').value = editId;
+        const pos = document.getElementById('pPos').value;
+        const rawNumber = document.getElementById('pNumber').value.trim();
+        const newPlayer = {
+          id: editId,
+          number: rawNumber === '' ? '' : Number(rawNumber),
+          name: pName,
+          team: pTeam,
+          pos,
+          gp: Number(document.getElementById('pGp').value) || 1,
+          g: pos === 'G' ? 0 : (Number(document.getElementById('pG').value) || 0),
+          a: pos === 'G' ? 0 : (Number(document.getElementById('pA').value) || 0),
+          wins: pos === 'G' ? (Number(document.getElementById('pWins').value) || 0) : 0,
+          gaa: pos === 'G' ? (Number(document.getElementById('pGaa').value) || 0) : 0,
+          svPct: pos === 'G' ? (Number(document.getElementById('pSvPct').value) || 0) : 0
+        };
+        players.push(newPlayer);
+        if (db) await set(ref(db, `kibl_season12/players/${editId}`), newPlayer);
+      }
+
+      const targetMatch = { ...matches[mIdx], goals: normalizeMatchGoals(matches[mIdx].goals) };
+      if (actionType === 'GOALIE') {
+        if (targetMatch.home === pTeam) targetMatch.homeGoalieId = editId;
+        else if (targetMatch.away === pTeam) targetMatch.awayGoalieId = editId;
+      } else if (actionType === 'G') {
+        const emptySlot = targetMatch.goals.find(gl => (gl.team || targetMatch.home) === pTeam && !(gl.scorer || '').trim());
+        if (emptySlot) {
+          emptySlot.scorer = pName;
+        } else {
+          targetMatch.goals.push({ period: '1P', time: '', team: pTeam, scorer: pName, assist1: '', assist2: '' });
+        }
+      } else if (actionType === 'A') {
+        const slotA1 = targetMatch.goals.find(gl => (gl.team || targetMatch.home) === pTeam && !(gl.assist1 || '').trim() && (gl.scorer || '').trim() !== pName);
+        const slotA2 = targetMatch.goals.find(gl => (gl.team || targetMatch.home) === pTeam && !(gl.assist2 || '').trim() && (gl.scorer || '').trim() !== pName && (gl.assist1 || '').trim() !== pName);
+        if (slotA1) slotA1.assist1 = pName;
+        else if (slotA2) slotA2.assist2 = pName;
+        else targetMatch.goals.push({ period: '1P', time: '', team: pTeam, scorer: '', assist1: pName, assist2: '' });
+      }
+
+      matches[mIdx] = targetMatch;
+      saveLocalBackup();
+      if (db) await set(ref(db, `kibl_season12/matches/${targetMatch.id}`), targetMatch);
+
+      renderPlayerModalFinishedMatches();
+      renderAll();
+      showToast(`✅ [${targetMatch.date}] 종료 경기 결과에 [${pName}] 기록이 반영 및 자동 합산되었습니다!`);
     };
 
     window.toggleGoalieInput = function () {
