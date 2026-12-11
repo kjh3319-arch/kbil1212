@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="KIBL 비어리그" />
   <meta name="application-name" content="KIBL 비어리그" />
   <meta name="theme-color" content="#0B0D10" />
-  <link rel="icon" type="image/png" href="https://kjh3319-arch.github.io/kbil1212/logo.png" />
-  <link rel="apple-touch-icon" href="https://kjh3319-arch.github.io/kbil1212/logo.png" />
+  <link rel="icon" type="image/png" href="httㅁps://kjh3319-arch.github.io/kbil1212/logo.png?v=3" />
+  <link rel="apple-touch-icon" href="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" />
   <title>KOREA ICEHOCKEY BEER LEAGUE (KIBL)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -577,9 +577,9 @@
 
       <button type="button" id="introLogoTriggerBtn" onclick="enterMainDashboard()" aria-label="로고를 클릭하여 리그 대시보드 입장"
         class="intro-logo-btn group flex items-center justify-center w-56 h-64 sm:w-64 sm:h-72 p-4 rounded-full focus:outline-none cursor-pointer transition-transform active:scale-95">
-        <img id="introSplashLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="KIBL 공식 로고"
+        <img id="introSplashLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="KIBL 공식 로고"
           class="intro-logo-coin w-full h-full object-contain drop-shadow-[0_18px_38px_rgba(212,175,55,0.35)] group-hover:scale-105 transition-transform duration-300"
-          onerror="if(!this.dataset.triedRel){this.dataset.triedRel='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('introSplashFallback').classList.remove('hidden');}" />
+          onerror="if(!this.dataset.triedLocal){this.dataset.triedLocal='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('introSplashFallback').classList.remove('hidden');}" />
         <div id="introSplashFallback" class="intro-logo-coin hidden w-44 h-48 rounded-full border-2 border-kibl-gold/60 bg-black/50 flex flex-col items-center justify-center">
           <span class="font-display font-black text-2xl text-kibl-gold tracking-wider">KIBL</span>
           <span class="text-[11px] font-bold text-gray-300 mt-1">BEER LEAGUE</span>
@@ -609,7 +609,7 @@
 
   <!-- 고정 워터마크 배경 -->
   <div id="leagueWatermarkBg" aria-hidden="true">
-    <img id="leagueWatermarkImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="" onerror="if(!this.dataset.triedRel){this.dataset.triedRel='1';this.src='./logo.png';}else{this.style.display='none';}" />
+    <img id="leagueWatermarkImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="" onerror="if(!this.dataset.triedLocal){this.dataset.triedLocal='1';this.src='./logo.png';}else{this.style.display='none';}" />
   </div>
 
   <!-- ==================== 상단 고정 앱 헤더 ==================== -->
@@ -619,17 +619,16 @@
       <div class="w-full flex items-center gap-2.5 sm:gap-4">
         <!-- 좌측 공식 로고 -->
         <div id="headerLeagueLogoBox" onclick="switchTab('standings')" class="h-[68px] sm:h-[88px] w-auto aspect-[3/4] shrink-0 flex items-center justify-center overflow-visible cursor-pointer">
-          <img id="headerLeagueLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="BEER LEAGUE 공식 로고" class="header-logo-coin w-full h-full object-contain drop-shadow-md"
-            onerror="if(!this.dataset.triedRel){this.dataset.triedRel='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('headerLeagueLogoFallback').classList.remove('hidden');}" />
+          <img id="headerLeagueLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="BEER LEAGUE 공식 로고" class="header-logo-coin w-full h-full object-contain drop-shadow-md"
+            onerror="if(!this.dataset.triedLocal){this.dataset.triedLocal='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('headerLeagueLogoFallback').classList.remove('hidden');}" />
           <span id="headerLeagueLogoFallback" class="header-logo-coin hidden font-display font-black text-xs sm:text-sm text-kibl-gold tracking-wider text-center leading-tight">BEER<br>LEAGUE</span>
         </div>
 
         <!-- 우측 타이틀 및 상태 배지 -->
         <div class="flex-1 min-w-0 flex flex-col justify-center gap-1.5">
           <div onclick="switchTab('standings')" class="cursor-pointer">
-            <h1 class="arena-stadium-title w-full text-[clamp(21px,6.2vw,30px)] sm:text-[34px] md:text-[38px] text-white">
-              <span class="block">KOREA ICEHOCKEY</span>
-              <span class="block arena-stadium-sub">BEER LEAGUE</span>
+            <h1 class="arena-stadium-title w-full text-[clamp(18px,4.9vw,28px)] sm:text-[31px] md:text-[36px] text-white whitespace-nowrap truncate">
+              <span>KOREA ICEHOCKEY </span><span class="arena-stadium-sub">BEER LEAGUE</span>
             </h1>
           </div>
 
@@ -1043,7 +1042,7 @@
         </div>
         <div class="flex flex-col sm:flex-row items-center gap-4">
           <div class="w-20 h-28 rounded-2xl bg-[#070B10] border border-kibl-gold/45 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
-            <img id="adminLeagueLogoPreview" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="리그 공식 로고 미리보기" class="w-full h-full object-contain" />
+            <img id="adminLeagueLogoPreview" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="리그 공식 로고 미리보기" class="w-full h-full object-contain" />
           </div>
           <div class="flex-1 w-full space-y-2">
             <p class="text-[11px] text-gray-400 leading-relaxed">
@@ -1055,7 +1054,7 @@
                 <input type="file" accept="image/*" onchange="handleLeagueLogoUpload(event)" class="hidden" />
               </label>
               <button type="button" onclick="resetLeagueLogoToFile()" class="px-3 py-2 rounded-xl bg-kibl-elevated hover:bg-gray-700 text-gray-200 font-bold text-xs border border-kibl-border transition">
-                기본(./logo.png)으로 복원
+                기본(logo.png)으로 복원
               </button>
             </div>
           </div>
@@ -1582,6 +1581,8 @@
       myTeam: 'KIBL_12TH_MY_TEAM_V1'
     };
 
+    const DEFAULT_LEAGUE_LOGO_URL = 'https://kjh3319-arch.github.io/kbil1212/logo.png?v=3';
+
     const INITIAL_TEAMS_SEED = [
       { id: 't_orca', name: '오르카', eng: 'ORCA', primary: '#0EA5E9', accent: '#38BDF8', homeRink: '목동 아이스링크', logoUrl: '', order: 1 },
       { id: 't_aresb', name: '아레스B', eng: 'ARES B', primary: '#E11D48', accent: '#FB7185', homeRink: '제니스 1링크', logoUrl: '', order: 2 },
@@ -1676,15 +1677,13 @@
     window.enterMainDashboard = function (pushNavHistory = true) {
       const overlay = document.getElementById('introSplashOverlay');
       if (!overlay || overlay.classList.contains('intro-hidden') || overlay.dataset.entering === '1') return;
-
       const logoBtn = document.getElementById('introLogoTriggerBtn') || overlay.querySelector('.intro-logo-btn');
       const targetBox = document.getElementById('headerLeagueLogoBox');
 
-      if (!pushNavHistory || !logoBtn || !targetBox) {
+      if (!logoBtn || !targetBox) {
         overlay.classList.add('intro-hidden');
-        setTimeout(() => {
-          overlay.style.display = 'none';
-        }, 480);
+        setTimeout(() => { overlay.style.display = 'none'; }, 500);
+        if (pushNavHistory) pushAppHistoryState({ view: 'dashboard', tab: currentTab });
         return;
       }
 
@@ -2209,8 +2208,7 @@
     }
 
     function applyLeagueLogoDisplay() {
-      const defaultLogoUrl = 'https://kjh3319-arch.github.io/kbil1212/logo.png';
-      const src = (leagueLogoUrl && leagueLogoUrl.trim()) ? leagueLogoUrl.trim() : defaultLogoUrl;
+      const src = (leagueLogoUrl && leagueLogoUrl.trim()) ? leagueLogoUrl.trim() : DEFAULT_LEAGUE_LOGO_URL;
       const headerImg = document.getElementById('headerLeagueLogoImg');
       const headerFallback = document.getElementById('headerLeagueLogoFallback');
       const watermarkImg = document.getElementById('leagueWatermarkImg');
@@ -2219,13 +2217,30 @@
       const introFallback = document.getElementById('introSplashFallback');
 
       if (headerImg) {
-        delete headerImg.dataset.triedRel;
+        delete headerImg.dataset.triedLocal;
+        headerImg.onerror = () => {
+          if (!headerImg.dataset.triedLocal && src === DEFAULT_LEAGUE_LOGO_URL) {
+            headerImg.dataset.triedLocal = '1';
+            headerImg.src = './logo.png';
+          } else {
+            headerImg.style.display = 'none';
+            if (headerFallback) headerFallback.classList.remove('hidden');
+          }
+        };
         headerImg.style.display = '';
         if (headerFallback) headerFallback.classList.add('hidden');
         headerImg.src = src;
       }
       if (watermarkImg) {
-        delete watermarkImg.dataset.triedRel;
+        delete watermarkImg.dataset.triedLocal;
+        watermarkImg.onerror = () => {
+          if (!watermarkImg.dataset.triedLocal && src === DEFAULT_LEAGUE_LOGO_URL) {
+            watermarkImg.dataset.triedLocal = '1';
+            watermarkImg.src = './logo.png';
+          } else {
+            watermarkImg.style.display = 'none';
+          }
+        };
         watermarkImg.style.display = '';
         watermarkImg.src = src;
       }
@@ -2233,7 +2248,16 @@
         adminPreview.src = src;
       }
       if (introImg) {
-        delete introImg.dataset.triedRel;
+        delete introImg.dataset.triedLocal;
+        introImg.onerror = () => {
+          if (!introImg.dataset.triedLocal && src === DEFAULT_LEAGUE_LOGO_URL) {
+            introImg.dataset.triedLocal = '1';
+            introImg.src = './logo.png';
+          } else {
+            introImg.style.display = 'none';
+            if (introFallback) introFallback.classList.remove('hidden');
+          }
+        };
         introImg.style.display = '';
         if (introFallback) introFallback.classList.add('hidden');
         introImg.src = src;
