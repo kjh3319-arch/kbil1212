@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="KIBL 비어리그" />
   <meta name="application-name" content="KIBL 비어리그" />
   <meta name="theme-color" content="#0B0D10" />
-  <link rel="icon" type="image/png" href="httㅁps://kjh3319-arch.github.io/kbil1212/logo.png?v=3" />
+  <link rel="icon" type="image/png" href="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" />
   <link rel="apple-touch-icon" href="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" />
   <title>KOREA ICEHOCKEY BEER LEAGUE (KIBL)</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -3286,8 +3286,11 @@
         const hs = Number(m.homeScore) || 0;
         const as = Number(m.awayScore) || 0;
         const isTie = isFinal && hs === as;
+        const isOTMatch = isFinal && (Boolean(m.isOT) || isTie);
         const homeWon = isFinal && (hs > as || (isTie && m.shootoutWinner !== 'AWAY'));
         const awayWon = isFinal && !homeWon;
+        const homeResultLabel = isOTMatch ? (homeWon ? 'SO승' : 'SO패') : (homeWon ? '승' : '패');
+        const awayResultLabel = isOTMatch ? (awayWon ? 'SO승' : 'SO패') : (awayWon ? '승' : '패');
         const dday = !isFinal ? getMatchDdayInfo(m.date, m.time) : null;
 
         const syncedInfo = syncedMatchMap[m.id] || { goals: normalizeMatchGoals(m.goals), homeGoalie: null, awayGoalie: null };
@@ -3355,15 +3358,15 @@
 
               <div class="col-span-3 flex justify-center">
                 ${isFinal ? `
-                  <div class="bg-kibl-bg border border-kibl-border rounded-2xl px-2.5 sm:px-3 py-2 flex items-center gap-1.5 font-display font-black text-lg sm:text-2xl">
-                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded ${homeWon ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${homeWon ? '승' : '패'}</span>
+                  <div class="px-1 sm:px-2 py-1 flex items-center gap-1.5 font-display font-black text-lg sm:text-2xl whitespace-nowrap">
+                    <span class="text-[11px] font-black ${homeWon ? 'text-emerald-400' : 'text-rose-400'}">${homeResultLabel}</span>
                     <span class="${homeWon ? 'text-kibl-gold' : 'text-gray-400'}">${hs}</span>
                     <span class="text-gray-600 text-sm">:</span>
                     <span class="${awayWon ? 'text-kibl-gold' : 'text-gray-400'}">${as}</span>
-                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded ${awayWon ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${awayWon ? '승' : '패'}</span>
+                    <span class="text-[11px] font-black ${awayWon ? 'text-emerald-400' : 'text-rose-400'}">${awayResultLabel}</span>
                   </div>
                 ` : `
-                  <div class="bg-kibl-bg border border-kibl-border rounded-2xl px-3.5 py-2 font-display font-black text-sm sm:text-base text-sky-400">
+                  <div class="px-3 py-1 font-display font-black text-sm sm:text-base text-sky-400">
                     VS
                   </div>
                 `}
@@ -4430,7 +4433,6 @@
                   <option value="1P" ${gl.period === '1P' ? 'selected' : ''}>1P</option>
                   <option value="2P" ${gl.period === '2P' ? 'selected' : ''}>2P</option>
                   <option value="3P" ${gl.period === '3P' ? 'selected' : ''}>3P</option>
-                  <option value="OT" ${gl.period === 'OT' ? 'selected' : ''}>OT</option>
                 </select>
                 <input type="text" value="${gl.time || ''}" oninput="updateMatchGoalField(${idx}, 'time', this.value)" placeholder="시간 (04:12)"
                   class="w-24 bg-kibl-bg border border-kibl-border rounded-lg px-2 py-1 text-xs text-white focus:border-kibl-gold focus:outline-none" />
@@ -5238,7 +5240,7 @@
       const validList = parsedExcelCandidates.filter(x => x.teamMatched && x.name);
       const invalidList = parsedExcelCandidates.filter(x => !x.teamMatched);
       const newCount = validList.filter(x => !x.existingId).length;
-      const updateCount = validList.filter(x => x.existingId).length;
+      const keepCount = validList.filter(x => x.existingId).length;
 
       if (!parsedExcelCandidates.length) {
         previewEl.innerHTML = `<div class="bg-rose-500/10 border border-rose-500/40 rounded-2xl p-4 text-center text-xs text-rose-300">엑셀 시트에서 <strong>선수명(이름)</strong> 데이터를 찾지 못했습니다. 첫 행 헤더에 '선수명', '소속구단', '등번호'를 포함해 주세요.</div>`;
@@ -5252,7 +5254,7 @@
           <span class="font-black text-emerald-400">2단계 · 인식 결과 미리보기 (총 ${parsedExcelCandidates.length}건)</span>
           <div class="flex items-center gap-2 text-[11px]">
             <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold">신규 ${newCount}명</span>
-            <span class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 font-bold">정보갱신 ${updateCount}명</span>
+            <span class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 font-bold">기존유지(기록보존) ${keepCount}명</span>
             ${invalidList.length ? `<span class="px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold">미등록구단 제외 ${invalidList.length}건</span>` : ''}
           </div>
         </div>
@@ -5274,7 +5276,7 @@
                     ${!item.teamMatched
                       ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold text-[10px]">구단불일치</span>`
                       : item.existingId
-                        ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 font-bold text-[10px]">기존갱신</span>`
+                        ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 font-bold text-[10px]">기존유지</span>`
                         : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">신규등록</span>`}
                   </td>
                   <td class="py-2 px-2.5 font-bold ${item.teamMatched ? 'text-white' : 'text-rose-400'}">${item.team}</td>
@@ -5294,10 +5296,10 @@
 
       if (sumEl) {
         sumEl.textContent = validList.length
-          ? `등록 가능 ${validList.length}명 (신규 ${newCount} · 갱신 ${updateCount})`
+          ? `신규 등록 ${newCount}명 · 기존 유지(기록보존) ${keepCount}명`
           : '등록 가능한 선수가 없습니다.';
       }
-      if (btn) btn.disabled = validList.length === 0;
+      if (btn) btn.disabled = newCount === 0;
     }
 
     window.handlePlayerExcelUpload = function (e) {
@@ -5335,51 +5337,45 @@
 
       const nowBase = Date.now();
       let newCnt = 0;
-      let updCnt = 0;
+      let keepCnt = 0;
 
       validList.forEach((item, idx) => {
-        const teamStats = getTeamFinishedStats(item.team);
         if (item.existingId) {
-          const pIdx = players.findIndex(p => p.id === item.existingId);
-          if (pIdx > -1) {
-            players[pIdx] = {
-              ...players[pIdx],
-              number: item.number !== '' ? item.number : players[pIdx].number,
-              pos: item.pos,
-              hideFromLeaderboard: false
-            };
-            updCnt++;
-          }
-        } else {
-          const newId = 'p_' + (nowBase + idx) + '_' + Math.random().toString(36).slice(2, 6);
-          players.push({
-            id: newId,
-            createdAt: nowBase + idx,
-            number: item.number,
-            name: item.name,
-            team: item.team,
-            pos: item.pos,
-            gp: teamStats.gp,
-            g: 0,
-            a: 0,
-            wins: item.pos === 'G' ? teamStats.wins : 0,
-            gaa: item.pos === 'G' ? teamStats.gaa : 0,
-            svPct: item.pos === 'G' ? 91.0 : 0,
-            hideFromLeaderboard: false,
-            statsResetApplied: false
-          });
-          newCnt++;
+          // 이미 등록된 선수는 기존 기록(G/A/GP/승수/GAA/SV%) 및 등번호·포지션 데이터를 그대로 유지
+          keepCnt++;
+          return;
         }
+        const teamStats = getTeamFinishedStats(item.team);
+        const newId = 'p_' + (nowBase + idx) + '_' + Math.random().toString(36).slice(2, 6);
+        players.push({
+          id: newId,
+          createdAt: nowBase + idx,
+          number: item.number,
+          name: item.name,
+          team: item.team,
+          pos: item.pos,
+          gp: teamStats.gp,
+          g: 0,
+          a: 0,
+          wins: item.pos === 'G' ? teamStats.wins : 0,
+          gaa: item.pos === 'G' ? teamStats.gaa : 0,
+          svPct: item.pos === 'G' ? 91.0 : 0,
+          hideFromLeaderboard: false,
+          statsResetApplied: false
+        });
+        newCnt++;
       });
 
-      saveLocalBackup();
-      if (db) {
-        await set(ref(db, 'kibl_season12/players'), Object.fromEntries(players.map(p => [p.id, p])));
+      if (newCnt > 0) {
+        saveLocalBackup();
+        if (db) {
+          await set(ref(db, 'kibl_season12/players'), Object.fromEntries(players.map(p => [p.id, p])));
+        }
       }
 
       closeModal('excelPlayerImportModal');
       renderAll();
-      showToast(`✅ 엑셀 일괄 등록 완료! (신규 ${newCnt}명 · 갱신 ${updCnt}명)`);
+      showToast(`✅ 엑셀 등록 완료! 신규 ${newCnt}명 추가 (기존 ${keepCnt}명 기록·데이터 유지)`);
     };
 
     window.closeModal = closeModal;
