@@ -402,7 +402,7 @@
     /* ==================== 첫 화면 로고 인트로 오버레이 ==================== */
     @keyframes introLogoFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-6px) scale(1.02); }
+      50% { transform: translateY(-13px) scale(1.03); }
     }
     @keyframes introLogoCoinSpin {
       0%, 76% {
@@ -448,6 +448,7 @@
       transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
       padding: 1.5rem;
       user-select: none;
+      cursor: pointer;
     }
     #introSplashOverlay.intro-hidden {
       opacity: 0;
@@ -456,7 +457,7 @@
     }
     .intro-logo-btn {
       position: relative;
-      animation: introLogoFloat 2.8s ease-in-out infinite;
+      animation: introLogoFloat 2.4s ease-in-out infinite;
     }
     .intro-logo-coin,
     .header-logo-coin {
@@ -566,27 +567,27 @@
 <body class="flex flex-col selection:bg-kibl-gold selection:text-black">
 
   <!-- ==================== 첫 화면 로고 클릭 인트로 오버레이 ==================== -->
-  <div id="introSplashOverlay" role="dialog" aria-label="KIBL 시작 화면">
-    <div class="flex flex-col items-center text-center max-w-sm w-full space-y-6">
-      <div class="intro-chrome-fade space-y-1.5 transition-all duration-300">
+  <div id="introSplashOverlay" onclick="enterMainDashboard()" role="dialog" aria-label="KIBL 시작 화면">
+    <div class="flex flex-col items-center text-center max-w-md w-full space-y-5">
+      <button type="button" id="introLogoTriggerBtn" onclick="event.stopPropagation(); enterMainDashboard();" aria-label="로고를 클릭하여 리그 대시보드 입장"
+        class="intro-logo-btn group flex items-center justify-center w-72 h-80 sm:w-80 sm:h-96 p-2 rounded-full focus:outline-none cursor-pointer transition-transform active:scale-95">
+        <img id="introSplashLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="KIBL 공식 로고"
+          class="intro-logo-coin w-full h-full object-contain drop-shadow-[0_22px_44px_rgba(212,175,55,0.42)] group-hover:scale-105 transition-transform duration-300"
+          onerror="if(!this.dataset.triedLocal){this.dataset.triedLocal='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('introSplashFallback').classList.remove('hidden');}" />
+        <div id="introSplashFallback" class="intro-logo-coin hidden w-56 h-64 rounded-full border-2 border-kibl-gold/60 bg-black/50 flex flex-col items-center justify-center">
+          <span class="font-display font-black text-3xl text-kibl-gold tracking-wider">KIBL</span>
+          <span class="text-xs font-bold text-gray-300 mt-1">BEER LEAGUE</span>
+        </div>
+      </button>
+
+      <div class="intro-chrome-fade transition-all duration-300">
         <span class="gold-season-badge inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black px-3 py-1 rounded-full text-kibl-gold tracking-[0.14em]">
           <span>🏆</span>
           <span>12TH BEER LEAGUE</span>
         </span>
       </div>
 
-      <button type="button" id="introLogoTriggerBtn" onclick="enterMainDashboard()" aria-label="로고를 클릭하여 리그 대시보드 입장"
-        class="intro-logo-btn group flex items-center justify-center w-56 h-64 sm:w-64 sm:h-72 p-4 rounded-full focus:outline-none cursor-pointer transition-transform active:scale-95">
-        <img id="introSplashLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="KIBL 공식 로고"
-          class="intro-logo-coin w-full h-full object-contain drop-shadow-[0_18px_38px_rgba(212,175,55,0.35)] group-hover:scale-105 transition-transform duration-300"
-          onerror="if(!this.dataset.triedLocal){this.dataset.triedLocal='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('introSplashFallback').classList.remove('hidden');}" />
-        <div id="introSplashFallback" class="intro-logo-coin hidden w-44 h-48 rounded-full border-2 border-kibl-gold/60 bg-black/50 flex flex-col items-center justify-center">
-          <span class="font-display font-black text-2xl text-kibl-gold tracking-wider">KIBL</span>
-          <span class="text-[11px] font-bold text-gray-300 mt-1">BEER LEAGUE</span>
-        </div>
-      </button>
-
-      <button type="button" onclick="enterMainDashboard()"
+      <button type="button" onclick="event.stopPropagation(); enterMainDashboard();"
         class="intro-chrome-fade intro-cta-blink inline-flex items-center gap-2 py-2 text-xs sm:text-sm font-black text-amber-300 hover:text-amber-200 tracking-[0.14em] uppercase transition cursor-pointer bg-transparent border-0 focus:outline-none">
         <span>🏒</span>
         <span>TAP TO ENTER</span>
