@@ -10,11 +10,10 @@
   <meta name="apple-mobile-web-app-title" content="KIBL 비어리그" />
   <meta name="application-name" content="KIBL 비어리그" />
   <meta name="theme-color" content="#0B0D10" />
-  <link rel="icon" type="image/png" href="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" />
-  <link rel="apple-touch-icon" href="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" />
+  <link rel="icon" type="image/png" href="https://kjh3319-arch.github.io/kbil1212/logo.png" />
+  <link rel="apple-touch-icon" href="https://kjh3319-arch.github.io/kbil1212/logo.png" />
   <title>KOREA ICEHOCKEY BEER LEAGUE (KIBL)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -35,7 +34,7 @@
           fontFamily: {
             sans: ['Noto Sans KR', 'Inter', 'sans-serif'],
             display: ['Inter', 'Noto Sans KR', 'sans-serif'],
-            arena: ['Anton', 'Inter', 'sans-serif']
+            stadium: ['Anton', 'Inter', 'sans-serif']
           }
         }
       }
@@ -77,11 +76,12 @@
     }
 
     body {
-      padding-bottom: calc(6.8rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
     }
 
     @supports (-webkit-touch-callout: none) {
       input[type="text"],
+      input[type="email"],
       input[type="number"],
       input[type="password"],
       input[type="date"],
@@ -95,7 +95,7 @@
     header {
       padding-top: env(safe-area-inset-top, 0px);
     }
-    .bottom-subnav-dock {
+    nav.bottom-nav-bar {
       padding-bottom: calc(0.45rem + env(safe-area-inset-bottom, 0px));
     }
 
@@ -113,7 +113,6 @@
     #leagueWatermarkBg img {
       width: min(74vw, 340px);
       height: auto;
-      aspect-ratio: auto;
       object-fit: contain;
       border-radius: 2rem;
       opacity: 0.06;
@@ -164,10 +163,10 @@
     .mob-tab.active-nav-tab::before {
       content: '';
       position: absolute;
-      bottom: -3px;
-      left: 24%;
-      right: 24%;
-      height: 3px;
+      top: -5px;
+      left: 26%;
+      right: 26%;
+      height: 3.5px;
       border-radius: 9999px;
       background-color: var(--kibl-gold);
       box-shadow: 0 0 8px rgba(212, 175, 55, 0.75);
@@ -249,67 +248,25 @@
     }
 
     @keyframes goldBadgeShimmer {
-      0% { transform: translateX(-160%) skewX(-24deg); }
-      42%, 100% { transform: translateX(280%) skewX(-24deg); }
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      45%, 100% { transform: translateX(260%) skewX(-22deg); }
     }
     .gold-season-badge {
       position: relative;
       overflow: hidden;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.04) 0px,
-          rgba(255, 255, 255, 0.04) 1px,
-          rgba(0, 0, 0, 0.04) 1px,
-          rgba(0, 0, 0, 0.04) 2px
-        ),
-        linear-gradient(
-          145deg,
-          #FFF1A8 0%,
-          #E5B942 22%,
-          #9E7214 52%,
-          #DFB23C 78%,
-          #FFF4B8 100%
-        ) !important;
-      color: #1A1202 !important;
-      text-shadow: 0 1px 0 rgba(255, 248, 214, 0.72), 0 -1px 0 rgba(92, 62, 5, 0.35);
-      border: 1.5px solid #FDE68A !important;
-      box-shadow:
-        0 4px 12px -2px rgba(0, 0, 0, 0.55),
-        0 0 14px -3px rgba(212, 175, 55, 0.5),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
-        inset 0 -2px 2px rgba(92, 62, 5, 0.65) !important;
-    }
-    @media (prefers-color-scheme: light) {
-      .gold-season-badge,
-      .gold-season-badge span {
-        color: #1A1202 !important;
-      }
-    }
-    .gold-season-badge::before {
-      content: '';
-      position: absolute;
-      inset: 1px;
-      border-radius: inherit;
-      border: 1px solid rgba(255, 251, 235, 0.42);
-      pointer-events: none;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(180, 131, 14, 0.12) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 2px 10px -2px rgba(180, 131, 14, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
     .gold-season-badge::after {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
-      width: 48%;
+      width: 42%;
       height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.25) 30%,
-        rgba(255, 255, 255, 0.85) 50%,
-        rgba(255, 255, 255, 0.25) 70%,
-        transparent 100%
-      );
-      animation: goldBadgeShimmer 3.2s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: goldBadgeShimmer 3.4s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -399,27 +356,15 @@
       overflow: hidden;
     }
 
-    /* ==================== 첫 화면 로고 인트로 오버레이 ==================== */
+    /* ==================== 첫 화면 로고 인트로 & 4번 네온 워프 전환 ==================== */
     @keyframes introLogoFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-13px) scale(1.03); }
+      50% { transform: translateY(-6px) scale(1.02); }
     }
-    @keyframes introLogoCoinSpin {
-      0%, 76% {
-        transform: perspective(900px) rotateY(0deg) scale(1);
-      }
-      79% {
-        transform: perspective(900px) rotateY(-24deg) scale(0.96);
-      }
-      86% {
-        transform: perspective(900px) rotateY(420deg) scale(1.08);
-      }
-      92% {
-        transform: perspective(900px) rotateY(705deg) scale(1.02);
-      }
-      96%, 100% {
-        transform: perspective(900px) rotateY(720deg) scale(1);
-      }
+    @keyframes introRingPulse {
+      0% { transform: scale(0.84); opacity: 0.78; }
+      78% { transform: scale(1.42); opacity: 0; }
+      100% { transform: scale(1.42); opacity: 0; }
     }
     @keyframes introCtaBlink {
       0%, 100% {
@@ -433,6 +378,41 @@
         text-shadow: 0 0 2px rgba(252, 211, 77, 0.1);
       }
     }
+    @keyframes introWarpTeleport {
+      0% {
+        transform: translate(0, 0) scale(1);
+        filter: brightness(1);
+        opacity: 1;
+      }
+      28% {
+        transform: translate(0, 0) scale(1.16);
+        filter: brightness(2.2) drop-shadow(0 0 36px rgba(252, 211, 77, 1));
+        opacity: 1;
+      }
+      48% {
+        transform: translate(calc(var(--warp-dx, 0px) * 0.35), calc(var(--warp-dy, -220px) * 0.35)) scale(0.12);
+        filter: brightness(2.8) blur(3px);
+        opacity: 0.2;
+      }
+      76% {
+        transform: translate(var(--warp-dx, 0px), var(--warp-dy, -220px))
+                   scale(calc(var(--warp-sx, 0.35) * 1.45), calc(var(--warp-sy, 0.35) * 1.45));
+        filter: brightness(2.4) drop-shadow(0 0 32px rgba(56, 189, 248, 0.95));
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(var(--warp-dx, 0px), var(--warp-dy, -220px))
+                   scale(var(--warp-sx, 0.35), var(--warp-sy, 0.35));
+        filter: brightness(1.5);
+        opacity: 0;
+      }
+    }
+    @keyframes headerLogoCatchPulse {
+      0% { transform: scale(1); filter: brightness(1); }
+      38% { transform: scale(1.22); filter: brightness(1.85) drop-shadow(0 0 22px rgba(252, 211, 77, 0.95)); }
+      72% { transform: scale(0.95); filter: brightness(1.2); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
     .intro-cta-blink {
       animation: introCtaBlink 1.25s ease-in-out infinite;
     }
@@ -445,209 +425,116 @@
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at 50% 42%, #182030 0%, #090B0F 72%);
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       padding: 1.5rem;
       user-select: none;
-      cursor: pointer;
+    }
+    #introSplashOverlay.intro-warping {
+      background: radial-gradient(circle at 50% 42%, rgba(24, 32, 48, 0.08) 0%, rgba(9, 11, 15, 0.08) 72%);
+      pointer-events: none;
     }
     #introSplashOverlay.intro-hidden {
       opacity: 0;
-      transform: scale(1.04);
       pointer-events: none;
     }
     .intro-logo-btn {
       position: relative;
-      animation: introLogoFloat 2.4s ease-in-out infinite;
+      animation: introLogoFloat 2.8s ease-in-out infinite;
     }
-    .intro-logo-coin,
-    .header-logo-coin {
-      animation: introLogoCoinSpin 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-      transform-style: preserve-3d;
-      will-change: transform;
+    .intro-logo-btn.intro-logo-warping {
+      animation: introWarpTeleport 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
     }
-
-    /* ==================== 4번: 네온 워프 텔레포트 (Neon Warp Teleport) ==================== */
-    @keyframes genieIntoLamp {
-      0% {
-        transform: translate(0, 0) scale(1);
-        filter: brightness(1) drop-shadow(0 18px 38px rgba(212, 175, 55, 0.35));
-        opacity: 1;
-      }
-      28% {
-        transform: translate(0, 0) scale(1.16);
-        filter: brightness(2.2) drop-shadow(0 0 36px rgba(252, 211, 77, 1));
-        opacity: 1;
-      }
-      48% {
-        transform: translate(calc(var(--genie-dx, -120px) * 0.35), calc(var(--genie-dy, -260px) * 0.35)) scale(0.12);
-        filter: brightness(2.8) blur(3px);
-        opacity: 0.2;
-      }
-      76% {
-        transform: translate(var(--genie-dx, -120px), var(--genie-dy, -260px))
-                   scale(calc(var(--genie-sx, 0.22) * 1.45), calc(var(--genie-sy, 0.22) * 1.45));
-        filter: brightness(2.4) drop-shadow(0 0 32px rgba(56, 189, 248, 0.95));
-        opacity: 0.95;
-      }
-      100% {
-        transform: translate(var(--genie-dx, -120px), var(--genie-dy, -260px))
-                   scale(var(--genie-sx, 0.22), var(--genie-sy, 0.22));
-        filter: brightness(1.5);
-        opacity: 0;
-      }
+    .header-logo-catch {
+      animation: headerLogoCatchPulse 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes genieLampAbsorbFlash {
-      0% {
-        transform: scale(1);
-        filter: brightness(1);
-      }
-      35% {
-        transform: scale(1.24);
-        filter: brightness(1.9) drop-shadow(0 0 22px rgba(252, 211, 77, 0.95));
-      }
-      70% {
-        transform: scale(0.94);
-        filter: brightness(1.25);
-      }
-      100% {
-        transform: scale(1);
-        filter: brightness(1);
-      }
-    }
-    #introSplashOverlay.genie-sucking {
-      background: radial-gradient(circle at 50% 42%, rgba(24, 32, 48, 0) 0%, rgba(9, 11, 15, 0) 72%) !important;
-      transition: background 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    .intro-logo-ring {
+      position: absolute;
+      inset: 10px;
       pointer-events: none;
-    }
-    #introSplashOverlay.genie-sucking .intro-chrome-fade {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.92);
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-    .intro-logo-btn.genie-entering {
-      animation: genieIntoLamp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-      will-change: transform, filter, opacity;
-      z-index: 100;
-    }
-    .intro-logo-btn.genie-entering .intro-logo-coin {
-      animation: none !important;
-    }
-    .header-lamp-absorb {
-      animation: genieLampAbsorbFlash 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: introRingPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.45));
     }
 
-    /* ==================== 경기장 전광판 Anton 타이틀 스타일 ==================== */
-    .arena-stadium-title {
-      font-family: 'Anton', 'Inter', sans-serif;
-      letter-spacing: 0.035em;
-      line-height: 0.96;
-      text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    @keyframes popAlertBounce {
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .arena-stadium-sub {
-      background: linear-gradient(180deg, #FFFBEB 0%, #FDE68A 48%, #D4AF37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(180, 131, 14, 0.38));
-    }
-    @media (prefers-color-scheme: light) {
-      .arena-stadium-title {
-        text-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
-      }
-      .arena-stadium-sub {
-        background: linear-gradient(180deg, #B4830E 0%, #92400E 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        filter: none;
-      }
+    .animate-pop-alert {
+      animation: popAlertBounce 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   </style>
 </head>
 <body class="flex flex-col selection:bg-kibl-gold selection:text-black">
 
   <!-- ==================== 첫 화면 로고 클릭 인트로 오버레이 ==================== -->
-  <div id="introSplashOverlay" onclick="enterMainDashboard()" role="dialog" aria-label="KIBL 시작 화면">
-    <div class="flex flex-col items-center text-center max-w-md w-full space-y-5">
-      <button type="button" id="introLogoTriggerBtn" onclick="event.stopPropagation(); enterMainDashboard();" aria-label="로고를 클릭하여 리그 대시보드 입장"
-        class="intro-logo-btn group flex items-center justify-center w-72 h-80 sm:w-80 sm:h-96 p-2 rounded-full focus:outline-none cursor-pointer transition-transform active:scale-95">
-        <img id="introSplashLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="KIBL 공식 로고"
-          class="intro-logo-coin w-full h-full object-contain drop-shadow-[0_22px_44px_rgba(212,175,55,0.42)] group-hover:scale-105 transition-transform duration-300"
-          onerror="if(!this.dataset.triedLocal){this.dataset.triedLocal='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('introSplashFallback').classList.remove('hidden');}" />
-        <div id="introSplashFallback" class="intro-logo-coin hidden w-56 h-64 rounded-full border-2 border-kibl-gold/60 bg-black/50 flex flex-col items-center justify-center">
-          <span class="font-display font-black text-3xl text-kibl-gold tracking-wider">KIBL</span>
-          <span class="text-xs font-bold text-gray-300 mt-1">BEER LEAGUE</span>
-        </div>
-      </button>
-
-      <div class="intro-chrome-fade transition-all duration-300">
+  <div id="introSplashOverlay" role="dialog" aria-label="KIBL 시작 화면">
+    <div class="flex flex-col items-center text-center max-w-sm w-full space-y-6">
+      <div id="introSplashBadge" class="space-y-1.5 transition-opacity duration-200">
         <span class="gold-season-badge inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black px-3 py-1 rounded-full text-kibl-gold tracking-[0.14em]">
           <span>🏆</span>
           <span>12TH BEER LEAGUE</span>
         </span>
       </div>
 
-      <button type="button" onclick="event.stopPropagation(); enterMainDashboard();"
-        class="intro-chrome-fade intro-cta-blink inline-flex items-center gap-2 py-2 text-xs sm:text-sm font-black text-amber-300 hover:text-amber-200 tracking-[0.14em] uppercase transition cursor-pointer bg-transparent border-0 focus:outline-none">
-        <span>🏒</span>
-        <span>TAP TO ENTER</span>
+      <button type="button" id="introSplashLogoBtn" onclick="enterMainDashboard()" aria-label="로고를 클릭하여 리그 대시보드 입장"
+        class="intro-logo-btn group flex items-center justify-center w-56 h-64 sm:w-64 sm:h-72 p-4 rounded-full focus:outline-none cursor-pointer transition-transform active:scale-95">
+        <span id="introSplashRing" class="intro-logo-ring" aria-hidden="true">
+          <svg class="w-full h-full" viewBox="0 0 220 250" fill="none">
+            <polygon points="110,6 212,64 212,186 110,244 8,186 8,64"
+              stroke="rgba(212, 175, 55, 0.55)" stroke-width="2.5" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <img id="introSplashLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="KIBL 공식 로고"
+          class="w-full h-full object-contain drop-shadow-[0_18px_38px_rgba(212,175,55,0.35)] group-hover:scale-105 transition-transform duration-300"
+          onerror="if(!this.dataset.triedRel){this.dataset.triedRel='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('introSplashFallback').classList.remove('hidden');}" />
+        <div id="introSplashFallback" class="hidden w-44 h-48 rounded-full border-2 border-kibl-gold/60 bg-black/50 flex flex-col items-center justify-center">
+          <span class="font-display font-black text-2xl text-kibl-gold tracking-wider">KIBL</span>
+          <span class="text-[11px] font-bold text-gray-300 mt-1">BEER LEAGUE</span>
+        </div>
       </button>
-    </div>
-  </div>
 
-  <!-- ==================== 모달 1: 관리자 인증 / 권한 등록 ==================== -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-kibl-card border border-kibl-border rounded-3xl w-full max-w-sm p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-kibl-border pb-3">
-        <h3 class="font-black text-base text-white flex items-center gap-2">
-          <span>🔐</span> 리그 관리자 인증
-        </h3>
-        <button type="button" onclick="closeModal('adminModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
-      </div>
-      <div id="adminModalContent" class="space-y-4"></div>
+      <button type="button" id="introSplashCta" onclick="enterMainDashboard()"
+        class="intro-cta-blink inline-flex items-center gap-2 py-2 text-xs sm:text-sm font-black text-amber-300 hover:text-amber-200 tracking-wider transition cursor-pointer bg-transparent border-0 focus:outline-none">
+        <span>🏒</span>
+        <span>로고를 터치하여 입장하기</span>
+      </button>
     </div>
   </div>
 
   <!-- 고정 워터마크 배경 -->
   <div id="leagueWatermarkBg" aria-hidden="true">
-    <img id="leagueWatermarkImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="" onerror="if(!this.dataset.triedLocal){this.dataset.triedLocal='1';this.src='./logo.png';}else{this.style.display='none';}" />
+    <img id="leagueWatermarkImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="" onerror="if(!this.dataset.triedRel){this.dataset.triedRel='1';this.src='./logo.png';}else{this.style.display='none';}" />
   </div>
 
   <!-- ==================== 상단 고정 앱 헤더 ==================== -->
-  <header class="sticky top-0 z-40 glass-bar border-b border-kibl-border shadow-[0_8px_24px_-8px_rgba(0,0,0,0.18)]">
-    <div class="max-w-4xl mx-auto px-2.5 sm:px-5 py-2.5 sm:py-3">
-      <!-- 좌측 공식 로고 + 우측 타이틀 & 시즌 배지/접속 상태 -->
-      <div class="w-full flex items-center gap-2.5 sm:gap-4">
-        <!-- 좌측 공식 로고 -->
-        <div id="headerLeagueLogoBox" onclick="switchTab('standings')" class="h-[68px] sm:h-[88px] w-auto aspect-[3/4] shrink-0 flex items-center justify-center overflow-visible cursor-pointer">
-          <img id="headerLeagueLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="BEER LEAGUE 공식 로고" class="header-logo-coin w-full h-full object-contain drop-shadow-md"
-            onerror="if(!this.dataset.triedLocal){this.dataset.triedLocal='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('headerLeagueLogoFallback').classList.remove('hidden');}" />
-          <span id="headerLeagueLogoFallback" class="header-logo-coin hidden font-display font-black text-xs sm:text-sm text-kibl-gold tracking-wider text-center leading-tight">BEER<br>LEAGUE</span>
+  <header class="sticky top-0 z-40 glass-bar border-b border-kibl-border">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-3">
+      <div class="w-full cursor-pointer flex items-center gap-3 sm:gap-4" onclick="switchTab('standings')">
+        <div id="headerLeagueLogoBox" class="h-[80px] sm:h-[104px] w-auto aspect-[3/4] shrink-0 flex items-center justify-center overflow-hidden">
+          <img id="headerLeagueLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="BEER LEAGUE 공식 로고" class="w-full h-full object-contain drop-shadow-md"
+            onerror="if(!this.dataset.triedRel){this.dataset.triedRel='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('headerLeagueLogoFallback').classList.remove('hidden');}" />
+          <span id="headerLeagueLogoFallback" class="hidden font-display font-black text-xs sm:text-sm text-kibl-gold tracking-wider text-center leading-tight">BEER<br>LEAGUE</span>
         </div>
-
-        <!-- 우측 타이틀 및 상태 배지 -->
-        <div class="flex-1 min-w-0 flex flex-col justify-center gap-1.5">
-          <div onclick="switchTab('standings')" class="cursor-pointer">
-            <h1 class="arena-stadium-title w-full text-[clamp(18px,4.9vw,28px)] sm:text-[31px] md:text-[36px] text-white whitespace-nowrap truncate">
-              <span>KOREA ICEHOCKEY </span><span class="arena-stadium-sub">BEER LEAGUE</span>
-            </h1>
-          </div>
-
-          <div class="w-full flex items-center justify-between gap-1.5 flex-wrap">
+        <div class="flex-1 min-w-0 flex flex-col justify-center">
+          <h1 class="w-full font-stadium font-normal text-[clamp(21px,6vw,30px)] sm:text-[35px] md:text-[41px] text-white tracking-[0.02em] leading-[1.04] whitespace-normal sm:whitespace-nowrap">
+            KOREA ICEHOCKEY BEER LEAGUE
+          </h1>
+          <div class="w-full flex items-center justify-between gap-2 mt-2 flex-wrap">
             <button type="button" onclick="event.stopPropagation(); openIntroSplash();" title="대문 화면으로 이동"
-              class="gold-season-badge inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black px-3 py-1 rounded-full text-kibl-gold tracking-[0.14em] leading-none shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">
-              <span>🏆</span>
+              class="gold-season-badge inline-flex items-center gap-1.5 text-[11px] sm:text-[13px] font-black px-2.5 sm:px-3 py-1 rounded-lg text-kibl-gold tracking-[0.1em] leading-none shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition">
+              <span class="text-[12px] sm:text-sm">🏆</span>
               <span>12TH BEER LEAGUE</span>
             </button>
 
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="event.stopPropagation(); openPwaInstallGuide();" title="핸드폰 바탕화면에 앱 아이콘 추가하기"
-                class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-kibl-gold/15 hover:bg-kibl-gold hover:text-black border border-kibl-gold/45 text-[10px] sm:text-[11px] font-extrabold text-kibl-gold leading-none transition">
+                class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-kibl-gold/15 hover:bg-kibl-gold hover:text-black border border-kibl-gold/45 text-[10px] sm:text-[11px] font-extrabold text-kibl-gold leading-none transition">
                 <span>📲</span>
                 <span>앱설치</span>
               </button>
 
               <div id="visitorCounterBadge" title="현재 실시간 접속 인원 및 오늘 누적 방문자 수"
-                class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-kibl-elevated/90 border border-kibl-border text-[10px] sm:text-[11px] font-bold text-gray-300 leading-none">
+                class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-kibl-elevated/90 border border-kibl-border text-[10px] sm:text-[11px] font-bold text-gray-300 leading-none">
                 <span class="inline-flex items-center gap-1 text-emerald-400 font-extrabold">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                   <span>접속</span>
@@ -671,77 +558,16 @@
     </div>
   </header>
 
-  <!-- ==================== 하단 고정 보조 내비게이션 바 + 메인 메뉴 (둥근 테두리 박스 제거) ==================== -->
-  <div id="bottomSubNavBar" class="bottom-subnav-dock fixed bottom-0 inset-x-0 z-40 glass-bar border-t border-kibl-border px-2.5 sm:px-5 pt-1.5 shadow-[0_-8px_24px_-6px_rgba(0,0,0,0.16)]">
-    <div class="max-w-4xl mx-auto space-y-1">
-      <!-- 보조 내비게이션 바 -->
-      <div class="flex items-center justify-between gap-1.5 px-1 py-0.5 text-xs">
-        <div class="flex items-center gap-2 min-w-0">
-          <button type="button" onclick="triggerUniversalBack()" title="이전 화면으로 이동"
-            class="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-kibl-gold hover:opacity-80 transition active:scale-95 shrink-0 cursor-pointer">
-            <span>←</span>
-            <span>뒤로</span>
-          </button>
-          <span class="text-gray-500 text-[10px]">|</span>
-          <div id="bottomSubNavBreadcrumb" class="flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-gray-300 truncate">
-            <span class="text-kibl-gold font-extrabold">KIBL</span>
-            <span class="text-gray-500">›</span>
-            <span class="text-white font-extrabold">팀 순위표</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="맨 위로 스크롤"
-            class="px-1.5 py-0.5 text-[10px] font-extrabold text-gray-300 hover:text-white transition cursor-pointer">
-            ↑ TOP
-          </button>
-          <button type="button" onclick="openIntroSplash()" title="대문 화면으로 이동"
-            class="px-1.5 py-0.5 text-[10px] font-extrabold text-gray-300 hover:text-kibl-gold transition cursor-pointer">
-            🏠 대문
-          </button>
-        </div>
+  <!-- 중앙 대형 알림 팝업 배너 -->
+  <div id="toastBanner" onclick="if(event.target===this) hideToastBanner();" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-[2px] p-4">
+    <div class="animate-pop-alert bg-kibl-card border-2 border-kibl-gold/80 text-white px-6 py-5 rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] w-[92%] max-w-sm flex flex-col items-center text-center gap-3.5">
+      <div class="w-11 h-11 rounded-2xl bg-kibl-gold/20 border border-kibl-gold/50 flex items-center justify-center text-xl shadow-inner">
+        <span>🔔</span>
       </div>
-
-      <!-- 하단 메인 탭 메뉴 -->
-      <nav aria-label="메인 메뉴" class="w-full">
-        <div id="mobileNavGrid" class="grid grid-cols-5 gap-1 sm:gap-1.5">
-          <button type="button" onclick="switchTab('standings')" data-tab="standings" class="mob-tab relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-200">
-            <span class="nav-icon text-xs sm:text-sm transition-transform duration-200">🏆</span>
-            <span class="whitespace-nowrap">순위표</span>
-          </button>
-          <button type="button" onclick="switchTab('schedule')" data-tab="schedule" class="mob-tab relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-200">
-            <span class="nav-icon text-xs sm:text-sm transition-transform duration-200">📅</span>
-            <span class="whitespace-nowrap">일정/결과</span>
-          </button>
-          <button type="button" onclick="switchTab('players')" data-tab="players" class="mob-tab relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-200">
-            <span class="nav-icon text-xs sm:text-sm transition-transform duration-200">🔥</span>
-            <span class="whitespace-nowrap">개인기록</span>
-          </button>
-          <button type="button" onclick="switchTab('teams')" data-tab="teams" class="mob-tab relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-200">
-            <span class="nav-icon text-xs sm:text-sm transition-transform duration-200">🛡️</span>
-            <span class="whitespace-nowrap">팀현황</span>
-          </button>
-          <button type="button" onclick="switchTab('manage-players')" data-tab="manage-players" class="mob-tab admin-only hidden relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-200">
-            <span class="nav-icon text-xs sm:text-sm transition-transform duration-200">🎽</span>
-            <span class="whitespace-nowrap">선수등록</span>
-          </button>
-          <button type="button" onclick="switchTab('manage-teams')" data-tab="manage-teams" class="mob-tab admin-only hidden relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-200">
-            <span class="nav-icon text-xs sm:text-sm transition-transform duration-200">⚙️</span>
-            <span class="whitespace-nowrap">팀관리</span>
-          </button>
-          <button type="button" id="adminToggleBtn" onclick="openAdminModal()" title="관리자 모드 잠금 / 해제" aria-label="관리자 모드" class="relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold text-gray-400 hover:text-kibl-gold transition-all duration-200">
-            <span id="adminLockIcon" class="admin-lock-icon text-xs sm:text-sm">🔒</span>
-            <span class="whitespace-nowrap">관리자</span>
-          </button>
-        </div>
-      </nav>
-    </div>
-  </div>
-
-  <!-- 토스트 메시지 배너 -->
-  <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none w-[90%] max-w-sm">
-    <div class="bg-kibl-elevated border border-kibl-gold/60 text-white px-4 py-2.5 rounded-2xl shadow-2xl flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-center">
-      <span class="w-2 h-2 rounded-full bg-kibl-gold animate-ping shrink-0"></span>
-      <span id="toastText">알림</span>
+      <div id="toastText" class="text-sm sm:text-base font-black text-white leading-relaxed break-keep">알림</div>
+      <button type="button" onclick="hideToastBanner()" class="w-full py-2.5 rounded-2xl bg-kibl-gold hover:bg-kibl-goldLight text-black font-black text-xs sm:text-sm transition shadow-md cursor-pointer">
+        확인
+      </button>
     </div>
   </div>
 
@@ -750,12 +576,10 @@
     <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2 text-kibl-gold font-bold">
         <span>🔓 관리자 편집 모드 활성화됨</span>
-        <span class="text-gray-400 hidden sm:inline">· 제12회 비어리그 공식 데이터 및 실시간 편집 활성화</span>
+        <span id="adminAuthStatusDetail" class="text-gray-300 hidden sm:inline">· 제12회 비어리그 공식 데이터 및 실시간 편집 활성화</span>
       </div>
-      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 flex-wrap">
-        <button type="button" onclick="openChangeAdminPinModal()" class="text-kibl-gold hover:underline font-extrabold">🔑 비밀번호 변경</button>
-        <span class="text-gray-500">|</span>
-        <button type="button" onclick="logoutAdmin()" class="text-gray-300 hover:text-white underline font-semibold">편집 종료(잠금)</button>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button type="button" onclick="logoutAdmin()" class="text-gray-200 hover:text-white underline font-bold">편집 종료(잠금)</button>
       </div>
     </div>
   </div>
@@ -787,7 +611,6 @@
       <div class="laser-card-shell gold-glow">
         <div class="laser-card-beam-fallback" aria-hidden="true"></div>
         <div class="laser-card-inner p-5 sm:p-6 min-h-[215px] sm:min-h-[240px] flex flex-col justify-between">
-          <!-- 은은한 아이스하키 페이스오프 서클 & 블루라인 기하학 배경 -->
           <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.11] dark:opacity-[0.14]" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <line x1="300" y1="0" x2="300" y2="260" stroke="#F43F5E" stroke-width="4" stroke-dasharray="10 6" />
             <line x1="165" y1="0" x2="165" y2="260" stroke="#64748B" stroke-width="3" />
@@ -823,21 +646,21 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse table-fixed sm:table-auto">
             <thead>
-              <tr class="bg-kibl-elevated border-b border-kibl-border text-[8.5px] min-[390px]:text-[9.5px] sm:text-xs font-extrabold tracking-tighter sm:tracking-normal text-gray-400 whitespace-nowrap">
-                <th class="py-2.5 sm:py-3 pl-1 pr-0 sm:pl-3 sm:pr-2 text-center w-[22px] sm:w-12">순위</th>
-                <th class="py-2.5 sm:py-3 px-1 sm:px-3 w-[88px] min-[380px]:w-[102px] sm:w-auto">팀</th>
-                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center w-[19px] sm:w-12">경기</th>
-                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center text-emerald-400 w-[17px] sm:w-11">승</th>
-                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center text-sky-400 w-[24px] sm:w-14">연장승</th>
-                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center text-amber-400 w-[24px] sm:w-14">연장패</th>
-                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center text-rose-400 w-[17px] sm:w-11">패</th>
-                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center w-[19px] sm:w-12">득점</th>
-                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center w-[19px] sm:w-12">실점</th>
-                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center w-[22px] sm:w-12">득실</th>
-                <th class="py-2.5 sm:py-3 px-0.5 sm:px-3 text-center text-kibl-gold bg-kibl-gold/10 w-[25px] sm:w-14">승점</th>
+              <tr class="bg-kibl-elevated border-b border-kibl-border text-[9px] min-[390px]:text-[10px] sm:text-xs font-extrabold tracking-tighter sm:tracking-normal text-gray-400 whitespace-nowrap">
+                <th class="py-2.5 sm:py-3 pl-1 pr-0 sm:pl-3 sm:pr-2 text-center w-6 sm:w-12">순위</th>
+                <th class="py-2.5 sm:py-3 px-1 sm:px-3 w-[104px] min-[380px]:w-[118px] sm:w-auto">팀</th>
+                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center w-[20px] sm:w-12">경기</th>
+                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center text-emerald-400 w-[18px] sm:w-11">승</th>
+                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center text-sky-400 w-[26px] sm:w-14">연장승</th>
+                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center text-amber-400 w-[26px] sm:w-14">연장패</th>
+                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center text-rose-400 w-[18px] sm:w-11">패</th>
+                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center w-[20px] sm:w-12">득점</th>
+                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center w-[20px] sm:w-12">실점</th>
+                <th class="py-2.5 sm:py-3 px-0 sm:px-2.5 text-center w-[23px] sm:w-12">득실</th>
+                <th class="py-2.5 sm:py-3 px-0.5 sm:px-3 text-center text-kibl-gold bg-kibl-gold/10 w-[26px] sm:w-14">승점</th>
               </tr>
             </thead>
-            <tbody id="standingsTableBody" class="divide-y divide-kibl-border/70 text-[10px] min-[380px]:text-[11px] sm:text-sm"></tbody>
+            <tbody id="standingsTableBody" class="divide-y divide-kibl-border/70 text-[10.5px] min-[380px]:text-[11.5px] sm:text-sm"></tbody>
           </table>
         </div>
         <div class="bg-kibl-bg/60 px-3 sm:px-4 py-2.5 border-t border-kibl-border flex flex-wrap justify-between gap-2 text-[10px] sm:text-[11px] text-gray-400">
@@ -987,9 +810,6 @@
           <p class="text-xs text-gray-400 mt-0.5">이곳에 등록된 선수는 <strong>선수등록 탭에서만 영구 삭제</strong>할 수 있습니다. (일정/결과·개인기록 삭제 시 해당 기록만 초기화)</p>
         </div>
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <button type="button" onclick="openExcelPlayerImportModal()" class="bg-emerald-500/20 hover:bg-emerald-500 hover:text-black border border-emerald-500/50 text-emerald-400 font-black text-xs px-3.5 py-2.5 rounded-xl transition shadow-sm">
-            📊 엑셀 일괄등록
-          </button>
           <button type="button" onclick="askResetAllPlayerStats()" class="bg-rose-500/15 hover:bg-rose-500 hover:text-white border border-rose-500/45 text-rose-400 font-black text-xs px-3.5 py-2.5 rounded-xl transition">
             🔄 전체 선수 기록 초기화
           </button>
@@ -1042,7 +862,7 @@
         </div>
         <div class="flex flex-col sm:flex-row items-center gap-4">
           <div class="w-20 h-28 rounded-2xl bg-[#070B10] border border-kibl-gold/45 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
-            <img id="adminLeagueLogoPreview" src="https://kjh3319-arch.github.io/kbil1212/logo.png?v=3" alt="리그 공식 로고 미리보기" class="w-full h-full object-contain" />
+            <img id="adminLeagueLogoPreview" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="리그 공식 로고 미리보기" class="w-full h-full object-contain" />
           </div>
           <div class="flex-1 w-full space-y-2">
             <p class="text-[11px] text-gray-400 leading-relaxed">
@@ -1054,7 +874,7 @@
                 <input type="file" accept="image/*" onchange="handleLeagueLogoUpload(event)" class="hidden" />
               </label>
               <button type="button" onclick="resetLeagueLogoToFile()" class="px-3 py-2 rounded-xl bg-kibl-elevated hover:bg-gray-700 text-gray-200 font-bold text-xs border border-kibl-border transition">
-                기본(logo.png)으로 복원
+                기본(./logo.png)으로 복원
               </button>
             </div>
           </div>
@@ -1094,36 +914,50 @@
     </section>
   </main>
 
-  <!-- ==================== 모달 1-2: 관리자 비밀번호(PIN) 변경 ==================== -->
-  <div id="changePinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-kibl-card border border-kibl-gold/40 rounded-3xl w-full max-w-sm p-6 shadow-2xl space-y-4">
+  <!-- ==================== 하단 고정 내비게이션 바 ==================== -->
+  <nav class="bottom-nav-bar fixed bottom-0 inset-x-0 z-40 glass-bar border-t border-kibl-border px-1.5 sm:px-3 pt-1.5 shadow-[0_-8px_24px_-6px_rgba(0,0,0,0.12)]">
+    <div id="mobileNavGrid" class="max-w-4xl mx-auto grid grid-cols-5 gap-1 sm:gap-2">
+      <button type="button" onclick="switchTab('standings')" data-tab="standings" class="mob-tab relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold transition-all duration-200">
+        <span class="nav-icon text-base sm:text-lg mb-0.5 transition-transform duration-200">🏆</span>
+        <span>순위표</span>
+      </button>
+      <button type="button" onclick="switchTab('schedule')" data-tab="schedule" class="mob-tab relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold transition-all duration-200">
+        <span class="nav-icon text-base sm:text-lg mb-0.5 transition-transform duration-200">📅</span>
+        <span>일정/결과</span>
+      </button>
+      <button type="button" onclick="switchTab('players')" data-tab="players" class="mob-tab relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold transition-all duration-200">
+        <span class="nav-icon text-base sm:text-lg mb-0.5 transition-transform duration-200">🔥</span>
+        <span>개인기록</span>
+      </button>
+      <button type="button" onclick="switchTab('teams')" data-tab="teams" class="mob-tab relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold transition-all duration-200">
+        <span class="nav-icon text-base sm:text-lg mb-0.5 transition-transform duration-200">🛡️</span>
+        <span>팀현황</span>
+      </button>
+      <button type="button" onclick="switchTab('manage-players')" data-tab="manage-players" class="mob-tab admin-only hidden relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold transition-all duration-200">
+        <span class="nav-icon text-base sm:text-lg mb-0.5 transition-transform duration-200">🎽</span>
+        <span>선수등록</span>
+      </button>
+      <button type="button" onclick="switchTab('manage-teams')" data-tab="manage-teams" class="mob-tab admin-only hidden relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold transition-all duration-200">
+        <span class="nav-icon text-base sm:text-lg mb-0.5 transition-transform duration-200">⚙️</span>
+        <span>팀관리</span>
+      </button>
+      <button type="button" id="adminToggleBtn" onclick="openAdminModal()" title="관리자 모드 잠금 / 해제" aria-label="관리자 모드" class="relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold text-gray-400 hover:text-kibl-gold transition-all duration-200">
+        <span id="adminLockIcon" class="admin-lock-icon text-base sm:text-lg mb-0.5">🔒</span>
+        <span>관리자</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 모달 1: 운영진 서버 인증 로그인 ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-kibl-card border border-kibl-border rounded-3xl w-full max-w-sm p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-kibl-border pb-3">
         <h3 class="font-black text-base text-white flex items-center gap-2">
-          <span>🔑</span> 관리자 비밀번호(PIN) 변경
+          <span>🔐</span> 리그 운영진 서버 인증
         </h3>
-        <button type="button" onclick="closeModal('changePinModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
+        <button type="button" onclick="closeModal('adminModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
       </div>
-      <form onsubmit="submitChangeAdminPin(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-gray-400 mb-1">현재 관리자 비밀번호(PIN)</label>
-          <input type="password" id="currentPinInput" required placeholder="현재 비밀번호 입력"
-            class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-kibl-gold focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-400 mb-1">새 관리자 비밀번호(PIN) · 4자리 이상</label>
-          <input type="password" id="updatedPinInput" minlength="4" required placeholder="새 비밀번호 입력"
-            class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-kibl-gold focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-400 mb-1">새 관리자 비밀번호 확인</label>
-          <input type="password" id="confirmUpdatedPinInput" minlength="4" required placeholder="새 비밀번호 다시 입력"
-            class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-kibl-gold focus:outline-none" />
-        </div>
-        <div class="flex gap-2 pt-2">
-          <button type="button" onclick="closeModal('changePinModal')" class="flex-1 py-2.5 rounded-xl bg-kibl-elevated text-gray-300 font-bold text-xs">취소</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-kibl-gold text-black font-black text-xs hover:bg-kibl-goldLight">비밀번호 저장</button>
-        </div>
-      </form>
+      <div id="adminModalContent" class="space-y-4"></div>
     </div>
   </div>
 
@@ -1425,72 +1259,15 @@
     </div>
   </div>
 
-  <!-- ==================== 모달 8: 엑셀(.xlsx/.xls/.csv) 선수 일괄 등록 ==================== -->
-  <div id="excelPlayerImportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-kibl-card border border-emerald-500/45 rounded-3xl w-full max-w-2xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[90vh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-kibl-border pb-3 shrink-0">
-        <div>
-          <h3 class="font-black text-base text-white flex items-center gap-2">
-            <span>📊</span> 엑셀 파일 선수 일괄 등록
-          </h3>
-          <p class="text-[11px] text-gray-400 mt-0.5">.xlsx · .xls · .csv 파일 업로드 시 구단·등번호·선수명·포지션 자동 인식</p>
-        </div>
-        <button type="button" onclick="closeModal('excelPlayerImportModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
-      </div>
-
-      <div class="space-y-3 overflow-y-auto flex-1 pr-1">
-        <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-3.5 space-y-2.5 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-black text-emerald-400">1단계 · 엑셀 양식 준비 및 파일 선택</span>
-            <button type="button" onclick="downloadSamplePlayerExcel()"
-              class="px-3 py-1.5 rounded-xl bg-kibl-elevated hover:bg-kibl-gold hover:text-black border border-kibl-border text-[11px] font-extrabold text-kibl-gold transition">
-              📥 샘플 엑셀(.xlsx) 다운로드
-            </button>
-          </div>
-          <p class="text-[11px] text-gray-400 leading-relaxed">
-            첫 번째 행에 <strong class="text-white">소속구단(팀) · 등번호 · 선수명 · 포지션(스케이터/골리)</strong> 열을 넣어 작성하세요. 엑셀에 구단 열이 없어도 아래 기본 구단을 지정하면 일괄 적용됩니다.
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1 items-end">
-            <div class="sm:col-span-5">
-              <label class="block text-[11px] font-bold text-gray-400 mb-1">구단 미입력 행 기본 소속팀</label>
-              <select id="excelDefaultTeamSelect" onchange="reparseLastExcelRows()"
-                class="w-full bg-kibl-elevated border border-kibl-border rounded-xl px-3 py-2 text-xs font-black text-kibl-gold focus:border-kibl-gold focus:outline-none"></select>
-            </div>
-            <div class="sm:col-span-7">
-              <label class="block text-[11px] font-bold text-gray-400 mb-1">엑셀 파일 업로드 (.xlsx, .xls, .csv)</label>
-              <label class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs cursor-pointer transition shadow-md">
-                <span>📂 엑셀 파일 선택하기</span>
-                <input type="file" id="excelPlayerFileInput" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
-                  onchange="handlePlayerExcelUpload(event)" class="hidden" />
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <div id="excelImportPreviewArea" class="space-y-2">
-          <div class="bg-kibl-bg/60 border border-dashed border-kibl-border rounded-2xl p-6 text-center text-xs text-gray-400">
-            위에서 엑셀 파일을 선택하면 등록될 선수 명단 미리보기가 표시됩니다.
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between gap-2 pt-2 border-t border-kibl-border shrink-0">
-        <span id="excelImportSummaryText" class="text-[11px] font-bold text-gray-400">대기 중</span>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="closeModal('excelPlayerImportModal')" class="px-4 py-2.5 rounded-xl bg-kibl-elevated text-gray-300 font-bold text-xs">취소</button>
-          <button type="button" id="confirmExcelImportBtn" onclick="confirmExcelPlayerImport()" disabled
-            class="px-4 py-2.5 rounded-xl bg-kibl-gold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-kibl-goldLight text-black font-black text-xs transition shadow-md">
-            ✅ 확인 및 일괄 등록
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== Firebase Realtime Database & 전 브라우저 호환 앱 로직 ==================== -->
+  <!-- ==================== Firebase Realtime Database & Auth 앱 로직 ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getDatabase,
       ref,
@@ -1576,12 +1353,9 @@
       teams: 'KIBL_12TH_TEAMS_V1',
       matches: 'KIBL_12TH_MATCHES_V1',
       players: 'KIBL_12TH_PLAYERS_V1',
-      adminPin: 'KIBL_12TH_ADMIN_PIN_V1',
       leagueLogo: 'KIBL_12TH_LEAGUE_LOGO_V1',
       myTeam: 'KIBL_12TH_MY_TEAM_V1'
     };
-
-    const DEFAULT_LEAGUE_LOGO_URL = 'https://kjh3319-arch.github.io/kbil1212/logo.png?v=3';
 
     const INITIAL_TEAMS_SEED = [
       { id: 't_orca', name: '오르카', eng: 'ORCA', primary: '#0EA5E9', accent: '#38BDF8', homeRink: '목동 아이스링크', logoUrl: '', order: 1 },
@@ -1635,12 +1409,13 @@
     ];
 
     let db = null;
+    let auth = null;
+    let currentAdminUser = null;
     let teams = [];
     let matches = [];
     let players = [];
     let draftMatchGoals = [];
     let leagueLogoUrl = '';
-    let adminPinHash = null;
     let isAdmin = safeStorage.getSession('KIBL_ADMIN_UNLOCKED') === '1';
     let currentTab = 'standings';
     let myFavoriteTeam = safeStorage.getLocal(LOCAL_KEYS.myTeam) || 'ALL';
@@ -1674,55 +1449,65 @@
       });
     }
 
+    let isIntroTransitioning = false;
+
     window.enterMainDashboard = function (pushNavHistory = true) {
       const overlay = document.getElementById('introSplashOverlay');
-      if (!overlay || overlay.classList.contains('intro-hidden') || overlay.dataset.entering === '1') return;
-      const logoBtn = document.getElementById('introLogoTriggerBtn') || overlay.querySelector('.intro-logo-btn');
-      const targetBox = document.getElementById('headerLeagueLogoBox');
+      const logoBtn = document.getElementById('introSplashLogoBtn');
+      const badgeEl = document.getElementById('introSplashBadge');
+      const ctaEl = document.getElementById('introSplashCta');
+      const ringEl = document.getElementById('introSplashRing');
+      const headerLogoBox = document.getElementById('headerLeagueLogoBox');
 
-      if (!logoBtn || !targetBox) {
+      if (!overlay || overlay.classList.contains('intro-hidden') || isIntroTransitioning) return;
+      isIntroTransitioning = true;
+
+      if (logoBtn && headerLogoBox) {
+        const sRect = logoBtn.getBoundingClientRect();
+        const dRect = headerLogoBox.getBoundingClientRect();
+        const dx = (dRect.left + dRect.width / 2) - (sRect.left + sRect.width / 2);
+        const dy = (dRect.top + dRect.height / 2) - (sRect.top + sRect.height / 2);
+        const sx = Math.max(0.2, dRect.width / Math.max(1, sRect.width));
+        const sy = Math.max(0.2, dRect.height / Math.max(1, sRect.height));
+
+        logoBtn.style.setProperty('--warp-dx', `${dx.toFixed(1)}px`);
+        logoBtn.style.setProperty('--warp-dy', `${dy.toFixed(1)}px`);
+        logoBtn.style.setProperty('--warp-sx', sx.toFixed(3));
+        logoBtn.style.setProperty('--warp-sy', sy.toFixed(3));
+
+        if (badgeEl) badgeEl.style.opacity = '0';
+        if (ctaEl) ctaEl.style.opacity = '0';
+        if (ringEl) ringEl.style.display = 'none';
+
+        overlay.classList.add('intro-warping');
+        logoBtn.classList.add('intro-logo-warping');
+
+        setTimeout(() => {
+          headerLogoBox.classList.remove('header-logo-catch');
+          void headerLogoBox.offsetWidth;
+          headerLogoBox.classList.add('header-logo-catch');
+        }, 530);
+
+        setTimeout(() => {
+          overlay.classList.add('intro-hidden');
+        }, 620);
+
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          overlay.classList.remove('intro-warping');
+          logoBtn.classList.remove('intro-logo-warping');
+          if (badgeEl) badgeEl.style.opacity = '1';
+          if (ctaEl) ctaEl.style.opacity = '1';
+          if (ringEl) ringEl.style.display = '';
+          isIntroTransitioning = false;
+        }, 860);
+      } else {
         overlay.classList.add('intro-hidden');
-        setTimeout(() => { overlay.style.display = 'none'; }, 500);
-        if (pushNavHistory) pushAppHistoryState({ view: 'dashboard', tab: currentTab });
-        return;
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          isIntroTransitioning = false;
+        }, 480);
       }
-
-      overlay.dataset.entering = '1';
-
-      const srcRect = logoBtn.getBoundingClientRect();
-      const dstRect = targetBox.getBoundingClientRect();
-
-      const srcCenterX = srcRect.left + srcRect.width / 2;
-      const srcCenterY = srcRect.top + srcRect.height / 2;
-      const dstCenterX = dstRect.left + dstRect.width / 2;
-      const dstCenterY = dstRect.top + dstRect.height / 2;
-
-      const dx = dstCenterX - srcCenterX;
-      const dy = dstCenterY - srcCenterY;
-      const sx = Math.max(0.18, dstRect.width / Math.max(1, srcRect.width));
-      const sy = Math.max(0.18, dstRect.height / Math.max(1, srcRect.height));
-
-      logoBtn.style.setProperty('--genie-dx', `${dx.toFixed(1)}px`);
-      logoBtn.style.setProperty('--genie-dy', `${dy.toFixed(1)}px`);
-      logoBtn.style.setProperty('--genie-sx', sx.toFixed(3));
-      logoBtn.style.setProperty('--genie-sy', sy.toFixed(3));
-
-      overlay.classList.add('genie-sucking');
-      logoBtn.classList.add('genie-entering');
-
-      setTimeout(() => {
-        targetBox.classList.remove('header-lamp-absorb');
-        void targetBox.offsetWidth;
-        targetBox.classList.add('header-lamp-absorb');
-      }, 580);
-
-      setTimeout(() => {
-        overlay.classList.add('intro-hidden');
-        overlay.classList.remove('genie-sucking');
-        logoBtn.classList.remove('genie-entering');
-        delete overlay.dataset.entering;
-        overlay.style.display = 'none';
-      }, 760);
 
       if (pushNavHistory) {
         pushAppHistoryState({ view: 'dashboard', tab: currentTab });
@@ -1731,11 +1516,18 @@
 
     window.openIntroSplash = function (pushNavHistory = true) {
       const overlay = document.getElementById('introSplashOverlay');
+      const logoBtn = document.getElementById('introSplashLogoBtn');
+      const badgeEl = document.getElementById('introSplashBadge');
+      const ctaEl = document.getElementById('introSplashCta');
+      const ringEl = document.getElementById('introSplashRing');
       if (!overlay) return;
-      const logoBtn = document.getElementById('introLogoTriggerBtn') || overlay.querySelector('.intro-logo-btn');
-      delete overlay.dataset.entering;
-      overlay.classList.remove('genie-sucking');
-      if (logoBtn) logoBtn.classList.remove('genie-entering');
+      isIntroTransitioning = false;
+      overlay.classList.remove('intro-warping');
+      if (logoBtn) logoBtn.classList.remove('intro-logo-warping');
+      if (badgeEl) badgeEl.style.opacity = '1';
+      if (ctaEl) ctaEl.style.opacity = '1';
+      if (ringEl) ringEl.style.display = '';
+
       overlay.style.display = 'flex';
       void overlay.offsetWidth;
       overlay.classList.remove('intro-hidden');
@@ -1748,76 +1540,17 @@
     /* ==================== 모바일·PC 뒤로가기(History API) 제어 ==================== */
     let appHistoryReady = false;
     let isHandlingPopState = false;
-    let navViewStack = [];
-
-    function recordNavSnapshot(snapshot) {
-      const top = navViewStack[navViewStack.length - 1];
-      if (top && top.view === snapshot.view && top.tab === snapshot.tab && top.teamDetail === snapshot.teamDetail) {
-        return;
-      }
-      navViewStack.push(snapshot);
-      if (navViewStack.length > 30) navViewStack.shift();
-    }
 
     function pushAppHistoryState(stateObj) {
       if (isHandlingPopState) return;
-      if (stateObj && (stateObj.view === 'intro' || stateObj.view === 'dashboard')) {
-        recordNavSnapshot({
-          view: stateObj.view,
-          tab: stateObj.tab || 'standings',
-          teamDetail: stateObj.teamDetail || null
-        });
-      }
       try {
         window.history.pushState({ kiblApp: true, ...stateObj }, '', window.location.href);
       } catch (e) {}
     }
 
-    window.triggerUniversalBack = function () {
-      const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'excelPlayerImportModal', 'changePinModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal'];
-      const activeModalId = openModals.find(id => {
-        const el = document.getElementById(id);
-        return el && !el.classList.contains('hidden');
-      });
-      if (activeModalId) {
-        closeModal(activeModalId);
-        showToast('↩ 팝업을 닫고 이전 화면으로 돌아왔습니다.');
-        return;
-      }
-
-      if (navViewStack.length > 1) {
-        navViewStack.pop();
-        const prev = navViewStack[navViewStack.length - 1];
-        if (prev.view === 'intro') {
-          window.openIntroSplash(false);
-          showToast('↩ 대문 화면으로 돌아왔습니다.');
-        } else {
-          if (prev.teamDetail) selectedDetailTeamName = prev.teamDetail;
-          switchTab(prev.tab || 'standings', false, false);
-          showToast('↩ 이전 화면으로 돌아왔습니다.');
-        }
-        return;
-      }
-
-      if (currentTab === 'team-detail') {
-        switchTab('teams', false, false);
-        navViewStack = [{ view: 'intro' }, { view: 'dashboard', tab: 'teams', teamDetail: null }];
-        showToast('↩ 전체 팀 현황으로 돌아왔습니다.');
-      } else if (currentTab !== 'standings') {
-        switchTab('standings', false, false);
-        navViewStack = [{ view: 'intro' }, { view: 'dashboard', tab: 'standings', teamDetail: null }];
-        showToast('↩ 순위표 홈으로 돌아왔습니다.');
-      } else {
-        navViewStack = [{ view: 'intro' }];
-        window.openIntroSplash(false);
-        showToast('↩ 대문 화면으로 돌아왔습니다.');
-      }
-    };
-
     function initAppBackNavigation() {
       if (appHistoryReady) return;
       appHistoryReady = true;
-      navViewStack = [{ view: 'intro' }];
 
       try {
         window.history.replaceState({ kiblApp: true, view: 'intro' }, '', window.location.href);
@@ -1826,7 +1559,7 @@
       window.addEventListener('popstate', (event) => {
         isHandlingPopState = true;
         try {
-          const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'excelPlayerImportModal', 'changePinModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal'];
+          const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal'];
           const activeModalId = openModals.find(id => {
             const el = document.getElementById(id);
             return el && !el.classList.contains('hidden');
@@ -1840,7 +1573,6 @@
           const state = event.state;
           if (state && state.kiblApp) {
             if (state.view === 'intro') {
-              navViewStack = [{ view: 'intro' }];
               window.openIntroSplash(false);
             } else if (state.view === 'dashboard') {
               const overlay = document.getElementById('introSplashOverlay');
@@ -1858,7 +1590,6 @@
             const overlay = document.getElementById('introSplashOverlay');
             const isIntroVisible = overlay && !overlay.classList.contains('intro-hidden') && overlay.style.display !== 'none';
             if (!isIntroVisible) {
-              navViewStack = [{ view: 'intro' }];
               window.openIntroSplash(false);
               pushAppHistoryState({ view: 'intro' });
             } else {
@@ -2115,18 +1846,30 @@
 
     function showToast(msg) {
       const banner = document.getElementById('toastBanner');
-      document.getElementById('toastText').textContent = msg;
+      const textEl = document.getElementById('toastText');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
       banner.classList.remove('hidden');
+      banner.classList.add('flex');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 2800);
+      window._toastTimer = setTimeout(() => {
+        hideToastBanner();
+      }, 3600);
     }
+
+    function hideToastBanner() {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
+    }
+    window.hideToastBanner = hideToastBanner;
 
     function openModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove('hidden');
       el.classList.add('flex');
-      pushAppHistoryState({ view: 'modal', modalId: id, tab: currentTab });
     }
 
     function closeModal(id) {
@@ -2175,15 +1918,10 @@
       return `<img src="${src}" onerror="this.onerror=null;this.src='${fallback}'" alt="${t.name}" class="${minSizeClass} team-logo-circle border border-black/15 dark:border-white/15 bg-kibl-bg" />`;
     }
 
-    async function hashPin(pin) {
-      return await safeSha256Hex('KIBL_SALT_' + pin);
-    }
-
     function saveLocalBackup() {
       safeStorage.setLocal(LOCAL_KEYS.teams, JSON.stringify(teams));
       safeStorage.setLocal(LOCAL_KEYS.matches, JSON.stringify(matches));
       safeStorage.setLocal(LOCAL_KEYS.players, JSON.stringify(players));
-      if (adminPinHash) safeStorage.setLocal(LOCAL_KEYS.adminPin, adminPinHash);
       safeStorage.setLocal(LOCAL_KEYS.leagueLogo, leagueLogoUrl || '');
     }
 
@@ -2192,12 +1930,10 @@
         const t = safeStorage.getLocal(LOCAL_KEYS.teams);
         const m = safeStorage.getLocal(LOCAL_KEYS.matches);
         const p = safeStorage.getLocal(LOCAL_KEYS.players);
-        const pin = safeStorage.getLocal(LOCAL_KEYS.adminPin);
         const lLogo = safeStorage.getLocal(LOCAL_KEYS.leagueLogo);
         teams = t ? JSON.parse(t) : JSON.parse(JSON.stringify(INITIAL_TEAMS_SEED));
         matches = m ? JSON.parse(m) : JSON.parse(JSON.stringify(SEED_MATCHES));
         players = p ? JSON.parse(p) : JSON.parse(JSON.stringify(SEED_PLAYERS));
-        adminPinHash = pin || null;
         leagueLogoUrl = lLogo || '';
       } catch (e) {
         teams = JSON.parse(JSON.stringify(INITIAL_TEAMS_SEED));
@@ -2208,7 +1944,8 @@
     }
 
     function applyLeagueLogoDisplay() {
-      const src = (leagueLogoUrl && leagueLogoUrl.trim()) ? leagueLogoUrl.trim() : DEFAULT_LEAGUE_LOGO_URL;
+      const defaultLogoUrl = 'https://kjh3319-arch.github.io/kbil1212/logo.png';
+      const src = (leagueLogoUrl && leagueLogoUrl.trim()) ? leagueLogoUrl.trim() : defaultLogoUrl;
       const headerImg = document.getElementById('headerLeagueLogoImg');
       const headerFallback = document.getElementById('headerLeagueLogoFallback');
       const watermarkImg = document.getElementById('leagueWatermarkImg');
@@ -2217,30 +1954,13 @@
       const introFallback = document.getElementById('introSplashFallback');
 
       if (headerImg) {
-        delete headerImg.dataset.triedLocal;
-        headerImg.onerror = () => {
-          if (!headerImg.dataset.triedLocal && src === DEFAULT_LEAGUE_LOGO_URL) {
-            headerImg.dataset.triedLocal = '1';
-            headerImg.src = './logo.png';
-          } else {
-            headerImg.style.display = 'none';
-            if (headerFallback) headerFallback.classList.remove('hidden');
-          }
-        };
+        delete headerImg.dataset.triedRel;
         headerImg.style.display = '';
         if (headerFallback) headerFallback.classList.add('hidden');
         headerImg.src = src;
       }
       if (watermarkImg) {
-        delete watermarkImg.dataset.triedLocal;
-        watermarkImg.onerror = () => {
-          if (!watermarkImg.dataset.triedLocal && src === DEFAULT_LEAGUE_LOGO_URL) {
-            watermarkImg.dataset.triedLocal = '1';
-            watermarkImg.src = './logo.png';
-          } else {
-            watermarkImg.style.display = 'none';
-          }
-        };
+        delete watermarkImg.dataset.triedRel;
         watermarkImg.style.display = '';
         watermarkImg.src = src;
       }
@@ -2248,16 +1968,7 @@
         adminPreview.src = src;
       }
       if (introImg) {
-        delete introImg.dataset.triedLocal;
-        introImg.onerror = () => {
-          if (!introImg.dataset.triedLocal && src === DEFAULT_LEAGUE_LOGO_URL) {
-            introImg.dataset.triedLocal = '1';
-            introImg.src = './logo.png';
-          } else {
-            introImg.style.display = 'none';
-            if (introFallback) introFallback.classList.remove('hidden');
-          }
-        };
+        delete introImg.dataset.triedRel;
         introImg.style.display = '';
         if (introFallback) introFallback.classList.add('hidden');
         introImg.src = src;
@@ -2344,7 +2055,6 @@
       return { gp, wins, ga, gaa };
     }
 
-    /* ==================== 개인 기록 등록 선수 → 각 팀 종료 경기(FINAL) 자동 배분 ==================== */
     function getAutoSyncedMatchData() {
       const resultMap = {};
       const finalMatches = matches
@@ -2775,7 +2485,7 @@
                   ${rankBadge}
                 </div>
                 <div class="font-black text-xl text-white mt-1 truncate">${activeName}</div>
-                <div onclick="closeModal('playerDetailModal'); openTeamDetail('${activeTeam}')" role="button" class="text-xs font-bold text-gray-400 hover:text-kibl-gold cursor-pointer mt-1">
+                <div onclick="closeModal('playerDetailModal'); openTeamDetail('${activeTeam}')" role="button" class="text-xs font-bold text-gray-400 hover:text-kibl-gold cursor-pointer mt-0.5">
                   🛡️ ${activeTeam} 구단 상세보기 →
                 </div>
               </div>
@@ -2842,7 +2552,21 @@
       if (isFirebaseConfigured) {
         try {
           const app = initializeApp(FIREBASE_CONFIG);
+          auth = getAuth(app);
           db = getDatabase(app);
+
+          onAuthStateChanged(auth, (user) => {
+            currentAdminUser = user || null;
+            if (user) {
+              isAdmin = true;
+              safeStorage.setSession('KIBL_ADMIN_UNLOCKED', '1');
+            } else {
+              isAdmin = false;
+              safeStorage.removeSession('KIBL_ADMIN_UNLOCKED');
+            }
+            syncAdminUI();
+          });
+
           const rootRef = ref(db, 'kibl_season12');
           const snap = await get(rootRef);
           if (!snap.exists()) {
@@ -2864,7 +2588,6 @@
                 }));
               }
               players = val.players ? Object.values(val.players) : [];
-              if (val.adminPinHash) adminPinHash = val.adminPinHash;
               leagueLogoUrl = val.leagueLogoUrl || '';
               saveLocalBackup();
               applyLeagueLogoDisplay();
@@ -2999,7 +2722,6 @@
         rankMap[r.team.name] = { rank: idx + 1, pts: r.pts };
       });
 
-      // 1. 다음 예정 경기 카드 렌더링
       let upcoming = matches
         .filter(m => m.status === 'UPCOMING')
         .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -3065,7 +2787,6 @@
         }
       }
 
-      // 2. 팀 순위표 테이블 렌더링
       const tbody = document.getElementById('standingsTableBody');
       if (tbody) {
         tbody.innerHTML = standings.map((r, idx) => {
@@ -3109,7 +2830,6 @@
         animateCountUpElements(tbody);
       }
 
-      // 3. 기록 선두 TOP 3 요약 카드 렌더링
       const leadersEl = document.getElementById('topLeadersCard');
       if (leadersEl) {
         const allSkaters = getComputedSkaters().filter(p => (p.totalG > 0 || p.totalA > 0 || p.totalP > 0) && !p.hideFromLeaderboard);
@@ -3129,7 +2849,6 @@
             const safeTeam = (item.team || '').replace(/'/g, "\\'");
             const safeName = (item.name || '').trim().replace(/'/g, "\\'");
             const safeId = (item.id || '').replace(/'/g, "\\'");
-            const nameContent = `${item.number !== undefined && item.number !== '' && item.number !== null ? `<span class="font-display text-[10px] font-black text-kibl-gold mr-0.5">#${item.number}</span>` : ''}${item.name}`;
             return `
               <div onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" role="button" class="flex items-center justify-between gap-2 cursor-pointer group hover:bg-white/5 rounded-xl p-1 -mx-1 transition ${rank === 1 ? 'pb-1.5 border-b border-kibl-border/60' : ''}">
                 <div class="flex items-center gap-2 min-w-0">
@@ -3137,9 +2856,9 @@
                   ${renderTeamLogo(item.team, rank === 1 ? 'w-7 h-7' : 'w-6 h-6')}
                   <div class="min-w-0">
                     <div class="${rank === 1 ? 'font-black text-sm text-white' : 'font-bold text-xs text-gray-200'} group-hover:text-kibl-gold truncate transition">
-                      ${nameContent}
+                      ${item.number !== undefined && item.number !== '' && item.number !== null ? `<span class="font-display text-[10px] font-black text-kibl-gold mr-0.5">#${item.number}</span>` : ''}${item.name}
                     </div>
-                    <div class="text-[10px] text-gray-400 truncate mt-0.5">${item.team}</div>
+                    <div class="text-[10px] text-gray-400 truncate">${item.team}</div>
                   </div>
                 </div>
                 <div class="text-right shrink-0">
@@ -3286,11 +3005,8 @@
         const hs = Number(m.homeScore) || 0;
         const as = Number(m.awayScore) || 0;
         const isTie = isFinal && hs === as;
-        const isOTMatch = isFinal && (Boolean(m.isOT) || isTie);
         const homeWon = isFinal && (hs > as || (isTie && m.shootoutWinner !== 'AWAY'));
         const awayWon = isFinal && !homeWon;
-        const homeResultLabel = isOTMatch ? (homeWon ? 'SO승' : 'SO패') : (homeWon ? '승' : '패');
-        const awayResultLabel = isOTMatch ? (awayWon ? 'SO승' : 'SO패') : (awayWon ? '승' : '패');
         const dday = !isFinal ? getMatchDdayInfo(m.date, m.time) : null;
 
         const syncedInfo = syncedMatchMap[m.id] || { goals: normalizeMatchGoals(m.goals), homeGoalie: null, awayGoalie: null };
@@ -3358,15 +3074,15 @@
 
               <div class="col-span-3 flex justify-center">
                 ${isFinal ? `
-                  <div class="px-1 sm:px-2 py-1 flex items-center gap-1.5 font-display font-black text-lg sm:text-2xl whitespace-nowrap">
-                    <span class="text-[11px] font-black ${homeWon ? 'text-emerald-400' : 'text-rose-400'}">${homeResultLabel}</span>
+                  <div class="bg-kibl-bg border border-kibl-border rounded-2xl px-2.5 sm:px-3 py-2 flex items-center gap-1.5 font-display font-black text-lg sm:text-2xl">
+                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded ${homeWon ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${homeWon ? '승' : '패'}</span>
                     <span class="${homeWon ? 'text-kibl-gold' : 'text-gray-400'}">${hs}</span>
                     <span class="text-gray-600 text-sm">:</span>
                     <span class="${awayWon ? 'text-kibl-gold' : 'text-gray-400'}">${as}</span>
-                    <span class="text-[11px] font-black ${awayWon ? 'text-emerald-400' : 'text-rose-400'}">${awayResultLabel}</span>
+                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded ${awayWon ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${awayWon ? '승' : '패'}</span>
                   </div>
                 ` : `
-                  <div class="px-3 py-1 font-display font-black text-sm sm:text-base text-sky-400">
+                  <div class="bg-kibl-bg border border-kibl-border rounded-2xl px-3.5 py-2 font-display font-black text-sm sm:text-base text-sky-400">
                     VS
                   </div>
                 `}
@@ -3456,40 +3172,7 @@
       }).join('');
     }
 
-    /* ==================== 탭 전환 / 팀 상세 / 관리자 인증 ==================== */
-    function updateBottomSubNavBreadcrumb() {
-      const bcEl = document.getElementById('bottomSubNavBreadcrumb');
-      if (!bcEl) return;
-
-      const tabLabels = {
-        'standings': '팀 순위표',
-        'schedule': '경기 일정 / 결과',
-        'players': '개인 기록 리더보드',
-        'teams': '참가 팀 현황',
-        'team-detail': '구단 상세 정보',
-        'manage-players': '선수 등록 관리',
-        'manage-teams': '구단 · 로고 관리'
-      };
-
-      if (currentTab === 'team-detail') {
-        const tName = selectedDetailTeamName || teams[0]?.name || '구단';
-        bcEl.innerHTML = `
-          <button type="button" onclick="switchTab('standings')" class="text-kibl-gold hover:underline font-extrabold shrink-0 cursor-pointer">홈</button>
-          <span class="text-gray-500">›</span>
-          <button type="button" onclick="switchTab('teams')" class="text-gray-300 hover:text-white hover:underline font-bold shrink-0 cursor-pointer">팀현황</button>
-          <span class="text-gray-500">›</span>
-          <span class="text-white font-black truncate">${tName}</span>
-        `;
-      } else {
-        const label = tabLabels[currentTab] || '팀 순위표';
-        bcEl.innerHTML = `
-          <button type="button" onclick="switchTab('standings')" class="text-kibl-gold hover:underline font-extrabold shrink-0 cursor-pointer">KIBL 12TH</button>
-          <span class="text-gray-500">›</span>
-          <span class="text-white font-black truncate">${label}</span>
-        `;
-      }
-    }
-
+    /* ==================== 탭 전환 / 팀 상세 / Firebase 운영진 인증 ==================== */
     window.switchTab = function (tabName, shouldScroll = true, recordHistory = true) {
       const nextTab = tabName || 'standings';
       const prevTab = currentTab;
@@ -3527,7 +3210,6 @@
       if (currentTab === 'team-detail') renderTeamDetailView();
       if (currentTab === 'manage-teams' && isAdmin) renderManageTeamsView();
       if (currentTab === 'manage-players' && isAdmin) renderManagePlayersView();
-      updateBottomSubNavBreadcrumb();
       if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -3539,6 +3221,7 @@
 
     function syncAdminUI() {
       const adminBar = document.getElementById('adminStatusBar');
+      const adminDetail = document.getElementById('adminAuthStatusDetail');
       const lockIcon = document.getElementById('adminLockIcon');
       const navGrid = document.getElementById('mobileNavGrid');
 
@@ -3548,6 +3231,11 @@
       });
 
       if (adminBar) adminBar.classList.toggle('hidden', !isAdmin);
+      if (adminDetail) {
+        adminDetail.textContent = currentAdminUser && currentAdminUser.email
+          ? `· Firebase 서버 인증됨 (${currentAdminUser.email})`
+          : '· 제12회 비어리그 공식 데이터 및 실시간 편집 활성화';
+      }
       if (lockIcon) lockIcon.textContent = isAdmin ? '🔓' : '🔒';
       if (navGrid) {
         navGrid.classList.toggle('grid-cols-7', isAdmin);
@@ -3566,108 +3254,98 @@
     window.openAdminModal = function () {
       const container = document.getElementById('adminModalContent');
       if (!container) return;
+      const savedEmail = safeStorage.getLocal('KIBL_ADMIN_EMAIL') || '';
 
       if (isAdmin) {
+        const authBadge = currentAdminUser && currentAdminUser.email
+          ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[11px] font-extrabold">🛡️ Firebase 서버 인증됨: ${currentAdminUser.email}</div>`
+          : `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-extrabold">⚠️ 로컬 편집 모드 활성 상태</div>`;
+
         container.innerHTML = `
-          <p class="text-xs text-gray-300 leading-relaxed">현재 <strong>관리자 편집 모드</strong>가 활성화되어 있습니다. 선수 등록, 경기 결과 등록, 개인 기록 수정, 구단 관리 기능을 사용하실 수 있습니다.</p>
-          <div class="flex gap-2 pt-1">
-            <button type="button" onclick="closeModal('adminModal'); openChangeAdminPinModal();" class="flex-1 py-2.5 rounded-xl bg-kibl-elevated text-kibl-gold font-bold text-xs border border-kibl-border">🔑 PIN 변경</button>
-            <button type="button" onclick="logoutAdmin(); closeModal('adminModal');" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-black text-xs">편집 종료(잠금)</button>
+          <div class="space-y-2.5">
+            ${authBadge}
+            <p class="text-xs text-gray-300 leading-relaxed">현재 <strong>관리자 편집 모드</strong>가 활성화되어 있습니다. 선수 등록, 경기 결과 등록, 개인 기록 수정, 구단 관리 기능을 사용하실 수 있습니다.</p>
           </div>
-        `;
-      } else if (!adminPinHash) {
-        container.innerHTML = `
-          <p class="text-xs text-gray-300 leading-relaxed">최초 관리자 비밀번호(PIN 4자리 이상)를 설정해 주세요. 설정 후 모든 기기에서 동일한 PIN으로 편집할 수 있습니다.</p>
-          <form onsubmit="setupInitialAdminPin(event)" class="space-y-3">
-            <input type="password" id="newAdminPinInput" minlength="4" required placeholder="새 관리자 PIN 입력 (4자리 이상)"
-              class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-kibl-gold focus:outline-none" />
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-kibl-gold text-black font-black text-xs hover:bg-kibl-goldLight">PIN 등록 및 관리자 잠금 해제</button>
-          </form>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="logoutAdmin(); closeModal('adminModal');" class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs transition cursor-pointer">편집 종료(잠금)</button>
+          </div>
         `;
       } else {
         container.innerHTML = `
-          <p class="text-xs text-gray-300">리그 운영진 전용 관리자 비밀번호(PIN)를 입력하세요.</p>
-          <form onsubmit="verifyAdminPin(event)" class="space-y-3">
-            <input type="password" id="loginAdminPinInput" required placeholder="관리자 PIN 입력"
-              class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-kibl-gold focus:outline-none" />
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-kibl-gold text-black font-black text-xs hover:bg-kibl-goldLight">잠금 해제</button>
-          </form>
+          <div class="bg-kibl-bg/90 border border-kibl-gold/40 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-kibl-gold">🛡️ Firebase 운영진 공식 로그인</span>
+              <span class="text-[10px] font-bold text-emerald-400">서버 보안 보호</span>
+            </div>
+            <p class="text-[11px] text-gray-400 leading-relaxed">Firebase 콘솔에 등록된 운영진 이메일과 비밀번호로 로그인해야 서버 DB 쓰기 권한이 부여됩니다.</p>
+            <form onsubmit="verifyFirebaseAdminAuth(event)" class="space-y-2.5">
+              <input type="email" id="adminAuthEmailInput" value="${savedEmail}" required placeholder="운영진 이메일 (예: admin@kibl.kr)"
+                class="w-full bg-kibl-card border border-kibl-border rounded-xl px-3 py-2 text-sm text-white focus:border-kibl-gold focus:outline-none" />
+              <input type="password" id="adminAuthPassInput" required placeholder="비밀번호 (6자리 이상)"
+                class="w-full bg-kibl-card border border-kibl-border rounded-xl px-3 py-2 text-sm text-white focus:border-kibl-gold focus:outline-none" />
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-kibl-gold hover:bg-kibl-goldLight text-black font-black text-xs transition cursor-pointer">
+                운영진 로그인
+              </button>
+            </form>
+          </div>
         `;
       }
       openModal('adminModal');
       setTimeout(() => {
-        const inp = document.getElementById('loginAdminPinInput') || document.getElementById('newAdminPinInput');
-        if (inp) inp.focus();
+        const inp = document.getElementById('adminAuthEmailInput');
+        if (inp && !inp.value) inp.focus();
       }, 60);
     };
 
-    window.setupInitialAdminPin = async function (e) {
+    window.verifyFirebaseAdminAuth = async function (e) {
       e.preventDefault();
-      const raw = document.getElementById('newAdminPinInput').value.trim();
-      if (raw.length < 4) {
-        showToast('⚠️ PIN은 4자리 이상 입력해 주세요.');
+      if (!auth) {
+        showToast('⚠️ Firebase 인증 모듈이 연결되지 않았습니다.');
         return;
       }
-      adminPinHash = await hashPin(raw);
-      isAdmin = true;
-      safeStorage.setSession('KIBL_ADMIN_UNLOCKED', '1');
-      saveLocalBackup();
-      if (db) await set(ref(db, 'kibl_season12/adminPinHash'), adminPinHash);
-      closeModal('adminModal');
-      syncAdminUI();
-      showToast('🔓 관리자 PIN이 등록되고 편집 모드가 활성화되었습니다.');
-    };
-
-    window.verifyAdminPin = async function (e) {
-      e.preventDefault();
-      const raw = document.getElementById('loginAdminPinInput').value.trim();
-      const hashed = await hashPin(raw);
-      if (hashed === adminPinHash) {
+      const email = (document.getElementById('adminAuthEmailInput')?.value || '').trim();
+      const pass = document.getElementById('adminAuthPassInput')?.value || '';
+      if (!email || !pass) {
+        showToast('⚠️ 운영진 이메일과 비밀번호를 입력하세요.');
+        return;
+      }
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        currentAdminUser = cred.user;
         isAdmin = true;
         safeStorage.setSession('KIBL_ADMIN_UNLOCKED', '1');
+        safeStorage.setLocal('KIBL_ADMIN_EMAIL', email);
         closeModal('adminModal');
         syncAdminUI();
-        showToast('🔓 관리자 편집 모드가 활성화되었습니다.');
-      } else {
-        showToast('❌ 관리자 비밀번호(PIN)가 일치하지 않습니다.');
+        showToast(`🛡️ 운영진(${email}) 서버 인증이 완료되었습니다.`);
+      } catch (err) {
+        const code = err?.code || '';
+        if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
+          showToast('❌ 등록된 운영진 이메일 또는 비밀번호가 일치하지 않습니다.');
+        } else if (code.includes('too-many-requests')) {
+          showToast('⚠️ 로그인 시도가 너무 많습니다. 잠시 후 다시 시도하세요.');
+        } else {
+          showToast('❌ 로그인 실패: ' + (err?.message || '인증 오류'));
+        }
       }
     };
 
-    window.logoutAdmin = function () {
+    window.logoutAdmin = async function () {
       isAdmin = false;
       safeStorage.removeSession('KIBL_ADMIN_UNLOCKED');
-      if (currentTab === 'manage-teams' || currentTab === 'manage-players') switchTab('standings', false);
+      if (auth && currentAdminUser) {
+        try {
+          await signOut(auth);
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+      currentAdminUser = null;
+      if (currentTab === 'manage-teams' || currentTab === 'manage-players') {
+        switchTab('standings', false);
+      }
       syncAdminUI();
       showToast('🔒 관리자 편집 모드가 잠금 처리되었습니다.');
-    };
-
-    window.openChangeAdminPinModal = function () {
-      if (!isAdmin) return;
-      openModal('changePinModal');
-    };
-
-    window.submitChangeAdminPin = async function (e) {
-      e.preventDefault();
-      if (!isAdmin) return;
-      const curr = document.getElementById('currentPinInput').value.trim();
-      const next = document.getElementById('updatedPinInput').value.trim();
-      const conf = document.getElementById('confirmUpdatedPinInput').value.trim();
-
-      const currHash = await hashPin(curr);
-      if (adminPinHash && currHash !== adminPinHash) {
-        showToast('❌ 현재 비밀번호가 일치하지 않습니다.');
-        return;
-      }
-      if (next.length < 4 || next !== conf) {
-        showToast('⚠️ 새 비밀번호 4자리 이상 및 확인 일치 여부를 확인하세요.');
-        return;
-      }
-      adminPinHash = await hashPin(next);
-      saveLocalBackup();
-      if (db) await set(ref(db, 'kibl_season12/adminPinHash'), adminPinHash);
-      e.target.reset();
-      closeModal('changePinModal');
-      showToast('✅ 관리자 비밀번호(PIN)가 변경되었습니다.');
     };
 
     window.setSkaterSortBy = function (criteria, shouldRender = true) {
@@ -3698,13 +3376,12 @@
         const safeTeam = (p.team || '').replace(/'/g, "\\'");
         const safeName = (p.name || '').trim().replace(/'/g, "\\'");
         const safeId = (p.id || '').replace(/'/g, "\\'");
-        const nameCore = `${rank === 1 ? '<span class="mr-1">👑</span>' : ''}${p.number !== undefined && p.number !== '' && p.number !== null ? `<span class="font-display text-xs font-black text-kibl-gold mr-1">#${p.number}</span>` : ''}${p.name}`;
         return `
         <tr class="hover:bg-kibl-elevated/40 transition">
           <td class="py-2.5 pl-2.5 pr-1 text-center font-display font-black text-gray-400">${rank}</td>
           <td class="py-2.5 px-2 font-bold text-white whitespace-nowrap">
             <button type="button" onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" class="hover:text-kibl-gold underline decoration-dotted decoration-white/25 underline-offset-2 transition text-left cursor-pointer">
-              ${nameCore}
+              ${rank === 1 ? '<span class="mr-1">👑</span>' : ''}${p.number !== undefined && p.number !== '' && p.number !== null ? `<span class="font-display text-xs font-black text-kibl-gold mr-1">#${p.number}</span>` : ''}${p.name}
             </button>
           </td>
           <td class="py-2.5 px-2">
@@ -4138,58 +3815,6 @@
           </div>
         </div>
 
-        <!-- 골리 명단 및 기록 섹션 (추후 재적용을 위해 숨김 처리) -->
-        <div class="hidden space-y-2.5">
-          <h3 class="text-sm sm:text-base font-black text-sky-400 flex items-center gap-1.5">
-            <span>🥅</span> ${targetName} 골리 명단 및 기록 (${teamGoalies.length}명)
-          </h3>
-
-          <div class="bg-kibl-card border border-kibl-border rounded-3xl overflow-hidden shadow-xl">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-kibl-elevated border-b border-kibl-border text-[10px] sm:text-[11px] font-extrabold uppercase text-gray-400 whitespace-nowrap">
-                    <th class="py-3 pl-3 pr-1.5 text-center w-14">등번호</th>
-                    <th class="py-3 px-2.5">선수명</th>
-                    <th class="py-3 px-2 text-center">경기</th>
-                    <th class="py-3 px-2 text-center text-emerald-400">승</th>
-                    <th class="py-3 px-2 text-center text-amber-400">GAA</th>
-                    <th class="py-3 px-3 text-center text-sky-400 bg-sky-500/10">SV%</th>
-                    <th class="admin-only ${isAdmin ? '' : 'hidden'} py-3 pr-3 pl-1 text-center">관리</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-kibl-border/70 text-xs sm:text-sm">
-                  ${teamGoalies.length ? teamGoalies.map(g => {
-                    const safeTeam = (g.team || '').replace(/'/g, "\\'");
-                    const safeName = (g.name || '').trim().replace(/'/g, "\\'");
-                    const safeId = (g.id || '').replace(/'/g, "\\'");
-                    return `
-                    <tr class="hover:bg-kibl-elevated/40 transition">
-                      <td class="py-2.5 pl-3 pr-1.5 text-center font-display font-black text-sky-400">
-                        <button type="button" onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" class="hover:underline cursor-pointer">
-                          ${(g.number !== undefined && g.number !== '' && g.number !== null) ? `#${g.number}` : '-'}
-                        </button>
-                      </td>
-                      <td class="py-2.5 px-2.5 font-extrabold text-white whitespace-nowrap">
-                        <button type="button" onclick="openPlayerDetailModal('${safeTeam}', '${safeName}', '${safeId}')" class="hover:text-kibl-gold underline decoration-dotted decoration-white/25 underline-offset-2 transition cursor-pointer">
-                          ${g.name}
-                        </button>
-                      </td>
-                      <td class="py-2.5 px-2 text-center font-display text-gray-300">${g.totalGp}</td>
-                      <td class="py-2.5 px-2 text-center font-display font-bold text-emerald-400">${g.totalWins}</td>
-                      <td class="py-2.5 px-2 text-center font-display font-bold text-amber-400">${g.computedGaa.toFixed(2)}</td>
-                      <td class="py-2.5 px-3 text-center font-display font-black text-sm sm:text-base text-sky-400 bg-sky-500/10">${Number(g.svPct || 0).toFixed(1)}%</td>
-                      <td class="admin-only ${isAdmin ? '' : 'hidden'} py-2.5 pr-3 pl-1 text-center whitespace-nowrap">
-                        <button type="button" onclick="openPlayerModal('${g.id}')" class="text-[11px] text-kibl-gold font-bold">수정</button>
-                      </td>
-                    </tr>
-                  `;}).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-gray-400">등록된 골리가 없습니다.</td></tr>`}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-1.5">
@@ -4433,6 +4058,7 @@
                   <option value="1P" ${gl.period === '1P' ? 'selected' : ''}>1P</option>
                   <option value="2P" ${gl.period === '2P' ? 'selected' : ''}>2P</option>
                   <option value="3P" ${gl.period === '3P' ? 'selected' : ''}>3P</option>
+                  <option value="OT" ${gl.period === 'OT' ? 'selected' : ''}>OT</option>
                 </select>
                 <input type="text" value="${gl.time || ''}" oninput="updateMatchGoalField(${idx}, 'time', this.value)" placeholder="시간 (04:12)"
                   class="w-24 bg-kibl-bg border border-kibl-border rounded-lg px-2 py-1 text-xs text-white focus:border-kibl-gold focus:outline-none" />
@@ -4596,6 +4222,7 @@
       sel.options[1].text = `${a} (원정팀 슛아웃 승리 · 2점)`;
       populateMatchGoalieDropdowns();
     };
+
     window.toggleShootoutWinnerSelect = function (fromCheckbox = false) {
       const hs = Number(document.getElementById('mHomeScore').value);
       const as = Number(document.getElementById('mAwayScore').value);
@@ -4914,7 +4541,7 @@
       showToast(`✅ 신규 구단 [${name}]이 추가되었습니다.`);
     };
 
-    /* ==================== 전체 선수 기록 초기화 (로스터 유지 + 기록만 0 초기화) ==================== */
+    /* ==================== 전체 선수 기록 초기화 ==================== */
     window.askResetAllPlayerStats = function () {
       if (!isAdmin) return;
       const titleEl = document.getElementById('deleteConfirmTitle');
@@ -5099,6 +4726,10 @@
               <span class="font-extrabold ${db ? 'text-emerald-400' : 'text-amber-400'}">${db ? '🟢 Firebase 실시간 동기화 활성' : '🟡 로컬 저장소 모드'}</span>
             </div>
             <div class="flex items-center justify-between">
+              <span class="font-bold text-gray-300">운영진 서버 인증</span>
+              <span class="font-extrabold ${currentAdminUser ? 'text-emerald-400' : 'text-gray-400'}">${currentAdminUser ? `🛡️ 인증됨 (${currentAdminUser.email})` : '🔒 읽기 전용 모드'}</span>
+            </div>
+            <div class="flex items-center justify-between">
               <span class="font-bold text-gray-300">참가 구단 수</span>
               <span class="font-display font-black text-white">${teams.length}팀</span>
             </div>
@@ -5114,268 +4745,6 @@
         `;
       }
       openModal('dbViewerModal');
-    };
-
-    /* ==================== 엑셀(.xlsx/.xls/.csv) 선수 일괄 등록 로직 ==================== */
-    let rawExcelRowsCache = [];
-    let parsedExcelCandidates = [];
-
-    window.openExcelPlayerImportModal = function () {
-      if (!isAdmin) return;
-      rawExcelRowsCache = [];
-      parsedExcelCandidates = [];
-
-      const defSel = document.getElementById('excelDefaultTeamSelect');
-      if (defSel) {
-        defSel.innerHTML = teams.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
-        if (managePlayersTeamFilter !== 'ALL' && teams.some(t => t.name === managePlayersTeamFilter)) {
-          defSel.value = managePlayersTeamFilter;
-        }
-      }
-      const fileInput = document.getElementById('excelPlayerFileInput');
-      if (fileInput) fileInput.value = '';
-
-      const previewEl = document.getElementById('excelImportPreviewArea');
-      if (previewEl) {
-        previewEl.innerHTML = `<div class="bg-kibl-bg/60 border border-dashed border-kibl-border rounded-2xl p-6 text-center text-xs text-gray-400">위에서 엑셀 파일을 선택하면 등록될 선수 명단 미리보기가 표시됩니다.</div>`;
-      }
-      const sumEl = document.getElementById('excelImportSummaryText');
-      if (sumEl) sumEl.textContent = '파일을 선택해 주세요.';
-      const btn = document.getElementById('confirmExcelImportBtn');
-      if (btn) btn.disabled = true;
-
-      openModal('excelPlayerImportModal');
-    };
-
-    window.downloadSamplePlayerExcel = function () {
-      if (typeof XLSX === 'undefined') {
-        showToast('⚠️ 엑셀 라이브러리를 불러오는 중입니다. 잠시 후 다시 시도해 주세요.');
-        return;
-      }
-      const t1 = teams[0]?.name || '오르카';
-      const t2 = teams[1]?.name || '아레스B';
-      const sampleRows = [
-        { '소속구단': t1, '등번호': 10, '선수명': '홍길동', '포지션': '스케이터' },
-        { '소속구단': t1, '등번호': 31, '선수명': '이순신', '포지션': '골리' },
-        { '소속구단': t2, '등번호': 7, '선수명': '강감찬', '포지션': '스케이터' }
-      ];
-      const ws = XLSX.utils.json_to_sheet(sampleRows);
-      ws['!cols'] = [{ wch: 16 }, { wch: 10 }, { wch: 14 }, { wch: 14 }];
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, '선수등록양식');
-      XLSX.writeFile(wb, 'KIBL_선수일괄등록_샘플양식.xlsx');
-      showToast('📥 샘플 엑셀 양식(KIBL_선수일괄등록_샘플양식.xlsx)이 다운로드되었습니다.');
-    };
-
-    function resolveExcelTeamName(rawTeam, fallbackTeam) {
-      const clean = String(rawTeam || '').trim();
-      if (!clean) return { teamName: fallbackTeam, matched: true };
-      const exact = teams.find(t => t.name.replace(/\s+/g, '').toLowerCase() === clean.replace(/\s+/g, '').toLowerCase());
-      if (exact) return { teamName: exact.name, matched: true };
-      const engMatch = teams.find(t => (t.eng || '').replace(/\s+/g, '').toLowerCase() === clean.replace(/\s+/g, '').toLowerCase());
-      if (engMatch) return { teamName: engMatch.name, matched: true };
-      return { teamName: clean, matched: false };
-    }
-
-    function resolveExcelPosition(rawPos) {
-      const clean = String(rawPos || '').trim().toUpperCase();
-      if (!clean) return 'FW';
-      if (clean === 'G' || clean === 'GK' || clean.includes('골리') || clean.includes('GOALIE')) return 'G';
-      return 'FW';
-    }
-
-    function pickExcelCell(rowObj, candidateKeys) {
-      const keys = Object.keys(rowObj || {});
-      for (const ck of candidateKeys) {
-        const foundKey = keys.find(k => k.replace(/\s+/g, '').toLowerCase().includes(ck.toLowerCase()));
-        if (foundKey && rowObj[foundKey] !== undefined && rowObj[foundKey] !== null && String(rowObj[foundKey]).trim() !== '') {
-          return String(rowObj[foundKey]).trim();
-        }
-      }
-      return '';
-    }
-
-    window.reparseLastExcelRows = function () {
-      if (!rawExcelRowsCache.length) return;
-      const defaultTeam = document.getElementById('excelDefaultTeamSelect')?.value || (teams[0]?.name || '');
-      parsedExcelCandidates = [];
-
-      rawExcelRowsCache.forEach((row, idx) => {
-        const rawName = pickExcelCell(row, ['선수명', '이름', '성명', 'player', 'name']);
-        if (!rawName) return;
-
-        const rawTeam = pickExcelCell(row, ['소속구단', '구단', '소속팀', '소속', '팀명', '팀', 'team']);
-        const rawNum = pickExcelCell(row, ['등번호', '배번', '번호', 'number', 'no', '#']);
-        const rawPos = pickExcelCell(row, ['포지션', '구분', '역할', 'pos', 'position']);
-
-        const { teamName, matched } = resolveExcelTeamName(rawTeam, defaultTeam);
-        const numDigits = rawNum.replace(/[^0-9]/g, '');
-        const parsedNumber = numDigits !== '' ? Number(numDigits) : '';
-        const pos = resolveExcelPosition(rawPos);
-
-        const existingPlayer = players.find(
-          p => p.team === teamName && (p.name || '').trim() === rawName
-        );
-
-        parsedExcelCandidates.push({
-          rowNo: idx + 2,
-          team: teamName,
-          teamMatched: matched,
-          number: parsedNumber,
-          name: rawName,
-          pos,
-          existingId: existingPlayer ? existingPlayer.id : null
-        });
-      });
-
-      renderExcelImportPreview();
-    };
-
-    function renderExcelImportPreview() {
-      const previewEl = document.getElementById('excelImportPreviewArea');
-      const sumEl = document.getElementById('excelImportSummaryText');
-      const btn = document.getElementById('confirmExcelImportBtn');
-      if (!previewEl) return;
-
-      const validList = parsedExcelCandidates.filter(x => x.teamMatched && x.name);
-      const invalidList = parsedExcelCandidates.filter(x => !x.teamMatched);
-      const newCount = validList.filter(x => !x.existingId).length;
-      const keepCount = validList.filter(x => x.existingId).length;
-
-      if (!parsedExcelCandidates.length) {
-        previewEl.innerHTML = `<div class="bg-rose-500/10 border border-rose-500/40 rounded-2xl p-4 text-center text-xs text-rose-300">엑셀 시트에서 <strong>선수명(이름)</strong> 데이터를 찾지 못했습니다. 첫 행 헤더에 '선수명', '소속구단', '등번호'를 포함해 주세요.</div>`;
-        if (sumEl) sumEl.textContent = '인식된 선수 0명';
-        if (btn) btn.disabled = true;
-        return;
-      }
-
-      previewEl.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="font-black text-emerald-400">2단계 · 인식 결과 미리보기 (총 ${parsedExcelCandidates.length}건)</span>
-          <div class="flex items-center gap-2 text-[11px]">
-            <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold">신규 ${newCount}명</span>
-            <span class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 font-bold">기존유지(기록보존) ${keepCount}명</span>
-            ${invalidList.length ? `<span class="px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold">미등록구단 제외 ${invalidList.length}건</span>` : ''}
-          </div>
-        </div>
-        <div class="bg-kibl-bg border border-kibl-border rounded-2xl overflow-hidden max-h-64 overflow-y-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-kibl-elevated border-b border-kibl-border text-[10px] font-extrabold text-gray-400">
-                <th class="py-2 px-2.5">상태</th>
-                <th class="py-2 px-2.5">소속 구단</th>
-                <th class="py-2 px-2 text-center">등번호</th>
-                <th class="py-2 px-2.5">선수명</th>
-                <th class="py-2 px-2.5 text-center">포지션</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-kibl-border/60">
-              ${parsedExcelCandidates.map(item => `
-                <tr class="${item.teamMatched ? '' : 'bg-rose-500/10'}">
-                  <td class="py-2 px-2.5 whitespace-nowrap">
-                    ${!item.teamMatched
-                      ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold text-[10px]">구단불일치</span>`
-                      : item.existingId
-                        ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 font-bold text-[10px]">기존유지</span>`
-                        : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">신규등록</span>`}
-                  </td>
-                  <td class="py-2 px-2.5 font-bold ${item.teamMatched ? 'text-white' : 'text-rose-400'}">${item.team}</td>
-                  <td class="py-2 px-2 text-center font-display font-black text-kibl-gold">${item.number !== '' ? '#' + item.number : '-'}</td>
-                  <td class="py-2 px-2.5 font-extrabold text-white">${item.name}</td>
-                  <td class="py-2 px-2.5 text-center">
-                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${item.pos === 'G' ? 'bg-sky-500/15 text-sky-400' : 'bg-emerald-500/15 text-emerald-400'}">
-                      ${item.pos === 'G' ? '골리(G)' : '스케이터'}
-                    </span>
-                  </td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-
-      if (sumEl) {
-        sumEl.textContent = validList.length
-          ? `신규 등록 ${newCount}명 · 기존 유지(기록보존) ${keepCount}명`
-          : '등록 가능한 선수가 없습니다.';
-      }
-      if (btn) btn.disabled = newCount === 0;
-    }
-
-    window.handlePlayerExcelUpload = function (e) {
-      if (!isAdmin) return;
-      const file = e.target.files?.[0];
-      if (!file) return;
-
-      if (typeof XLSX === 'undefined') {
-        showToast('⚠️ 엑셀 분석 모듈이 아직 로드되지 않았습니다. 네트워크 상태를 확인해 주세요.');
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const data = new Uint8Array(ev.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          const firstSheetName = workbook.SheetNames[0];
-          const sheet = workbook.Sheets[firstSheetName];
-          const jsonRows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-          rawExcelRowsCache = Array.isArray(jsonRows) ? jsonRows : [];
-          window.reparseLastExcelRows();
-        } catch (err) {
-          console.error('엑셀 파싱 오류:', err);
-          showToast('❌ 엑셀 파일을 읽는 중 오류가 발생했습니다. 파일 형식을 확인해 주세요.');
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    };
-
-    window.confirmExcelPlayerImport = async function () {
-      if (!isAdmin) return;
-      const validList = parsedExcelCandidates.filter(x => x.teamMatched && x.name);
-      if (!validList.length) return;
-
-      const nowBase = Date.now();
-      let newCnt = 0;
-      let keepCnt = 0;
-
-      validList.forEach((item, idx) => {
-        if (item.existingId) {
-          // 이미 등록된 선수는 기존 기록(G/A/GP/승수/GAA/SV%) 및 등번호·포지션 데이터를 그대로 유지
-          keepCnt++;
-          return;
-        }
-        const teamStats = getTeamFinishedStats(item.team);
-        const newId = 'p_' + (nowBase + idx) + '_' + Math.random().toString(36).slice(2, 6);
-        players.push({
-          id: newId,
-          createdAt: nowBase + idx,
-          number: item.number,
-          name: item.name,
-          team: item.team,
-          pos: item.pos,
-          gp: teamStats.gp,
-          g: 0,
-          a: 0,
-          wins: item.pos === 'G' ? teamStats.wins : 0,
-          gaa: item.pos === 'G' ? teamStats.gaa : 0,
-          svPct: item.pos === 'G' ? 91.0 : 0,
-          hideFromLeaderboard: false,
-          statsResetApplied: false
-        });
-        newCnt++;
-      });
-
-      if (newCnt > 0) {
-        saveLocalBackup();
-        if (db) {
-          await set(ref(db, 'kibl_season12/players'), Object.fromEntries(players.map(p => [p.id, p])));
-        }
-      }
-
-      closeModal('excelPlayerImportModal');
-      renderAll();
-      showToast(`✅ 엑셀 등록 완료! 신규 ${newCnt}명 추가 (기존 ${keepCnt}명 기록·데이터 유지)`);
     };
 
     window.closeModal = closeModal;
