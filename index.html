@@ -546,6 +546,71 @@
       animation: headerLogoCatchPulse 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* ==================== 대문 맥주잔 은은한 탄산 & 거품 보글거림 ==================== */
+    @keyframes subtleCarbonationRise {
+      0% {
+        transform: translate(0, 0) scale(0.35);
+        opacity: 0;
+      }
+      22% {
+        opacity: 0.88;
+      }
+      82% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(var(--cx, 0px), -34px) scale(0.95);
+        opacity: 0;
+      }
+    }
+    .subtle-carbonation-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFFFFF 0%, #FDE68A 68%, rgba(245, 158, 11, 0.35) 100%);
+      box-shadow: 0 0 4px rgba(254, 243, 199, 0.65);
+      pointer-events: none;
+      animation: subtleCarbonationRise var(--cdur, 1.5s) ease-in forwards;
+    }
+
+    @keyframes subtleFoamPop {
+      0% {
+        transform: translate(0, 4px) scale(0.2);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.92;
+      }
+      75% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(var(--fx, 0px), var(--fy, -24px)) scale(var(--fs, 1.05));
+        opacity: 0;
+      }
+    }
+    .subtle-foam-bubble {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FFFBEB 62%, rgba(254, 243, 199, 0.55) 100%);
+      box-shadow: 0 1px 5px rgba(255, 251, 235, 0.75);
+      pointer-events: none;
+      animation: subtleFoamPop var(--fdur, 1.2s) ease-out forwards;
+    }
+
+    @keyframes subtleCrownBreath {
+      0%, 100% {
+        transform: translateX(-50%) scale(0.96, 0.94);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateX(-50%) scale(1.06, 1.12);
+        opacity: 0.78;
+      }
+    }
+    .subtle-crown-glow {
+      animation: subtleCrownBreath 2.2s ease-in-out infinite;
+    }
+
     @keyframes popAlertBounce {
       0% { opacity: 0; transform: scale(0.86) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -565,6 +630,12 @@
         <img id="introSplashLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="KIBL 공식 로고"
           class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
           onerror="if(!this.dataset.triedRel){this.dataset.triedRel='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('introSplashFallback').classList.remove('hidden');}" />
+        <!-- 로고 속 맥주잔 황금 액체 내부: 잔잔한 탄산 기포 상승 -->
+        <div id="introBeerLiquidBubbles" class="absolute top-[18%] left-1/2 -translate-x-1/2 w-12 h-11 pointer-events-none z-20"></div>
+        <!-- 로고 속 맥주잔 상단 흰 거품 크라운: 은은하게 몽글몽글 보글거림 -->
+        <div id="introBeerFoamBubbles" class="absolute top-[12%] left-1/2 -translate-x-1/2 w-16 h-12 pointer-events-none z-20">
+          <div class="subtle-crown-glow absolute left-1/2 top-2 w-14 h-5 rounded-full bg-amber-100/40 blur-[3px]"></div>
+        </div>
         <div id="introSplashFallback" class="hidden w-48 h-52 rounded-full border-2 border-kibl-gold/60 bg-black/50 flex flex-col items-center justify-center">
           <span class="font-display font-black text-3xl text-kibl-gold tracking-wider">BEER</span>
           <span class="text-xs font-bold text-gray-300 mt-1">LEAGUE</span>
@@ -1603,6 +1674,61 @@
     }
 
     let isIntroTransitioning = false;
+    let introBeerBubbleTimer = null;
+
+    function spawnIntroSubtleBeerBubbles() {
+      const overlay = document.getElementById('introSplashOverlay');
+      if (!overlay || overlay.classList.contains('intro-hidden') || overlay.style.display === 'none' || isIntroTransitioning) return;
+      const liquidBox = document.getElementById('introBeerLiquidBubbles');
+      const foamBox = document.getElementById('introBeerFoamBubbles');
+      if (!liquidBox || !foamBox) return;
+
+      const dot = document.createElement('span');
+      dot.className = 'subtle-carbonation-dot';
+      const dotSize = 3 + Math.random() * 2.5;
+      dot.style.width = dotSize + 'px';
+      dot.style.height = dotSize + 'px';
+      dot.style.left = (22 + Math.random() * 56) + '%';
+      dot.style.top = (35 + Math.random() * 55) + '%';
+      dot.style.setProperty('--cx', ((Math.random() - 0.5) * 8).toFixed(1) + 'px');
+      dot.style.setProperty('--cdur', (1.2 + Math.random() * 0.7).toFixed(2) + 's');
+      liquidBox.appendChild(dot);
+      setTimeout(() => dot.remove(), 1950);
+
+      if (Math.random() > 0.32) {
+        const bubble = document.createElement('span');
+        bubble.className = 'subtle-foam-bubble';
+        const bSize = 3.5 + Math.random() * 5;
+        bubble.style.width = bSize + 'px';
+        bubble.style.height = bSize + 'px';
+        bubble.style.left = (24 + Math.random() * 52) + '%';
+        bubble.style.top = (32 + Math.random() * 22) + '%';
+        bubble.style.setProperty('--fx', ((Math.random() - 0.5) * 14).toFixed(1) + 'px');
+        bubble.style.setProperty('--fy', (-14 - Math.random() * 16).toFixed(1) + 'px');
+        bubble.style.setProperty('--fs', (0.85 + Math.random() * 0.35).toFixed(2));
+        bubble.style.setProperty('--fdur', (1.0 + Math.random() * 0.55).toFixed(2) + 's');
+        foamBox.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 1600);
+      }
+    }
+
+    function startIntroBeerBubbles() {
+      if (introBeerBubbleTimer) clearInterval(introBeerBubbleTimer);
+      introBeerBubbleTimer = setInterval(spawnIntroSubtleBeerBubbles, 280);
+    }
+
+    function stopIntroBeerBubbles() {
+      if (introBeerBubbleTimer) {
+        clearInterval(introBeerBubbleTimer);
+        introBeerBubbleTimer = null;
+      }
+      const liquidBox = document.getElementById('introBeerLiquidBubbles');
+      const foamBox = document.getElementById('introBeerFoamBubbles');
+      if (liquidBox) liquidBox.innerHTML = '';
+      if (foamBox) {
+        foamBox.querySelectorAll('.subtle-foam-bubble').forEach(el => el.remove());
+      }
+    }
 
     window.enterMainDashboard = function (pushNavHistory = true) {
       const overlay = document.getElementById('introSplashOverlay');
@@ -1613,6 +1739,7 @@
 
       if (!overlay || overlay.classList.contains('intro-hidden') || isIntroTransitioning) return;
       isIntroTransitioning = true;
+      stopIntroBeerBubbles();
 
       if (logoBtn && headerLogoBox) {
         const sRect = logoBtn.getBoundingClientRect();
@@ -1682,6 +1809,7 @@
       void overlay.offsetWidth;
       overlay.classList.remove('intro-hidden');
       resetNavAutoHideTimer();
+      startIntroBeerBubbles();
 
       if (pushNavHistory) {
         pushAppHistoryState({ view: 'intro' });
@@ -4956,6 +5084,7 @@
     window.openModal = openModal;
 
     initAppBackNavigation();
+    startIntroBeerBubbles();
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initApp);
