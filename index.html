@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="https://kjh3319-arch.github.io/kbil1212/logo.png" />
   <title>KOREA ICEHOCKEY BEER LEAGUE (KIBL)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -983,6 +984,9 @@
           <p class="text-xs text-gray-400 mt-0.5">이곳에 등록된 선수는 <strong>선수등록 탭에서만 영구 삭제</strong>할 수 있습니다. (일정/결과·개인기록 삭제 시 해당 기록만 초기화)</p>
         </div>
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button type="button" onclick="openPlayerExcelModal()" class="bg-emerald-500/20 hover:bg-emerald-500 hover:text-black border border-emerald-500/50 text-emerald-300 font-black text-xs px-3.5 py-2.5 rounded-xl transition shadow-sm">
+            📥 엑셀 일괄등록
+          </button>
           <button type="button" onclick="askResetAllPlayerStats()" class="bg-rose-500/15 hover:bg-rose-500 hover:text-white border border-rose-500/45 text-rose-400 font-black text-xs px-3.5 py-2.5 rounded-xl transition">
             🔄 전체 선수 기록 초기화
           </button>
@@ -1502,6 +1506,101 @@
     </div>
   </div>
 
+  <!-- ==================== 모달 9: 엑셀 파일 선수 일괄 등록 모달 (Admin Only) ==================== -->
+  <div id="playerExcelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-kibl-card border border-emerald-500/45 rounded-3xl w-full max-w-2xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-kibl-border pb-3 shrink-0">
+        <div>
+          <h3 class="font-black text-base text-white flex items-center gap-2">
+            <span>📥</span> 엑셀 파일 선수 일괄 등록
+          </h3>
+          <p class="text-[11px] text-gray-400 mt-0.5">엑셀(.xlsx, .xls, .csv) 파일을 업로드하면 여러 구단 선수를 한 번에 등록합니다.</p>
+        </div>
+        <button type="button" onclick="closeModal('playerExcelModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
+      </div>
+
+      <div class="overflow-y-auto space-y-3.5 flex-1 pr-0.5">
+        <!-- 1단계: 샘플 양식 다운로드 & 열 안내 -->
+        <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-black text-kibl-gold">1. 엑셀 양식 안내 (열 제목 순서)</span>
+            <button type="button" onclick="downloadPlayerExcelTemplate()"
+              class="px-3 py-1.5 rounded-xl bg-kibl-elevated hover:bg-kibl-gold hover:text-black border border-kibl-gold/40 text-kibl-gold font-black text-[11px] transition cursor-pointer">
+              📄 샘플 엑셀 양식 다운로드 (.xlsx)
+            </button>
+          </div>
+          <div class="text-[11px] text-gray-300 leading-relaxed">
+            • 필수 열: <strong class="text-white">소속구단</strong> (또는 팀명), <strong class="text-white">선수명</strong> (또는 이름)<br/>
+            • 선택 열: <strong class="text-kibl-gold">등번호</strong> (숫자), <strong class="text-sky-400">포지션</strong> (<code class="text-gray-200">스케이터</code>, <code class="text-gray-200">FW</code>, <code class="text-gray-200">DF</code>, <code class="text-gray-200">골리</code>, <code class="text-gray-200">G</code>)<br/>
+            • 등록 가능 구단명: <span id="excelValidTeamsHint" class="text-emerald-400 font-bold"></span>
+          </div>
+        </div>
+
+        <!-- 2단계: 기본 구단 지정(구단 열이 비어 있을 때) & 중복 처리 옵션 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-3">
+            <label class="block text-[11px] font-bold text-gray-400 mb-1">구단 열 비어있을 때 기본 적용 구단</label>
+            <select id="excelDefaultTeamSelect" onchange="reparseUploadedExcelRows()"
+              class="w-full bg-kibl-elevated border border-kibl-border rounded-xl px-2.5 py-1.5 text-xs font-black text-white focus:border-kibl-gold focus:outline-none">
+              <option value="">엑셀 내 '소속구단' 열만 사용</option>
+            </select>
+          </div>
+          <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-3">
+            <label class="block text-[11px] font-bold text-gray-400 mb-1">동일 구단·동일 이름 중복 시 처리</label>
+            <select id="excelDuplicateModeSelect" onchange="reparseUploadedExcelRows()"
+              class="w-full bg-kibl-elevated border border-kibl-border rounded-xl px-2.5 py-1.5 text-xs font-black text-white focus:border-kibl-gold focus:outline-none">
+              <option value="UPDATE">기존 선수 등번호·포지션 업데이트</option>
+              <option value="SKIP">기존 선수는 건너뛰고 신규만 추가</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3단계: 파일 업로드 드롭존 -->
+        <label for="playerExcelFileInput"
+          class="flex flex-col items-center justify-center gap-1.5 border-2 border-dashed border-emerald-500/45 hover:border-emerald-400 bg-emerald-500/5 hover:bg-emerald-500/10 rounded-2xl p-5 cursor-pointer transition text-center">
+          <span class="text-2xl">📊</span>
+          <span id="excelSelectedFileName" class="text-xs sm:text-sm font-black text-white">여기를 터치하여 엑셀 파일(.xlsx / .xls / .csv) 선택</span>
+          <span class="text-[11px] text-gray-400">첫 번째 시트의 선수 목록을 자동으로 읽어 미리보기를 표시합니다.</span>
+          <input type="file" id="playerExcelFileInput" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
+            onchange="handlePlayerExcelFileChange(event)" class="hidden" />
+        </label>
+
+        <!-- 4단계: 파싱 결과 미리보기 영역 -->
+        <div id="excelPreviewWrapper" class="hidden space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-black text-white">📋 업로드 미리보기</span>
+            <div id="excelPreviewSummaryBadge" class="flex items-center gap-2 text-[11px] font-extrabold"></div>
+          </div>
+          <div class="bg-kibl-bg border border-kibl-border rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto max-h-56 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="sticky top-0 bg-kibl-elevated border-b border-kibl-border text-[10px] font-extrabold text-gray-400 whitespace-nowrap">
+                  <tr>
+                    <th class="py-2 px-2.5 text-center w-10">행</th>
+                    <th class="py-2 px-2.5">소속구단</th>
+                    <th class="py-2 px-2 text-center">등번호</th>
+                    <th class="py-2 px-2.5">선수명</th>
+                    <th class="py-2 px-2 text-center">포지션</th>
+                    <th class="py-2 px-2.5 text-center">검증 상태</th>
+                  </tr>
+                </thead>
+                <tbody id="excelPreviewTableBody" class="divide-y divide-kibl-border/60"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2 border-t border-kibl-border shrink-0">
+        <button type="button" onclick="closeModal('playerExcelModal')" class="flex-1 py-2.5 rounded-xl bg-kibl-elevated text-gray-300 font-bold text-sm">취소</button>
+        <button type="button" id="confirmExcelImportBtn" onclick="confirmPlayerExcelImport()" disabled
+          class="flex-1 py-2.5 rounded-xl bg-emerald-500 disabled:bg-gray-700 disabled:text-gray-400 hover:bg-emerald-400 text-black font-black text-sm transition cursor-pointer disabled:cursor-not-allowed">
+          유효 선수 일괄 등록
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== Firebase Realtime Database & Auth 앱 로직 ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1871,7 +1970,7 @@
       window.addEventListener('popstate', (event) => {
         isHandlingPopState = true;
         try {
-          const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal', 'playoffMatchModal'];
+          const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal', 'playoffMatchModal', 'playerExcelModal'];
           const activeModalId = openModals.find(id => {
             const el = document.getElementById(id);
             return el && !el.classList.contains('hidden');
@@ -1913,7 +2012,7 @@
         }
       });
 
-      ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal', 'playoffMatchModal'].forEach(mId => {
+      ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal', 'playoffMatchModal', 'playerExcelModal'].forEach(mId => {
         const mEl = document.getElementById(mId);
         if (mEl) {
           mEl.addEventListener('click', (e) => {
@@ -1924,7 +2023,7 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal', 'playoffMatchModal'];
+          const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal', 'playoffMatchModal', 'playerExcelModal'];
           const topId = openModals.find(id => {
             const el = document.getElementById(id);
             return el && !el.classList.contains('hidden');
@@ -5071,27 +5170,324 @@
       showToast(`✅ [${playerName}] 선수가 등록되었습니다. (골·어시스트는 종료 경기 결과에서 입력)`);
     };
 
-    window.handleLogoFileUpload = function (e, teamId) {
+    /* ==================== 엑셀 파일 선수 일괄 등록 로직 ==================== */
+    let rawExcelSheetRows = [];
+    let parsedExcelCandidates = [];
+
+    window.openPlayerExcelModal = function () {
+      if (!isAdmin) return;
+      rawExcelSheetRows = [];
+      parsedExcelCandidates = [];
+
+      const fileInp = document.getElementById('playerExcelFileInput');
+      if (fileInp) fileInp.value = '';
+      const fileLabel = document.getElementById('excelSelectedFileName');
+      if (fileLabel) fileLabel.textContent = '여기를 터치하여 엑셀 파일(.xlsx / .xls / .csv) 선택';
+
+      const validTeamsHint = document.getElementById('excelValidTeamsHint');
+      if (validTeamsHint) {
+        validTeamsHint.textContent = teams.map(t => t.name).join(', ');
+      }
+
+      const defTeamSel = document.getElementById('excelDefaultTeamSelect');
+      if (defTeamSel) {
+        const preset = (managePlayersTeamFilter && managePlayersTeamFilter !== 'ALL') ? managePlayersTeamFilter : '';
+        defTeamSel.innerHTML = `<option value="">엑셀 내 '소속구단' 열만 사용</option>` +
+          teams.map(t => `<option value="${t.name}" ${preset === t.name ? 'selected' : ''}>${t.name}</option>`).join('');
+      }
+
+      const prevWrap = document.getElementById('excelPreviewWrapper');
+      if (prevWrap) prevWrap.classList.add('hidden');
+      const importBtn = document.getElementById('confirmExcelImportBtn');
+      if (importBtn) {
+        importBtn.disabled = true;
+        importBtn.textContent = '유효 선수 일괄 등록';
+      }
+
+      openModal('playerExcelModal');
+    };
+
+    window.downloadPlayerExcelTemplate = function () {
+      const sampleTeams = teams.length >= 2 ? [teams[0].name, teams[1].name] : ['오르카', '아레스B'];
+      const sampleRows = [
+        ['소속구단', '등번호', '선수명', '포지션'],
+        [sampleTeams[0], 10, '홍길동', '스케이터'],
+        [sampleTeams[0], 31, '김골리', '골리'],
+        [sampleTeams[1], 7, '이순신', 'FW'],
+        [sampleTeams[1], 88, '강감찬', 'DF']
+      ];
+
+      if (typeof XLSX !== 'undefined') {
+        const ws = XLSX.utils.aoa_to_sheet(sampleRows);
+        ws['!cols'] = [{ wch: 16 }, { wch: 10 }, { wch: 14 }, { wch: 12 }];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, '선수등록양식');
+        XLSX.writeFile(wb, 'KIBL_선수일괄등록_양식.xlsx');
+        showToast('📄 샘플 엑셀 양식(KIBL_선수일괄등록_양식.xlsx)이 다운로드되었습니다.');
+      } else {
+        const csvContent = '\uFEFF' + sampleRows.map(r => r.join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'KIBL_선수일괄등록_양식.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('📄 샘플 CSV 양식이 다운로드되었습니다.');
+      }
+    };
+
+    function resolveMatchedTeamName(rawTeamStr, fallbackTeam) {
+      const cleaned = String(rawTeamStr || '').trim();
+      if (!cleaned) return fallbackTeam || '';
+      const exact = teams.find(t => t.name === cleaned);
+      if (exact) return exact.name;
+      const norm = cleaned.replace(/\s+/g, '').toLowerCase();
+      const fuzzy = teams.find(t =>
+        t.name.replace(/\s+/g, '').toLowerCase() === norm ||
+        (t.eng && t.eng.replace(/\s+/g, '').toLowerCase() === norm)
+      );
+      return fuzzy ? fuzzy.name : '';
+    }
+
+    function normalizeExcelPos(rawPosStr) {
+      const val = String(rawPosStr || '').trim().toUpperCase();
+      if (!val) return 'FW';
+      if (val === 'G' || val === 'GK' || val.includes('골리') || val.includes('GOALIE')) return 'G';
+      return 'FW';
+    }
+
+    window.reparseUploadedExcelRows = function () {
+      if (!rawExcelSheetRows.length) return;
+      const defaultTeam = document.getElementById('excelDefaultTeamSelect')?.value || '';
+      const dupMode = document.getElementById('excelDuplicateModeSelect')?.value || 'UPDATE';
+
+      const headerRow = rawExcelSheetRows[0].map(c => String(c || '').replace(/\s+/g, '').toLowerCase());
+      const hasHeader = headerRow.some(h =>
+        ['소속구단', '구단', '팀', '팀명', 'team', '선수명', '이름', '성명', 'name', '등번호', '번호', 'number', 'no'].includes(h)
+      );
+
+      let colTeam = -1;
+      let colNum = -1;
+      let colName = -1;
+      let colPos = -1;
+      let dataStartIdx = 0;
+
+      if (hasHeader) {
+        dataStartIdx = 1;
+        headerRow.forEach((h, idx) => {
+          if (colTeam === -1 && (h.includes('구단') || h.includes('팀') || h === 'team')) colTeam = idx;
+          else if (colNum === -1 && (h.includes('등번호') || h.includes('번호') || h === 'no' || h === 'number' || h === '#')) colNum = idx;
+          else if (colName === -1 && (h.includes('선수') || h.includes('이름') || h.includes('성명') || h === 'name')) colName = idx;
+          else if (colPos === -1 && (h.includes('포지션') || h.includes('구분') || h === 'pos' || h === 'position')) colPos = idx;
+        });
+      } else {
+        // 헤더가 없는 파일은 [소속구단, 등번호, 선수명, 포지션] 순서로 자동 매핑
+        colTeam = 0;
+        colNum = 1;
+        colName = 2;
+        colPos = 3;
+      }
+
+      const seenInBatch = new Set();
+      parsedExcelCandidates = [];
+
+      for (let i = dataStartIdx; i < rawExcelSheetRows.length; i++) {
+        const row = rawExcelSheetRows[i];
+        if (!row || !row.some(cell => String(cell ?? '').trim() !== '')) continue;
+
+        const rawTeam = colTeam >= 0 ? row[colTeam] : '';
+        const rawNum = colNum >= 0 ? row[colNum] : '';
+        const rawName = colName >= 0 ? row[colName] : '';
+        const rawPos = colPos >= 0 ? row[colPos] : '';
+
+        const matchedTeam = resolveMatchedTeamName(rawTeam, defaultTeam);
+        const cleanName = String(rawName ?? '').trim();
+        const numStr = String(rawNum ?? '').replace(/[^0-9]/g, '');
+        const parsedNum = numStr === '' ? '' : Math.max(0, Math.min(99, Number(numStr)));
+        const pos = normalizeExcelPos(rawPos);
+
+        let status = 'VALID';
+        let statusMsg = '신규 등록';
+
+        if (!cleanName) {
+          status = 'ERROR';
+          statusMsg = '선수명 누락';
+        } else if (!matchedTeam) {
+          status = 'ERROR';
+          statusMsg = rawTeam ? `미등록 구단(${String(rawTeam).trim()})` : '소속구단 누락';
+        } else {
+          const batchKey = `${matchedTeam}__${cleanName}`;
+          if (seenInBatch.has(batchKey)) {
+            status = 'SKIP';
+            statusMsg = '파일 내 중복';
+          } else {
+            seenInBatch.add(batchKey);
+            const existingPlayer = players.find(p => p.team === matchedTeam && (p.name || '').trim() === cleanName);
+            if (existingPlayer) {
+              if (dupMode === 'SKIP') {
+                status = 'SKIP';
+                statusMsg = '기존 등록(건너뜀)';
+              } else {
+                status = 'UPDATE';
+                statusMsg = '기존 정보 업데이트';
+              }
+            }
+          }
+        }
+
+        parsedExcelCandidates.push({
+          rowNum: i + 1,
+          rawTeam: String(rawTeam ?? '').trim(),
+          team: matchedTeam || String(rawTeam ?? '').trim(),
+          number: parsedNum,
+          name: cleanName,
+          pos,
+          status,
+          statusMsg
+        });
+      }
+
+      renderExcelPreviewTable();
+    };
+
+    function renderExcelPreviewTable() {
+      const wrap = document.getElementById('excelPreviewWrapper');
+      const tbody = document.getElementById('excelPreviewTableBody');
+      const badgeEl = document.getElementById('excelPreviewSummaryBadge');
+      const importBtn = document.getElementById('confirmExcelImportBtn');
+      if (!wrap || !tbody || !badgeEl || !importBtn) return;
+
+      wrap.classList.remove('hidden');
+
+      const validCount = parsedExcelCandidates.filter(x => x.status === 'VALID' || x.status === 'UPDATE').length;
+      const skipCount = parsedExcelCandidates.filter(x => x.status === 'SKIP').length;
+      const errorCount = parsedExcelCandidates.filter(x => x.status === 'ERROR').length;
+
+      badgeEl.innerHTML = `
+        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">등록가능 ${validCount}명</span>
+        ${skipCount > 0 ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">제외 ${skipCount}명</span>` : ''}
+        ${errorCount > 0 ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400">오류 ${errorCount}행</span>` : ''}
+      `;
+
+      if (!parsedExcelCandidates.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-5 text-center text-gray-400">파일에 읽을 수 있는 선수 데이터가 없습니다.</td></tr>`;
+        importBtn.disabled = true;
+        importBtn.textContent = '유효 선수 일괄 등록';
+        return;
+      }
+
+      tbody.innerHTML = parsedExcelCandidates.map(item => {
+        const badgeCls = item.status === 'VALID'
+          ? 'bg-emerald-500/20 text-emerald-400'
+          : item.status === 'UPDATE'
+            ? 'bg-sky-500/20 text-sky-400'
+            : item.status === 'SKIP'
+              ? 'bg-amber-500/20 text-amber-300'
+              : 'bg-rose-500/20 text-rose-400';
+
+        return `
+          <tr class="${item.status === 'ERROR' ? 'bg-rose-500/5' : ''}">
+            <td class="py-2 px-2.5 text-center font-display text-gray-400">${item.rowNum}</td>
+            <td class="py-2 px-2.5 font-bold text-gray-200 whitespace-nowrap">${item.team || '-'}</td>
+            <td class="py-2 px-2 text-center font-display font-black text-kibl-gold">${item.number !== '' ? '#' + item.number : '-'}</td>
+            <td class="py-2 px-2.5 font-extrabold text-white whitespace-nowrap">${item.name || '-'}</td>
+            <td class="py-2 px-2 text-center">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${item.pos === 'G' ? 'bg-sky-500/15 text-sky-400' : 'bg-emerald-500/15 text-emerald-400'}">
+                ${item.pos === 'G' ? '골리(G)' : '스케이터'}
+              </span>
+            </td>
+            <td class="py-2 px-2.5 text-center whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${badgeCls}">${item.statusMsg}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      importBtn.disabled = validCount === 0;
+      importBtn.textContent = validCount > 0 ? `유효 선수 ${validCount}명 일괄 등록` : '등록 가능한 선수가 없습니다';
+    }
+
+    window.handlePlayerExcelFileChange = function (e) {
       const file = e.target.files?.[0];
       if (!file) return;
+      const fileLabel = document.getElementById('excelSelectedFileName');
+      if (fileLabel) fileLabel.textContent = `선택된 파일: ${file.name}`;
+
+      if (typeof XLSX === 'undefined') {
+        showToast('⚠️ 엑셀 파싱 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');
+        return;
+      }
+
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = 160;
-          canvas.height = 160;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, 160, 160);
-          const dataUrl = canvas.toDataURL('image/png', 0.88);
-          document.getElementById(`edit_tlogo_${teamId}`).value = dataUrl;
-          document.getElementById(`preview_logo_${teamId}`).innerHTML =
-            `<img src="${dataUrl}" class="w-14 h-14 min-w-14 min-h-14 rounded-full object-cover border border-kibl-gold" />`;
-          showToast('이미지가 준비되었습니다. [구단 정보 저장]을 눌러 반영하세요.');
-        };
-        img.src = ev.target.result;
+      reader.onload = function (ev) {
+        try {
+          const data = new Uint8Array(ev.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[firstSheetName];
+          rawExcelSheetRows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+          window.reparseUploadedExcelRows();
+        } catch (err) {
+          console.error(err);
+          showToast('⚠️ 엑셀 파일을 읽는 중 오류가 발생했습니다. 양식을 확인해 주세요.');
+        }
       };
-      reader.readAsDataURL(file);
+      reader.readAsArrayBuffer(file);
+    };
+
+    window.confirmPlayerExcelImport = async function () {
+      if (!isAdmin) return;
+      const targets = parsedExcelCandidates.filter(x => x.status === 'VALID' || x.status === 'UPDATE');
+      if (!targets.length) return;
+
+      let addedCount = 0;
+      let updatedCount = 0;
+      const baseTs = Date.now();
+
+      targets.forEach((item, idx) => {
+        const teamStats = getTeamFinishedStats(item.team);
+        const existingIdx = players.findIndex(p => p.team === item.team && (p.name || '').trim() === item.name);
+
+        if (existingIdx > -1) {
+          const prev = players[existingIdx];
+          players[existingIdx] = {
+            ...prev,
+            number: item.number === '' ? prev.number : item.number,
+            pos: item.pos,
+            hideFromLeaderboard: false
+          };
+          updatedCount += 1;
+        } else {
+          const newId = `p_${baseTs}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+          players.push({
+            id: newId,
+            number: item.number,
+            name: item.name,
+            team: item.team,
+            pos: item.pos,
+            gp: teamStats.gp,
+            g: 0,
+            a: 0,
+            wins: item.pos === 'G' ? teamStats.wins : 0,
+            gaa: item.pos === 'G' ? teamStats.gaa : 0,
+            svPct: item.pos === 'G' ? 91.0 : 0,
+            hideFromLeaderboard: false,
+            statsResetApplied: false,
+            createdAt: baseTs + idx
+          });
+          addedCount += 1;
+        }
+      });
+
+      saveLocalBackup();
+      if (db) {
+        await set(ref(db, 'kibl_season12/players'), Object.fromEntries(players.map(p => [p.id, p])));
+      }
+
+      closeModal('playerExcelModal');
+      renderAll();
+      showToast(`✅ 엑셀 일괄 등록 완료! (신규 ${addedCount}명 추가 · 기존 ${updatedCount}명 업데이트)`);
     };
 
     window.resetTeamLogo = function (teamId) {
