@@ -253,7 +253,7 @@
       animation: neonBlueBreath 2.6s ease-in-out infinite;
     }
 
-    /* 12th 뱃지: B안 초슬림 타이트 5% 라운드 육각형 순금 뱃지 */
+    /* 12th 뱃지 */
     @keyframes goldBadgeShimmer {
       0% { transform: translateX(-160%) skewX(-24deg); }
       45%, 100% { transform: translateX(320%) skewX(-24deg); }
@@ -284,7 +284,6 @@
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 7px rgba(180, 131, 14, 0.24));
       user-select: none;
     }
-    /* 처음화면(대문) 전용: 효과 30번 올스타 시그니처 풀콤보 */
     .gold-hex-badge-intro {
       animation: goldBadge30AllStar 3.4s ease-in-out infinite;
     }
@@ -317,7 +316,6 @@
       right: 18px;
       animation: goldBadge30Sparkle 2.5s ease-in-out 1.25s infinite;
     }
-    /* 메인화면 상단 헤더 전용: 효과 25번 플래티넘 백금 플래시 (크기 5% 축소) */
     .gold-hex-badge-header {
       transform: scale(0.95);
       transform-origin: left center;
@@ -450,7 +448,7 @@
       overflow: hidden;
     }
 
-    /* ==================== 첫 화면 로고 인트로 & 4번 네온 워프 전환 ==================== */
+    /* 첫 화면 로고 인트로 & 네온 워프 전환 */
     @keyframes introLogoFloat {
       0%, 100% {
         transform: translateY(0px) perspective(900px) rotateY(-6deg) rotateZ(-1deg) scale(1);
@@ -546,22 +544,11 @@
       animation: headerLogoCatchPulse 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ==================== 대문 맥주잔 은은한 탄산 & 거품 보글거림 ==================== */
     @keyframes subtleCarbonationRise {
-      0% {
-        transform: translate(0, 0) scale(0.35);
-        opacity: 0;
-      }
-      22% {
-        opacity: 0.88;
-      }
-      82% {
-        opacity: 0.8;
-      }
-      100% {
-        transform: translate(var(--cx, 0px), -34px) scale(0.95);
-        opacity: 0;
-      }
+      0% { transform: translate(0, 0) scale(0.35); opacity: 0; }
+      22% { opacity: 0.88; }
+      82% { opacity: 0.8; }
+      100% { transform: translate(var(--cx, 0px), -34px) scale(0.95); opacity: 0; }
     }
     .subtle-carbonation-dot {
       position: absolute;
@@ -573,20 +560,10 @@
     }
 
     @keyframes subtleFoamPop {
-      0% {
-        transform: translate(0, 4px) scale(0.2);
-        opacity: 0;
-      }
-      25% {
-        opacity: 0.92;
-      }
-      75% {
-        opacity: 0.85;
-      }
-      100% {
-        transform: translate(var(--fx, 0px), var(--fy, -24px)) scale(var(--fs, 1.05));
-        opacity: 0;
-      }
+      0% { transform: translate(0, 4px) scale(0.2); opacity: 0; }
+      25% { opacity: 0.92; }
+      75% { opacity: 0.85; }
+      100% { transform: translate(var(--fx, 0px), var(--fy, -24px)) scale(var(--fs, 1.05)); opacity: 0; }
     }
     .subtle-foam-bubble {
       position: absolute;
@@ -598,14 +575,8 @@
     }
 
     @keyframes subtleCrownBreath {
-      0%, 100% {
-        transform: translateX(-50%) scale(0.96, 0.94);
-        opacity: 0.45;
-      }
-      50% {
-        transform: translateX(-50%) scale(1.06, 1.12);
-        opacity: 0.78;
-      }
+      0%, 100% { transform: translateX(-50%) scale(0.96, 0.94); opacity: 0.45; }
+      50% { transform: translateX(-50%) scale(1.06, 1.12); opacity: 0.78; }
     }
     .subtle-crown-glow {
       animation: subtleCrownBreath 2.2s ease-in-out infinite;
@@ -630,9 +601,7 @@
         <img id="introSplashLogoImg" src="https://kjh3319-arch.github.io/kbil1212/logo.png" alt="KIBL 공식 로고"
           class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
           onerror="if(!this.dataset.triedRel){this.dataset.triedRel='1';this.src='./logo.png';}else{this.style.display='none'; document.getElementById('introSplashFallback').classList.remove('hidden');}" />
-        <!-- 로고 속 맥주잔 황금 액체 내부: 잔잔한 탄산 기포 상승 -->
         <div id="introBeerLiquidBubbles" class="absolute top-[18%] left-1/2 -translate-x-1/2 w-12 h-11 pointer-events-none z-20"></div>
-        <!-- 로고 속 맥주잔 상단 흰 거품 크라운: 은은하게 몽글몽글 보글거림 -->
         <div id="introBeerFoamBubbles" class="absolute top-[12%] left-1/2 -translate-x-1/2 w-16 h-12 pointer-events-none z-20">
           <div class="subtle-crown-glow absolute left-1/2 top-2 w-14 h-5 rounded-full bg-amber-100/40 blur-[3px]"></div>
         </div>
@@ -643,7 +612,6 @@
       </button>
 
       <div id="introSplashBadge" class="mt-6 sm:mt-7 transition-opacity duration-200">
-        <!-- 처음화면(대문) 전용: 효과 30번 올스타 시그니처 풀콤보 -->
         <div class="gold-hex-badge-wrap gold-hex-badge-intro h-[26px] sm:h-[28px] px-[16px] sm:px-[18px]">
           <svg class="gold-hex-svg" viewBox="0 0 176 26" preserveAspectRatio="none" aria-hidden="true">
             <defs>
@@ -702,7 +670,6 @@
             KOREA ICEHOCKEY BEER LEAGUE
           </h1>
           <div class="w-full flex items-center justify-between gap-2 mt-2 flex-wrap">
-            <!-- 메인화면 상단 헤더 전용: 효과 25번 플래티넘 백금 플래시 (크기 5% 축소) -->
             <button type="button" onclick="event.stopPropagation(); openIntroSplash();" title="대문 화면으로 이동"
               class="gold-hex-badge-wrap gold-hex-badge-header h-[25px] sm:h-[27px] px-[15px] sm:px-[17px] shrink-0 cursor-pointer hover:brightness-105 active:scale-95 transition bg-transparent border-0">
               <svg class="gold-hex-svg" viewBox="0 0 176 26" preserveAspectRatio="none" aria-hidden="true">
@@ -905,6 +872,9 @@
         </div>
       </div>
 
+      <!-- 모든 정규리그 예정 경기가 종료되면 자동 생성되는 4강 플레이오프 대진표 영역 -->
+      <div id="schedulePlayoffBracketBox" class="hidden"></div>
+
       <div id="scheduleTeamFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       <div id="scheduleCardsList" class="space-y-3.5"></div>
     </section>
@@ -921,7 +891,6 @@
         </button>
       </div>
 
-      <!-- 스케이터 테이블 -->
       <div class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-extrabold text-kibl-gold flex items-center gap-1.5">
@@ -954,7 +923,6 @@
         </div>
       </div>
 
-      <!-- 골리 테이블 (추후 재적용을 위해 숨김 처리) -->
       <div class="hidden space-y-2 pt-2">
         <h3 class="text-sm font-extrabold text-sky-400 flex items-center gap-1.5">
           <span>🥅</span> 골리 세이브율 순위 (Goalies)
@@ -1004,7 +972,6 @@
         </button>
         <div id="teamDetailQuickNav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
       </div>
-
       <div id="teamDetailContent" class="space-y-5"></div>
     </section>
 
@@ -1025,10 +992,8 @@
         </div>
       </div>
 
-      <!-- 구단별 선택 드롭다운 박스 -->
       <div id="managePlayersTeamFilterBar" class="bg-kibl-card border border-kibl-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm"></div>
 
-      <!-- 등록 선수 전체 로스터 테이블 -->
       <div class="bg-kibl-card border border-kibl-border rounded-3xl overflow-hidden shadow-xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -1058,7 +1023,6 @@
         </div>
       </div>
 
-      <!-- 리그 공식 로고 설정 -->
       <div class="bg-kibl-card border border-kibl-gold/40 rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="text-xs font-extrabold text-kibl-gold flex items-center gap-1.5">
@@ -1087,7 +1051,6 @@
         </div>
       </div>
 
-      <!-- 신규 참가 팀 추가 -->
       <div class="bg-kibl-card border border-kibl-gold/35 rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="text-xs font-extrabold text-kibl-gold flex items-center gap-1.5">
           <span>➕</span> 신규 참가 팀 추가
@@ -1237,7 +1200,6 @@
               </div>
             </div>
 
-            <!-- 출전 골리 선택 및 삭제 -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <div>
                 <div class="flex items-center justify-between mb-1">
@@ -1272,7 +1234,6 @@
               </select>
             </div>
 
-            <!-- 득점(G) & 어시스트(A) 입력 및 삭제 영역 -->
             <div class="pt-3 border-t border-kibl-border/80 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div>
@@ -1301,7 +1262,7 @@
     </div>
   </div>
 
-  <!-- ==================== 모달 3: 선수 등록 / 수정 (기본 로스터 정보 전용) ==================== -->
+  <!-- ==================== 모달 3: 선수 등록 / 수정 ==================== -->
   <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="bg-kibl-card border border-kibl-border rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-kibl-border pb-3">
@@ -1470,6 +1431,77 @@
     </div>
   </div>
 
+  <!-- ==================== 모달 8: 4강 플레이오프 경기 입력/수정 모달 (Admin Only) ==================== -->
+  <div id="playoffMatchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-kibl-card border border-kibl-gold/45 rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-kibl-border pb-3">
+        <h3 id="poModalTitle" class="font-black text-base text-white">플레이오프 경기 입력</h3>
+        <button type="button" onclick="closeModal('playoffMatchModal')" class="w-8 h-8 rounded-full bg-kibl-elevated text-gray-400 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="submitPlayoffMatchForm(event)" class="space-y-3.5">
+        <input type="hidden" id="poMatchKey" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-400 mb-1">경기 날짜</label>
+            <input type="date" id="poDate" required class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm text-white focus:border-kibl-gold focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-400 mb-1">페이스오프 시간</label>
+            <input type="time" id="poTime" value="22:30" required class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm text-white focus:border-kibl-gold focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1">빙상장</label>
+          <input type="text" id="poRink" placeholder="예: 제니스 1링크" required class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm text-white focus:border-kibl-gold focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1">경기 진행 상태</label>
+          <select id="poStatus" onchange="togglePoScoreBox()" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm font-bold text-white focus:border-kibl-gold focus:outline-none">
+            <option value="UPCOMING">예정 경기 (UPCOMING)</option>
+            <option value="FINAL">경기 종료 (FINAL · 승자 확정)</option>
+          </select>
+        </div>
+        <div class="bg-kibl-bg border border-kibl-border rounded-2xl p-3.5 space-y-3">
+          <div class="grid grid-cols-11 items-center gap-2 text-center">
+            <div class="col-span-5">
+              <div id="poTeamALabel" class="font-black text-sm text-kibl-gold truncate">상위 시드</div>
+            </div>
+            <div class="col-span-1 font-black text-gray-500">VS</div>
+            <div class="col-span-5">
+              <div id="poTeamBLabel" class="font-black text-sm text-sky-400 truncate">하위 시드</div>
+            </div>
+          </div>
+          <div id="poScoreBox" class="hidden space-y-3 pt-1">
+            <div class="grid grid-cols-11 items-center gap-2">
+              <div class="col-span-5">
+                <input type="number" id="poScoreA" min="0" max="50" value="0" oninput="togglePoTieWinnerBox()" class="w-full bg-kibl-card border border-kibl-border rounded-xl py-2 text-center font-display font-black text-xl text-white" />
+              </div>
+              <div class="col-span-1 text-center font-bold text-gray-400">:</div>
+              <div class="col-span-5">
+                <input type="number" id="poScoreB" min="0" max="50" value="0" oninput="togglePoTieWinnerBox()" class="w-full bg-kibl-card border border-kibl-border rounded-xl py-2 text-center font-display font-black text-xl text-white" />
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+              <input type="checkbox" id="poIsOT" onchange="togglePoTieWinnerBox(true)" class="rounded bg-kibl-card border-kibl-border text-kibl-gold focus:ring-0" />
+              <span>연장 / 슛아웃(OT/SO) 종료 경기</span>
+            </label>
+            <div id="poTieWinnerBox" class="hidden">
+              <label class="block text-[11px] font-bold text-amber-400 mb-1">슛아웃(SO) 승자 선택 (동점 시 필수)</label>
+              <select id="poTieWinner" class="w-full bg-kibl-elevated border border-amber-500/40 rounded-xl px-3 py-2 text-xs font-bold text-white focus:border-kibl-gold focus:outline-none">
+                <option value="A">상위 시드 승리</option>
+                <option value="B">하위 시드 승리</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('playoffMatchModal')" class="flex-1 py-2.5 rounded-xl bg-kibl-elevated text-gray-300 font-bold text-sm">취소</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-kibl-gold text-black font-black text-sm hover:bg-kibl-goldLight">저장 및 대진 반영</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== Firebase Realtime Database & Auth 앱 로직 ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1564,6 +1596,7 @@
       teams: 'KIBL_12TH_TEAMS_V1',
       matches: 'KIBL_12TH_MATCHES_V1',
       players: 'KIBL_12TH_PLAYERS_V1',
+      playoffs: 'KIBL_12TH_PLAYOFFS_V1',
       leagueLogo: 'KIBL_12TH_LEAGUE_LOGO_V1',
       myTeam: 'KIBL_12TH_MY_TEAM_V1'
     };
@@ -1625,6 +1658,7 @@
     let teams = [];
     let matches = [];
     let players = [];
+    let playoffData = { sf1: null, sf2: null, final: null };
     let draftMatchGoals = [];
     let leagueLogoUrl = '';
     let isAdmin = safeStorage.getSession('KIBL_ADMIN_UNLOCKED') === '1';
@@ -1650,7 +1684,6 @@
       resetNavAutoHideTimer();
     }
 
-    /* ==================== 전광판 숫자 카운트업 유틸 ==================== */
     function animateCountUpElements(rootEl = document) {
       rootEl.querySelectorAll('[data-countup]').forEach(el => {
         const target = Number(el.dataset.countup);
@@ -1838,7 +1871,7 @@
       window.addEventListener('popstate', (event) => {
         isHandlingPopState = true;
         try {
-          const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal'];
+          const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal', 'playoffMatchModal'];
           const activeModalId = openModals.find(id => {
             const el = document.getElementById(id);
             return el && !el.classList.contains('hidden');
@@ -1877,6 +1910,26 @@
           }
         } finally {
           isHandlingPopState = false;
+        }
+      });
+
+      ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal', 'playoffMatchModal'].forEach(mId => {
+        const mEl = document.getElementById(mId);
+        if (mEl) {
+          mEl.addEventListener('click', (e) => {
+            if (e.target === mEl) closeModal(mId);
+          });
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const openModals = ['playerDetailModal', 'matchModal', 'playerModal', 'adminModal', 'deleteConfirmModal', 'dbViewerModal', 'matchAlarmModal', 'pwaInstallModal', 'playoffMatchModal'];
+          const topId = openModals.find(id => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+          });
+          if (topId) closeModal(topId);
         }
       });
     }
@@ -2201,6 +2254,7 @@
       safeStorage.setLocal(LOCAL_KEYS.teams, JSON.stringify(teams));
       safeStorage.setLocal(LOCAL_KEYS.matches, JSON.stringify(matches));
       safeStorage.setLocal(LOCAL_KEYS.players, JSON.stringify(players));
+      safeStorage.setLocal(LOCAL_KEYS.playoffs, JSON.stringify(playoffData));
       safeStorage.setLocal(LOCAL_KEYS.leagueLogo, leagueLogoUrl || '');
     }
 
@@ -2209,15 +2263,18 @@
         const t = safeStorage.getLocal(LOCAL_KEYS.teams);
         const m = safeStorage.getLocal(LOCAL_KEYS.matches);
         const p = safeStorage.getLocal(LOCAL_KEYS.players);
+        const po = safeStorage.getLocal(LOCAL_KEYS.playoffs);
         const lLogo = safeStorage.getLocal(LOCAL_KEYS.leagueLogo);
         teams = t ? JSON.parse(t) : JSON.parse(JSON.stringify(INITIAL_TEAMS_SEED));
         matches = m ? JSON.parse(m) : JSON.parse(JSON.stringify(SEED_MATCHES));
         players = p ? JSON.parse(p) : JSON.parse(JSON.stringify(SEED_PLAYERS));
+        playoffData = po ? JSON.parse(po) : { sf1: null, sf2: null, final: null };
         leagueLogoUrl = lLogo || '';
       } catch (e) {
         teams = JSON.parse(JSON.stringify(INITIAL_TEAMS_SEED));
         matches = JSON.parse(JSON.stringify(SEED_MATCHES));
         players = JSON.parse(JSON.stringify(SEED_PLAYERS));
+        playoffData = { sf1: null, sf2: null, final: null };
         leagueLogoUrl = '';
       }
     }
@@ -2308,7 +2365,6 @@
       return [];
     }
 
-    /* ==================== 구단별 종료 경기(FINAL) 수 및 전적 계산 ==================== */
     function getTeamFinishedMatchCount(teamName) {
       if (!teamName) return 0;
       return matches.filter(m => m.status === 'FINAL' && (m.home === teamName || m.away === teamName)).length;
@@ -2853,7 +2909,8 @@
             await set(rootRef, {
               teams: Object.fromEntries(teams.map(t => [t.id, t])),
               matches: Object.fromEntries(matches.map(m => [m.id, m])),
-              players: Object.fromEntries(players.map(p => [p.id, p]))
+              players: Object.fromEntries(players.map(p => [p.id, p])),
+              playoffs: playoffData
             });
           }
 
@@ -2868,6 +2925,7 @@
                 }));
               }
               players = val.players ? Object.values(val.players) : [];
+              playoffData = val.playoffs || { sf1: null, sf2: null, final: null };
               leagueLogoUrl = val.leagueLogoUrl || '';
               saveLocalBackup();
               applyLeagueLogoDisplay();
@@ -3089,6 +3147,7 @@
                   <div class="min-w-0">
                     <div class="font-black text-white group-hover:text-kibl-gold tracking-tighter sm:tracking-normal whitespace-nowrap transition flex items-center gap-0.5">
                       <span>${r.team.name}</span>
+                      ${isPlayoff ? '<span class="ml-0.5 px-1 sm:px-1.5 py-[1px] rounded bg-kibl-gold/20 border border-kibl-gold/50 text-kibl-gold font-display font-black text-[8px] sm:text-[9px] leading-tight shrink-0">PO</span>' : ''}
                       ${isMyTeam ? '<span class="text-[9px] text-kibl-gold shrink-0">⭐</span>' : ''}
                     </div>
                     <div class="hidden sm:block text-[10px] font-display text-gray-400 truncate">${r.team.eng || ''}</div>
@@ -3265,6 +3324,8 @@
       const listEl = document.getElementById('scheduleCardsList');
       if (!listEl) return;
 
+      renderSchedulePlayoffBracket();
+
       const syncedMatchMap = getAutoSyncedMatchData();
 
       const filtered = matches
@@ -3275,8 +3336,15 @@
           : (b.date + b.time).localeCompare(a.date + a.time)
         );
 
+      const poBox = document.getElementById('schedulePlayoffBracketBox');
+      const hasPlayoffBracket = poBox && !poBox.classList.contains('hidden');
+
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="bg-kibl-card border border-kibl-border rounded-3xl p-8 text-center text-xs sm:text-sm text-gray-400">해당 조건의 경기가 없습니다.</div>`;
+        if (hasPlayoffBracket && matchStatusFilter === 'UPCOMING') {
+          listEl.innerHTML = '';
+        } else {
+          listEl.innerHTML = `<div class="bg-kibl-card border border-kibl-border rounded-3xl p-8 text-center text-xs sm:text-sm text-gray-400">해당 조건의 경기가 없습니다.</div>`;
+        }
         return;
       }
 
@@ -3489,6 +3557,250 @@
         `;
       }).join('');
     }
+
+    /* ==================== 4강 플레이오프 자동 대진표 (정규리그 전 경기 종료 시 자동 생성) ==================== */
+    function getResolvedPlayoffBracket() {
+      const standings = computeStandings();
+      const seed1 = standings[0]?.team?.name || '';
+      const seed2 = standings[1]?.team?.name || '';
+      const seed3 = standings[2]?.team?.name || '';
+      const seed4 = standings[3]?.team?.name || '';
+
+      const resolveOne = (key, teamA, teamB, seedA, seedB, defDate, defTime, defRink) => {
+        const saved = (playoffData && playoffData[key]) || {};
+        const teamMismatch = (saved.teamA && teamA && saved.teamA !== teamA) || (saved.teamB && teamB && saved.teamB !== teamB);
+        const status = (!teamMismatch && saved.status === 'FINAL' && teamA && teamB) ? 'FINAL' : 'UPCOMING';
+        const scoreA = status === 'FINAL' ? (Number(saved.scoreA) || 0) : 0;
+        const scoreB = status === 'FINAL' ? (Number(saved.scoreB) || 0) : 0;
+        const isOT = status === 'FINAL' ? (Boolean(saved.isOT) || scoreA === scoreB) : false;
+        const tieWinner = saved.tieWinner === 'B' ? 'B' : 'A';
+        let winner = '';
+        if (status === 'FINAL' && teamA && teamB) {
+          if (scoreA > scoreB) winner = teamA;
+          else if (scoreB > scoreA) winner = teamB;
+          else winner = tieWinner === 'B' ? teamB : teamA;
+        }
+        return {
+          key,
+          teamA,
+          teamB,
+          seedA,
+          seedB,
+          date: saved.date || defDate,
+          time: saved.time || defTime,
+          rink: saved.rink || defRink,
+          status,
+          scoreA,
+          scoreB,
+          isOT,
+          tieWinner,
+          winner
+        };
+      };
+
+      const sf1 = resolveOne('sf1', seed1, seed4, '정규 1위', '정규 4위', '2027-02-06', '22:30', '제니스 1링크');
+      const sf2 = resolveOne('sf2', seed2, seed3, '정규 2위', '정규 3위', '2027-02-07', '22:30', '제니스 1링크');
+      const fin = resolveOne('final', sf1.winner || '', sf2.winner || '', '준결승1 승자', '준결승2 승자', '2027-02-13', '22:30', '제니스 1링크');
+      return { sf1, sf2, final: fin };
+    }
+
+    function renderSchedulePlayoffBracket() {
+      const box = document.getElementById('schedulePlayoffBracketBox');
+      if (!box) return;
+
+      const upcomingCount = matches.filter(m => m.status === 'UPCOMING').length;
+      const finalCount = matches.filter(m => m.status === 'FINAL').length;
+      const isRegularFinished = matches.length > 0 && upcomingCount === 0 && finalCount > 0;
+
+      if (!isRegularFinished) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const { sf1, sf2, final: fin } = getResolvedPlayoffBracket();
+
+      const renderPoMatchCard = (mObj, title, badgeColor) => {
+        const isFinal = mObj.status === 'FINAL';
+        const ready = Boolean(mObj.teamA && mObj.teamB);
+        const aWon = isFinal && mObj.winner === mObj.teamA;
+        const bWon = isFinal && mObj.winner === mObj.teamB;
+
+        return `
+          <div class="bg-kibl-bg/90 border ${isFinal ? 'border-kibl-gold/55' : 'border-kibl-border'} rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-black ${badgeColor}">${title}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-gray-400 font-bold">${mObj.date} · ${mObj.time}</span>
+                ${(isAdmin && ready) ? `
+                  <button type="button" onclick="openPlayoffMatchModal('${mObj.key}')"
+                    class="px-2 py-0.5 rounded-lg bg-kibl-gold text-black font-black text-[10px] hover:bg-kibl-goldLight transition">
+                    입력/수정
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl ${aWon ? 'bg-kibl-gold/15 border border-kibl-gold/40' : 'bg-kibl-card/80'}">
+                <div ${mObj.teamA ? `onclick="openTeamDetail('${mObj.teamA}')" role="button"` : ''} class="flex items-center gap-2 min-w-0 ${mObj.teamA ? 'cursor-pointer group' : ''}">
+                  <span class="text-[10px] font-extrabold text-gray-400 shrink-0">${mObj.seedA}</span>
+                  ${mObj.teamA ? renderTeamLogo(mObj.teamA, 'w-6 h-6') : ''}
+                  <span class="font-black text-xs sm:text-sm ${mObj.teamA ? (aWon ? 'text-kibl-gold' : 'text-white group-hover:text-kibl-gold') : 'text-gray-500'} whitespace-nowrap truncate transition">
+                    ${mObj.teamA || '준결승 1경기 승자 대기'}
+                  </span>
+                </div>
+                <span class="font-display font-black text-base ${aWon ? 'text-kibl-gold' : 'text-gray-400'} shrink-0">
+                  ${isFinal ? mObj.scoreA : '-'}
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl ${bWon ? 'bg-kibl-gold/15 border border-kibl-gold/40' : 'bg-kibl-card/80'}">
+                <div ${mObj.teamB ? `onclick="openTeamDetail('${mObj.teamB}')" role="button"` : ''} class="flex items-center gap-2 min-w-0 ${mObj.teamB ? 'cursor-pointer group' : ''}">
+                  <span class="text-[10px] font-extrabold text-gray-400 shrink-0">${mObj.seedB}</span>
+                  ${mObj.teamB ? renderTeamLogo(mObj.teamB, 'w-6 h-6') : ''}
+                  <span class="font-black text-xs sm:text-sm ${mObj.teamB ? (bWon ? 'text-kibl-gold' : 'text-white group-hover:text-kibl-gold') : 'text-gray-500'} whitespace-nowrap truncate transition">
+                    ${mObj.teamB || '준결승 2경기 승자 대기'}
+                  </span>
+                </div>
+                <span class="font-display font-black text-base ${bWon ? 'text-kibl-gold' : 'text-gray-400'} shrink-0">
+                  ${isFinal ? mObj.scoreB : '-'}
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[10px] text-gray-400 pt-0.5">
+              <span>📍 ${mObj.rink}</span>
+              <span>${isFinal ? (mObj.isOT ? 'FINAL · OT/SO 종료' : 'FINAL · 종료') : (ready ? '대진 확정' : '준결승 결과 대기')}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="laser-card-shell gold-glow">
+          <div class="laser-card-beam-fallback" aria-hidden="true"></div>
+          <div class="laser-card-inner p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-kibl-border/70 pb-3">
+              <div>
+                <span class="text-[11px] font-black tracking-wider uppercase neon-blue-pulse flex items-center gap-1.5">
+                  <span>🏆</span> PLAYOFF BRACKET · 제12회 비어리그 4강 플레이오프 자동 대진표
+                </span>
+                <p class="text-[11px] text-gray-400 mt-0.5">정규리그 전 경기 종료 · 순위표 1~4위 자동 반영 (1위 vs 4위 / 2위 vs 3위)</p>
+              </div>
+              ${fin.winner ? `
+                <div class="px-3 py-1 rounded-full bg-kibl-gold text-black font-black text-xs shadow">
+                  👑 최종 우승: ${fin.winner}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${renderPoMatchCard(sf1, '준결승 1경기 (1위 vs 4위)', 'text-kibl-gold')}
+              ${renderPoMatchCard(sf2, '준결승 2경기 (2위 vs 3위)', 'text-sky-400')}
+            </div>
+
+            <div>
+              ${renderPoMatchCard(fin, '🏆 CHAMPIONSHIP FINAL · 결승전 (준결승1 승자 vs 준결승2 승자)', 'text-amber-300')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.openPlayoffMatchModal = function (key) {
+      if (!isAdmin) return;
+      const bracket = getResolvedPlayoffBracket();
+      const m = bracket[key];
+      if (!m || !m.teamA || !m.teamB) {
+        showToast('⚠️ 준결승 승자가 먼저 확정되어야 결승전을 입력할 수 있습니다.');
+        return;
+      }
+      document.getElementById('poMatchKey').value = key;
+      document.getElementById('poModalTitle').textContent = key === 'sf1'
+        ? '준결승 1경기 (1위 vs 4위) 입력'
+        : key === 'sf2'
+          ? '준결승 2경기 (2위 vs 3위) 입력'
+          : '결승전 (CHAMPIONSHIP FINAL) 입력';
+      document.getElementById('poDate').value = m.date;
+      document.getElementById('poTime').value = m.time;
+      document.getElementById('poRink').value = m.rink;
+      document.getElementById('poStatus').value = m.status;
+      document.getElementById('poTeamALabel').textContent = `${m.teamA} (${m.seedA})`;
+      document.getElementById('poTeamBLabel').textContent = `${m.teamB} (${m.seedB})`;
+      document.getElementById('poScoreA').value = m.scoreA || 0;
+      document.getElementById('poScoreB').value = m.scoreB || 0;
+      document.getElementById('poIsOT').checked = Boolean(m.isOT);
+
+      const tieSel = document.getElementById('poTieWinner');
+      tieSel.options[0].text = `${m.teamA} (${m.seedA}) 슛아웃 승리`;
+      tieSel.options[1].text = `${m.teamB} (${m.seedB}) 슛아웃 승리`;
+      tieSel.value = m.tieWinner || 'A';
+
+      window.togglePoScoreBox();
+      window.togglePoTieWinnerBox();
+      openModal('playoffMatchModal');
+    };
+
+    window.togglePoScoreBox = function () {
+      const st = document.getElementById('poStatus')?.value;
+      const box = document.getElementById('poScoreBox');
+      if (box) box.classList.toggle('hidden', st !== 'FINAL');
+    };
+
+    window.togglePoTieWinnerBox = function (fromCheckbox = false) {
+      const scA = Number(document.getElementById('poScoreA')?.value) || 0;
+      const scB = Number(document.getElementById('poScoreB')?.value) || 0;
+      const otCb = document.getElementById('poIsOT');
+      const tieBox = document.getElementById('poTieWinnerBox');
+      if (!fromCheckbox && scA === scB) {
+        otCb.checked = true;
+      }
+      if (tieBox) {
+        tieBox.classList.toggle('hidden', !(scA === scB && otCb.checked));
+      }
+    };
+
+    window.submitPlayoffMatchForm = async function (e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const key = document.getElementById('poMatchKey').value;
+      if (!['sf1', 'sf2', 'final'].includes(key)) return;
+
+      const status = document.getElementById('poStatus').value;
+      const scoreA = status === 'FINAL' ? Math.max(0, Math.floor(Number(document.getElementById('poScoreA').value) || 0)) : null;
+      const scoreB = status === 'FINAL' ? Math.max(0, Math.floor(Number(document.getElementById('poScoreB').value) || 0)) : null;
+      const isTie = status === 'FINAL' && scoreA === scoreB;
+      const bracket = getResolvedPlayoffBracket();
+      const currentMatchInfo = bracket[key] || {};
+
+      playoffData[key] = {
+        teamA: currentMatchInfo.teamA || '',
+        teamB: currentMatchInfo.teamB || '',
+        date: document.getElementById('poDate').value || '2027-02-06',
+        time: document.getElementById('poTime').value || '22:30',
+        rink: document.getElementById('poRink').value.trim() || '제니스 1링크',
+        status,
+        scoreA,
+        scoreB,
+        isOT: status === 'FINAL' ? (isTie ? true : document.getElementById('poIsOT').checked) : false,
+        tieWinner: isTie ? document.getElementById('poTieWinner').value : 'A'
+      };
+
+      saveLocalBackup();
+      if (db) {
+        await set(ref(db, 'kibl_season12/playoffs'), playoffData);
+      }
+      closeModal('playoffMatchModal');
+      renderScheduleView();
+      const updated = getResolvedPlayoffBracket();
+      if (key === 'final' && updated.final?.winner) {
+        showToast(`👑 제12회 비어리그 최종 우승: [${updated.final.winner}] 확정!`);
+      } else {
+        showToast('🏆 플레이오프 경기 대진표가 업데이트되었습니다.');
+      }
+    };
 
     /* ==================== 탭 전환 / 팀 상세 / Firebase 운영진 인증 ==================== */
     window.switchTab = function (tabName, shouldScroll = true, recordHistory = true) {
@@ -3753,7 +4065,6 @@
       `;}).join('') || `<tr><td colspan="8" class="py-6 text-center text-xs text-gray-400">집계된 골리 기록이 없습니다.</td></tr>`;
     };
 
-    /* ==================== 관리자 전용 선수등록 탭 렌더링 ==================== */
     window.setManagePlayersTeamFilter = function (teamName) {
       managePlayersTeamFilter = teamName || 'ALL';
       renderManagePlayersView();
