@@ -401,18 +401,18 @@
       overflow: hidden;
       background: conic-gradient(
         from var(--laser-angle, 0deg),
-        rgba(212, 175, 55, 0.12) 0deg,
-        #D4AF37 55deg,
-        #FFFBEB 85deg,
+        rgba(244, 63, 94, 0.12) 0deg,
+        #F43F5E 55deg,
+        #FFE4E6 85deg,
         rgba(255, 255, 255, 0.08) 120deg,
         rgba(56, 189, 248, 0.12) 180deg,
         #0284C7 235deg,
         #7DD3FC 265deg,
         rgba(255, 255, 255, 0.08) 300deg,
-        rgba(212, 175, 55, 0.12) 360deg
+        rgba(244, 63, 94, 0.12) 360deg
       );
       animation: rotateLaserBorder 3s linear infinite;
-      box-shadow: 0 10px 28px -8px rgba(212, 175, 55, 0.35), 0 10px 28px -8px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 10px 28px -8px rgba(244, 63, 94, 0.42), 0 10px 28px -8px rgba(56, 189, 248, 0.35);
     }
     .laser-card-beam-fallback {
       position: absolute;
@@ -422,15 +422,15 @@
       aspect-ratio: 1 / 1;
       background: conic-gradient(
         from 0deg,
-        rgba(212, 175, 55, 0.12) 0deg,
-        #D4AF37 55deg,
-        #FFFBEB 85deg,
+        rgba(244, 63, 94, 0.12) 0deg,
+        #F43F5E 55deg,
+        #FFE4E6 85deg,
         transparent 120deg,
         rgba(56, 189, 248, 0.12) 180deg,
         #0284C7 235deg,
         #7DD3FC 265deg,
         transparent 300deg,
-        rgba(212, 175, 55, 0.12) 360deg
+        rgba(244, 63, 94, 0.12) 360deg
       );
       animation: fallbackSpinLaser 3s linear infinite;
       pointer-events: none;
@@ -769,41 +769,89 @@
   <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-2.5 sm:px-5 pt-3.5 sm:pt-4 space-y-5">
     <!-- ==================== TAB 1: 홈 / 순위표 (Standings) ==================== -->
     <section id="view-standings" class="view-section space-y-4">
-      <div class="bg-kibl-card border border-kibl-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="text-sm shrink-0">⭐</span>
-          <span class="text-xs font-extrabold text-gray-300 whitespace-nowrap">내 소속팀:</span>
-          <select id="myTeamSelector" onchange="setMyFavoriteTeam(this.value)"
-            class="bg-kibl-elevated border border-kibl-border rounded-xl px-2.5 py-1 text-xs font-black text-kibl-gold focus:border-kibl-gold focus:outline-none truncate max-w-[155px] sm:max-w-none">
-            <option value="ALL">전체 구단 보기</option>
-          </select>
-        </div>
-        <span id="myTeamStatusHint" class="text-[10px] sm:text-xs text-gray-400 truncate">선택 시 우리 팀 경기·순위 자동 강조</span>
+      <!-- 다음 예정 경기 섹션 헤더 (박스 바깥 상단) -->
+      <div class="flex items-center justify-between gap-2 px-1">
+        <span id="nextMatchHeaderTitle" class="text-sm sm:text-base font-black tracking-wide uppercase neon-blue-pulse flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]"></span>
+          NEXT PUCK DROP · 다음 예정 경기
+        </span>
+        <button type="button" onclick="switchTab('schedule')" class="text-xs text-gray-400 hover:text-kibl-gold font-bold shrink-0">전체 일정 →</button>
       </div>
 
       <!-- 다음 예정 경기 카드 -->
-      <div class="laser-card-shell gold-glow">
+      <div class="laser-card-shell gold-glow !mt-2">
         <div class="laser-card-beam-fallback" aria-hidden="true"></div>
-        <div class="laser-card-inner p-5 sm:p-6 min-h-[215px] sm:min-h-[240px] flex flex-col justify-between">
-          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.11] dark:opacity-[0.14]" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <line x1="300" y1="0" x2="300" y2="260" stroke="#F43F5E" stroke-width="4" stroke-dasharray="10 6" />
-            <line x1="165" y1="0" x2="165" y2="260" stroke="#64748B" stroke-width="3" />
-            <line x1="435" y1="0" x2="435" y2="260" stroke="#64748B" stroke-width="3" />
-            <circle cx="300" cy="130" r="64" fill="none" stroke="#64748B" stroke-width="2.5" />
-            <circle cx="300" cy="130" r="6" fill="#F43F5E" />
-            <circle cx="95" cy="65" r="34" fill="none" stroke="#F43F5E" stroke-width="2.2" />
-            <circle cx="95" cy="195" r="34" fill="none" stroke="#F43F5E" stroke-width="2.2" />
-            <circle cx="505" cy="65" r="34" fill="none" stroke="#F43F5E" stroke-width="2.2" />
-            <circle cx="505" cy="195" r="34" fill="none" stroke="#F43F5E" stroke-width="2.2" />
+        <div class="laser-card-inner p-5 sm:p-6 min-h-[195px] sm:min-h-[215px] flex flex-col justify-between">
+          <!-- 사실적인 규격 아이스하키 링크장 배경 SVG -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.15] dark:opacity-[0.20]" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="iceSurfaceGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.18"/>
+                <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.16"/>
+              </linearGradient>
+              <pattern id="iceScratches" width="120" height="60" patternUnits="userSpaceOnUse">
+                <path d="M10 15 Q35 8 60 18 M75 40 Q95 32 115 44 M20 48 Q45 42 70 50" fill="none" stroke="#E0F2FE" stroke-width="0.6" stroke-opacity="0.35"/>
+              </pattern>
+            </defs>
+
+            <!-- 1. 빙판 외곽 라운드 보드 -->
+            <rect x="14" y="12" width="572" height="236" rx="58" ry="58" fill="url(#iceSurfaceGrad)" stroke="#CBD5E1" stroke-width="3.5" />
+            <rect x="14" y="12" width="572" height="236" rx="58" ry="58" fill="url(#iceScratches)" />
+
+            <!-- 2. 양쪽 골 라인 (Goal Lines) -->
+            <line x1="66" y1="28" x2="66" y2="232" stroke="#EF4444" stroke-width="2" />
+            <line x1="534" y1="28" x2="534" y2="232" stroke="#EF4444" stroke-width="2" />
+
+            <!-- 3. 블루 라인 (Blue Lines) -->
+            <line x1="212" y1="14" x2="212" y2="246" stroke="#38BDF8" stroke-width="4.5" />
+            <line x1="388" y1="14" x2="388" y2="246" stroke="#38BDF8" stroke-width="4.5" />
+
+            <!-- 4. 센터 레드 라인 (Center Red Line) -->
+            <line x1="300" y1="14" x2="300" y2="246" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="10 7" />
+
+            <!-- 5. 중앙 페이스오프 서클 & 스팟 -->
+            <circle cx="300" cy="130" r="46" fill="none" stroke="#38BDF8" stroke-width="2.5" />
+            <circle cx="300" cy="130" r="5" fill="#38BDF8" />
+
+            <!-- 6. 심판 크리즈 (Referee Crease) -->
+            <path d="M276 248 A24 24 0 0 1 324 248" fill="none" stroke="#EF4444" stroke-width="1.8" />
+
+            <!-- 7. 왼쪽 엔드존 페이스오프 서클 2개 + 해시마크 -->
+            <g stroke="#EF4444" stroke-width="2" fill="none">
+              <circle cx="128" cy="70" r="32" />
+              <circle cx="128" cy="70" r="3.5" fill="#EF4444" />
+              <line x1="120" y1="34" x2="120" y2="41" /><line x1="136" y1="34" x2="136" y2="41" />
+              <line x1="120" y1="99" x2="120" y2="106" /><line x1="136" y1="99" x2="136" y2="106" />
+
+              <circle cx="128" cy="190" r="32" />
+              <circle cx="128" cy="190" r="3.5" fill="#EF4444" />
+              <line x1="120" y1="154" x2="120" y2="161" /><line x1="136" y1="154" x2="136" y2="161" />
+              <line x1="120" y1="219" x2="120" y2="226" /><line x1="136" y1="219" x2="136" y2="226" />
+            </g>
+
+            <!-- 9. 오른쪽 엔드존 페이스오프 서클 2개 + 해시마크 -->
+            <g stroke="#EF4444" stroke-width="2" fill="none">
+              <circle cx="472" cy="70" r="32" />
+              <circle cx="472" cy="70" r="3.5" fill="#EF4444" />
+              <line x1="464" y1="34" x2="464" y2="41" /><line x1="480" y1="34" x2="480" y2="41" />
+              <line x1="464" y1="99" x2="464" y2="106" /><line x1="480" y1="99" x2="480" y2="106" />
+
+              <circle cx="472" cy="190" r="32" />
+              <circle cx="472" cy="190" r="3.5" fill="#EF4444" />
+              <line x1="464" y1="154" x2="464" y2="161" /><line x1="480" y1="154" x2="480" y2="161" />
+              <line x1="464" y1="219" x2="464" y2="226" /><line x1="480" y1="219" x2="480" y2="226" />
+            </g>
+
+            <!-- 10. 왼쪽 골 크리스(파란색) & 골대 -->
+            <path d="M66 108 H78 A22 22 0 0 1 78 152 H66 Z" fill="#38BDF8" fill-opacity="0.45" stroke="#EF4444" stroke-width="1.8" />
+            <path d="M66 116 H52 C48 116 46 120 46 130 C46 140 48 144 52 144 H66" fill="none" stroke="#F8FAFC" stroke-width="2" />
+
+            <!-- 11. 오른쪽 골 크리스(파란색) & 골대 -->
+            <path d="M534 108 H522 A22 22 0 0 0 522 152 H534 Z" fill="#38BDF8" fill-opacity="0.45" stroke="#EF4444" stroke-width="1.8" />
+            <path d="M534 116 H548 C552 116 554 120 554 130 C554 140 552 144 548 144 H534" fill="none" stroke="#F8FAFC" stroke-width="2" />
           </svg>
 
-          <div class="relative z-10 flex items-center justify-between gap-2 mb-3">
-            <span id="nextMatchHeaderTitle" class="text-[11px] font-extrabold tracking-wider uppercase neon-blue-pulse flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]"></span>
-              NEXT PUCK DROP · 다음 예정 경기
-            </span>
-            <button type="button" onclick="switchTab('schedule')" class="text-xs text-gray-400 hover:text-kibl-gold font-bold shrink-0">전체 일정 →</button>
-          </div>
           <div id="nextMatchCard" class="relative z-10 my-auto py-1"></div>
         </div>
       </div>
@@ -1702,8 +1750,7 @@
       matches: 'KIBL_12TH_MATCHES_V1',
       players: 'KIBL_12TH_PLAYERS_V1',
       playoffs: 'KIBL_12TH_PLAYOFFS_V1',
-      leagueLogo: 'KIBL_12TH_LEAGUE_LOGO_V1',
-      myTeam: 'KIBL_12TH_MY_TEAM_V1'
+      leagueLogo: 'KIBL_12TH_LEAGUE_LOGO_V1'
     };
 
     const INITIAL_TEAMS_SEED = [
@@ -1768,8 +1815,7 @@
     let leagueLogoUrl = '';
     let isAdmin = safeStorage.getSession('KIBL_ADMIN_UNLOCKED') === '1';
     let currentTab = 'standings';
-    let myFavoriteTeam = safeStorage.getLocal(LOCAL_KEYS.myTeam) || 'ALL';
-    let scheduleTeamFilter = myFavoriteTeam;
+    let scheduleTeamFilter = 'ALL';
     let selectedDetailTeamName = null;
     let matchStatusFilter = 'UPCOMING';
     let skaterSortBy = 'P';
@@ -2151,11 +2197,6 @@
         .filter(m => m.status === 'UPCOMING')
         .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
-      if (myFavoriteTeam !== 'ALL') {
-        const myUpcoming = upcoming.filter(m => m.home === myFavoriteTeam || m.away === myFavoriteTeam);
-        if (myUpcoming.length) upcoming = myUpcoming;
-      }
-
       const nm = upcoming[0];
       if (!nm) return;
 
@@ -2207,37 +2248,6 @@
     window.openPwaInstallGuide = function () {
       openModal('pwaInstallModal');
     };
-
-    window.setMyFavoriteTeam = function (teamName) {
-      myFavoriteTeam = teamName || 'ALL';
-      safeStorage.setLocal(LOCAL_KEYS.myTeam, myFavoriteTeam);
-      scheduleTeamFilter = myFavoriteTeam;
-      syncMyTeamSelectUI();
-      renderStandingsView();
-      renderScheduleView();
-      if (myFavoriteTeam !== 'ALL') {
-        showToast(`⭐ [${myFavoriteTeam}] 구단이 내 소속팀으로 고정되었습니다.`);
-      } else {
-        showToast('전체 구단 보기로 전환되었습니다.');
-      }
-    };
-
-    function syncMyTeamSelectUI() {
-      const sel = document.getElementById('myTeamSelector');
-      const hint = document.getElementById('myTeamStatusHint');
-      if (!sel) return;
-      sel.innerHTML = `<option value="ALL">전체 구단 보기</option>` +
-        teams.map(t => `<option value="${t.name}">⭐ ${t.name}</option>`).join('');
-      if (myFavoriteTeam !== 'ALL' && !teams.some(t => t.name === myFavoriteTeam)) {
-        myFavoriteTeam = 'ALL';
-      }
-      sel.value = myFavoriteTeam;
-      if (hint) {
-        hint.textContent = myFavoriteTeam !== 'ALL'
-          ? `${myFavoriteTeam} 다음 경기 & 순위 강조 중`
-          : '선택 시 우리 팀 경기·순위 자동 강조';
-      }
-    }
 
     function updateLocalVisitorFallback() {
       const todayKey = getKstTodayKey();
@@ -3053,7 +3063,6 @@
               saveLocalBackup();
               applyLeagueLogoDisplay();
               populateTeamSelects();
-              syncMyTeamSelectUI();
               renderAll();
             }
             updateSyncBadge('cloud');
@@ -3073,7 +3082,6 @@
       updateSyncBadge('local');
       updateLocalVisitorFallback();
       populateTeamSelects();
-      syncMyTeamSelectUI();
       syncAdminUI();
       setMatchStatusFilter('UPCOMING', false);
       setSkaterSortBy('P', false);
@@ -3188,17 +3196,7 @@
         .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
       const headerTitleEl = document.getElementById('nextMatchHeaderTitle');
-      if (myFavoriteTeam !== 'ALL') {
-        const myUpcoming = upcoming.filter(m => m.home === myFavoriteTeam || m.away === myFavoriteTeam);
-        if (myUpcoming.length) {
-          upcoming = myUpcoming;
-          if (headerTitleEl) {
-            headerTitleEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-kibl-gold shadow-[0_0_8px_#D4AF37]"></span> ⭐ ${myFavoriteTeam} · 다음 예정 경기`;
-          }
-        } else if (headerTitleEl) {
-          headerTitleEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]"></span> NEXT PUCK DROP · 다음 예정 경기`;
-        }
-      } else if (headerTitleEl) {
+      if (headerTitleEl) {
         headerTitleEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]"></span> NEXT PUCK DROP · 다음 예정 경기`;
       }
 
@@ -3254,13 +3252,12 @@
           const rank = idx + 1;
           const isPlayoff = rank <= 4;
           const isCutline = rank === 4 && standings.length > 4;
-          const isMyTeam = myFavoriteTeam !== 'ALL' && r.team.name === myFavoriteTeam;
           const rankBadgeClass = isPlayoff
             ? 'bg-kibl-gold/20 text-kibl-gold'
             : 'bg-kibl-elevated/70 text-gray-400';
 
           return `
-            <tr class="${isCutline ? 'po-cutline-row ' : ''}${isMyTeam ? 'bg-kibl-gold/15 hover:bg-kibl-gold/20' : 'hover:bg-kibl-elevated/40'} transition">
+            <tr class="${isCutline ? 'po-cutline-row ' : ''}hover:bg-kibl-elevated/40 transition">
               <td class="py-2.5 pl-1 pr-0 sm:pl-3 sm:pr-2 text-center font-display font-black">
                 <span class="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-lg ${rankBadgeClass} text-[10px] sm:text-xs">${rank}</span>
               </td>
@@ -3271,7 +3268,6 @@
                     <div class="font-black text-white group-hover:text-kibl-gold tracking-tighter sm:tracking-normal whitespace-nowrap transition flex items-center gap-0.5">
                       <span>${r.team.name}</span>
                       ${isPlayoff ? '<span class="ml-0.5 px-1 sm:px-1.5 py-[1px] rounded bg-kibl-gold/20 border border-kibl-gold/50 text-kibl-gold font-display font-black text-[8px] sm:text-[9px] leading-tight shrink-0">PO</span>' : ''}
-                      ${isMyTeam ? '<span class="text-[9px] text-kibl-gold shrink-0">⭐</span>' : ''}
                     </div>
                     <div class="hidden sm:block text-[10px] font-display text-gray-400 truncate">${r.team.eng || ''}</div>
                   </div>
@@ -5587,7 +5583,6 @@
       }
 
       populateTeamSelects();
-      syncMyTeamSelectUI();
       renderAll();
       showToast(`✅ [${newName}] 구단 정보가 저장되었습니다.`);
     };
@@ -5617,7 +5612,6 @@
 
       e.target.reset();
       populateTeamSelects();
-      syncMyTeamSelectUI();
       renderAll();
       showToast(`✅ 신규 구단 [${name}]이 추가되었습니다.`);
     };
@@ -5768,7 +5762,6 @@
         saveLocalBackup();
         closeModal('deleteConfirmModal');
         populateTeamSelects();
-        syncMyTeamSelectUI();
         renderAll();
         showToast(type === 'player-stat'
           ? '🗑️ 개인기록만 삭제되었습니다. (선수등록 명단은 보존됨)'
