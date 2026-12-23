@@ -3481,19 +3481,19 @@
         const periodRank = { '1P': 1, '2P': 2, '3P': 3, 'OT': 4, 'SO': 5 };
         const parseGoalSeconds = (t) => {
           const clean = (t || '').trim();
-          if (!clean) return Number.MAX_SAFE_INTEGER;
+          if (!clean) return -1;
           const parts = clean.split(':').map(Number);
           if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
             return parts[0] * 60 + parts[1];
           }
           const num = parseFloat(clean.replace(/[^0-9.]/g, ''));
-          return Number.isNaN(num) ? Number.MAX_SAFE_INTEGER : num;
+          return Number.isNaN(num) ? -1 : num;
         };
         const goals = [...syncedInfo.goals].sort((a, b) => {
           const pa = periodRank[(a.period || '1P').toUpperCase()] || 99;
           const pb = periodRank[(b.period || '1P').toUpperCase()] || 99;
           if (pa !== pb) return pa - pb;
-          return parseGoalSeconds(a.time) - parseGoalSeconds(b.time);
+          return parseGoalSeconds(b.time) - parseGoalSeconds(a.time);
         });
         const homeGoalie = syncedInfo.homeGoalie;
         const awayGoalie = syncedInfo.awayGoalie;
