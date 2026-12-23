@@ -2063,6 +2063,44 @@
       return { diffDays, isToday: false, label: `D+${Math.abs(diffDays)}`, hoursUntil };
     }
 
+    /* ==================== 경기 시간 경과 예정경기 자동 종료 처리 ==================== */
+    function isMatchTimePassed(m) {
+      if (!m || !m.date) return false;
+      const dt = parseKstMatchDateTime(m.date, m.time);
+      if (!dt) return false;
+      return Date.now() > dt.getTime();
+    }
+
+    function isScoreEntered(m) {
+      return m && m.status === 'FINAL' && m.homeScore !== null && m.homeScore !== undefined && m.homeScore !== '' && m.awayScore !== null && m.awayScore !== undefined && m.awayScore !== '';
+    }
+
+    function autoFinishExpiredUpcomingMatches() {
+      let changed = false;
+      matches = matches.map(m => {
+        if (m.status === 'UPCOMING' && isMatchTimePassed(m)) {
+          changed = true;
+          return {
+            ...m,
+            status: 'FINAL',
+            homeScore: null,
+            awayScore: null,
+            isOT: false,
+            shootoutWinner: null,
+            autoFinished: true
+          };
+        }
+        return m;
+      });
+      if (changed) {
+        saveLocalBackup();
+        if (db && isAdmin) {
+          set(ref(db, 'kibl_season12/matches'), Object.fromEntries(matches.map(m => [m.id, m])));
+        }
+      }
+      return changed;
+    }
+
     let currentAlarmMatch = null;
     let alarmMonitorTimer = null;
 
@@ -2466,12 +2504,12 @@
 
     function getTeamFinishedMatchCount(teamName) {
       if (!teamName) return 0;
-      return matches.filter(m => m.status === 'FINAL' && (m.home === teamName || m.away === teamName)).length;
+      return matches.filter(m => isScoreEntered(m) && (m.home === teamName || m.away === teamName)).length;
     }
 
     function getTeamFinishedStats(teamName) {
       if (!teamName) return { gp: 0, wins: 0, ga: 0, gaa: 0 };
-      const teamFinals = matches.filter(m => m.status === 'FINAL' && (m.home === teamName || m.away === teamName));
+      const teamFinals = matches.filter(m => isScoreEntered(m) && (m.home === teamName || m.away === teamName));
       let wins = 0;
       let ga = 0;
       teamFinals.forEach(m => {
@@ -2492,7 +2530,7 @@
     function getAutoSyncedMatchData() {
       const resultMap = {};
       const finalMatches = matches
-        .filter(m => m.status === 'FINAL')
+        .filter(m => isScoreEntered(m))
         .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
       finalMatches.forEach(m => {
@@ -2622,7 +2660,7 @@
         map[key][field] += 1;
       };
 
-      matches.filter(m => m.status === 'FINAL').forEach(m => {
+      matches.filter(m => isScoreEntered(m)).forEach(m => {
         const goals = normalizeMatchGoals(m.goals);
         goals.forEach(gl => {
           const team = gl.team || m.home;
@@ -2644,7 +2682,7 @@
         map[goalieId].ga += goalsAgainst;
       };
 
-      matches.filter(m => m.status === 'FINAL').forEach(m => {
+      matches.filter(m => isScoreEntered(m)).forEach(m => {
         const hs = Number(m.homeScore) || 0;
         const as = Number(m.awayScore) || 0;
         const isTie = hs === as;
@@ -2710,27 +2748,7 @@
         });
       });
 
-      Object.entries(autoMap).forEach(([key, stats]) => {
-        if (seenKeys.has(key)) return;
-        const [team, name] = key.split('__');
-        const teamFinishedGp = Math.max(1, getTeamFinishedMatchCount(team));
-        result.push({
-          id: 'auto_' + key,
-          name,
-          team,
-          pos: 'FW',
-          gp: teamFinishedGp,
-          baseG: 0,
-          baseA: 0,
-          autoG: stats.g,
-          autoA: stats.a,
-          totalG: stats.g,
-          totalA: stats.a,
-          totalP: stats.g + stats.a,
-          isAutoOnly: true
-        });
-      });
-
+      // 영구 삭제되어 로스터(players)에 없는 선수가 등번호 없이 팀현황·개인기록에 유령처럼 다시 나타나지 않도록 isAutoOnly 자동 추가 제거
       return result;
     }
 
@@ -3087,7 +3105,7 @@
       });
 
       const finalMatchesSorted = matches
-        .filter(m => m.status === 'FINAL')
+        .filter(m => isScoreEntered(m))
         .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
       finalMatchesSorted.forEach(m => {
@@ -3449,11 +3467,12 @@
 
       listEl.innerHTML = filtered.map((m, idx) => {
         const isFinal = m.status === 'FINAL';
-        const hs = Number(m.homeScore) || 0;
-        const as = Number(m.awayScore) || 0;
-        const isTie = isFinal && hs === as;
-        const homeWon = isFinal && (hs > as || (isTie && m.shootoutWinner !== 'AWAY'));
-        const awayWon = isFinal && !homeWon;
+        const hasScore = isScoreEntered(m);
+        const hs = hasScore ? (Number(m.homeScore) || 0) : null;
+        const as = hasScore ? (Number(m.awayScore) || 0) : null;
+        const isTie = hasScore && hs === as;
+        const homeWon = hasScore && (hs > as || (isTie && m.shootoutWinner !== 'AWAY'));
+        const awayWon = hasScore && !homeWon;
         const dday = !isFinal ? getMatchDdayInfo(m.date, m.time) : null;
 
         const syncedInfo = syncedMatchMap[m.id] || { goals: normalizeMatchGoals(m.goals), homeGoalie: null, awayGoalie: null };
@@ -3488,9 +3507,11 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-extrabold px-2.5 py-0.5 rounded-full ${
                   isFinal
-                    ? 'bg-kibl-elevated text-kibl-gold border border-kibl-gold/30'
+                    ? (hasScore
+                        ? 'bg-kibl-elevated text-kibl-gold border border-kibl-gold/30'
+                        : 'bg-amber-500/15 text-amber-300 border border-amber-500/40')
                     : 'bg-sky-500/15 text-sky-400 border border-sky-500/30'
-                }">${isFinal ? (m.isOT ? 'FINAL · OT/SO' : 'FINAL') : 'UPCOMING'}</span>
+                }">${isFinal ? (hasScore ? (m.isOT ? 'FINAL · OT/SO' : 'FINAL') : '종료 · 스코어 입력 대기') : 'UPCOMING'}</span>
                 <span class="font-bold text-gray-300">${m.date} · ${m.time}</span>
                 ${(!isFinal && dday && dday.label) ? `
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-black ${
@@ -3524,7 +3545,7 @@
               </div>
 
               <div class="col-span-3 flex justify-center">
-                ${isFinal ? `
+                ${isFinal ? (hasScore ? `
                   <div class="px-1 sm:px-2 py-1 flex items-center gap-1.5 sm:gap-2 font-display font-black text-xl sm:text-3xl">
                     <span class="text-[10px] sm:text-[11px] font-black px-1.5 py-0.5 rounded whitespace-nowrap ${
                       homeWon
@@ -3541,6 +3562,15 @@
                     }">${awayWon ? (m.isOT || isTie ? 'SO승' : '승') : (m.isOT || isTie ? 'SO패' : '패')}</span>
                   </div>
                 ` : `
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="px-2 py-0.5 font-display font-black text-lg sm:text-2xl text-amber-300">- : -</div>
+                    ${isAdmin ? `
+                      <button type="button" onclick="openMatchModal('${m.id}')" class="px-2 py-0.5 rounded-lg bg-kibl-gold text-black font-black text-[10px] hover:bg-kibl-goldLight transition whitespace-nowrap">
+                        스코어 입력
+                      </button>
+                    ` : `<span class="text-[10px] font-bold text-gray-400 whitespace-nowrap">결과 집계중</span>`}
+                  </div>
+                `) : `
                   <div class="px-2 py-1 font-display font-black text-base sm:text-lg text-sky-400">
                     VS
                   </div>
@@ -4657,6 +4687,7 @@
     }
 
     function renderAll() {
+      autoFinishExpiredUpcomingMatches();
       renderTeamLogoMarquee();
       renderStandingsView();
       renderScheduleView();
@@ -4669,7 +4700,16 @@
       }
       checkUpcomingMatch12hAlarm();
       if (!alarmMonitorTimer) {
-        alarmMonitorTimer = setInterval(checkUpcomingMatch12hAlarm, 60000);
+        alarmMonitorTimer = setInterval(() => {
+          const updated = autoFinishExpiredUpcomingMatches();
+          if (updated) {
+            renderStandingsView();
+            renderScheduleView();
+            renderPlayersView();
+            renderTeamsView();
+          }
+          checkUpcomingMatch12hAlarm();
+        }, 60000);
       }
     }
 
@@ -5671,7 +5711,8 @@
                 ...m,
                 homeGoalieId: m.homeGoalieId === id ? '' : m.homeGoalieId,
                 awayGoalieId: m.awayGoalieId === id ? '' : m.awayGoalieId,
-                goals: cleanedGoals
+                goals: cleanedGoals,
+                manualGoalsLocked: true
               };
             });
           }
