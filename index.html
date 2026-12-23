@@ -1169,8 +1169,8 @@
         <div>
           <label class="block text-xs font-bold text-gray-400 mb-1">경기 진행 상태</label>
           <select id="mStatus" onchange="toggleScoreArea()" class="w-full bg-kibl-bg border border-kibl-border rounded-xl px-3 py-2 text-sm font-bold text-white focus:border-kibl-gold focus:outline-none">
-            <option value="FINAL">종료 (스코어 확정)</option>
             <option value="UPCOMING">예정 경기</option>
+            <option value="FINAL">종료 (스코어 확정)</option>
           </select>
         </div>
 
@@ -1193,7 +1193,11 @@
             </div>
           </div>
 
-          <div id="mScoreBox" class="space-y-3 pt-1">
+          <div id="mUpcomingScoreLockHint" class="bg-kibl-card/70 border border-dashed border-kibl-border rounded-xl p-3 text-center text-[11px] text-gray-400">
+            ℹ️ 스코어 및 득점·어시스트는 <strong>[종료 결과]</strong> 탭의 종료된 경기(FINAL)에서만 입력·수정할 수 있습니다.
+          </div>
+
+          <div id="mScoreBox" class="hidden space-y-3 pt-1">
             <div class="grid grid-cols-11 items-center gap-2">
               <div class="col-span-5">
                 <input type="number" id="mHomeScore" min="0" max="50" value="0" oninput="onMatchScoreInputChanged()" class="w-full bg-kibl-card border border-kibl-border rounded-xl py-2 text-center font-display font-black text-xl text-white" />
@@ -1204,6 +1208,7 @@
               </div>
             </div>
 
+            <!-- 출전 골리 선택 및 삭제 -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <div>
                 <div class="flex items-center justify-between mb-1">
@@ -1238,6 +1243,7 @@
               </select>
             </div>
 
+            <!-- 득점(G) & 어시스트(A) 입력 및 삭제 영역 -->
             <div class="pt-3 border-t border-kibl-border/80 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div>
@@ -1266,7 +1272,7 @@
     </div>
   </div>
 
-  <!-- ==================== 모달 3: 선수 등록 / 수정 ==================== -->
+  <!-- ==================== 모달 3: 선수 등록 / 수정 (기본 로스터 정보 전용) ==================== -->
   <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="bg-kibl-card border border-kibl-border rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-kibl-border pb-3">
@@ -1719,7 +1725,7 @@
       { id: 'm06', date: '2026-11-28', time: '22:30', rink: '제니스 1링크', home: '아레스B', away: '의정부위니아', homeScore: 5, awayScore: 0, isOT: false, status: 'FINAL', goals: [] },
       { id: 'm07', date: '2026-12-01', time: '23:00', rink: '목동 아이스링크', home: '웨스트하키', away: '와이번즈', homeScore: 2, awayScore: 2, isOT: true, shootoutWinner: 'HOME', status: 'FINAL', goals: [] },
       { id: 'm08', date: '2026-12-12', time: '22:30', rink: '제니스 1링크', home: '오르카', away: '아레스B', homeScore: null, awayScore: null, isOT: false, status: 'UPCOMING', goals: [] },
-      { id: 'm09', date: '2026-12-13', time: '23:00', rink: '고양 어울림누리', home: '블랙나이츠', away: '크러쉬', homeScore: null, awayScore: null, isOT: false, status: 'UPCOMING', youtubeUrl: 'https://youtu.be/fcfyhHUEiuk?si=hutSFiGfTNhiD50j', goals: [] },
+      { id: 'm09', date: '2026-12-13', time: '23:00', rink: '고양 어울림누리', home: '블랙나이츠', away: '크러쉬', homeScore: null, awayScore: null, isOT: false, status: 'UPCOMING', goals: [] },
       { id: 'm10', date: '2026-12-19', time: '22:45', rink: '의정부 실내빙상장', home: '의정부위니아', away: '웨스트하키', homeScore: null, awayScore: null, isOT: false, status: 'UPCOMING', goals: [] },
       { id: 'm11', date: '2026-12-20', time: '23:15', rink: '목동 아이스링크', home: '오르카', away: '크러쉬', homeScore: null, awayScore: null, isOT: false, status: 'UPCOMING', goals: [] },
       { id: 'm12', date: '2026-12-26', time: '22:30', rink: '제니스 1링크', home: '아레스B', away: '블랙나이츠', homeScore: null, awayScore: null, isOT: false, status: 'UPCOMING', goals: [] },
@@ -3496,10 +3502,7 @@
         const homeGoalie = syncedInfo.homeGoalie;
         const awayGoalie = syncedInfo.awayGoalie;
         const hasPlayerSummary = isFinal && (goals.length > 0 || homeGoalie || awayGoalie);
-        const isBlackKnightsVsCrush = (m.home === '블랙나이츠' && m.away === '크러쉬') || (m.home === '크러쉬' && m.away === '블랙나이츠');
-        const resolvedYoutubeUrl = (m.youtubeUrl && m.youtubeUrl.trim())
-          ? m.youtubeUrl.trim()
-          : (isBlackKnightsVsCrush ? 'https://youtu.be/fcfyhHUEiuk?si=hutSFiGfTNhiD50j' : '');
+        const resolvedYoutubeUrl = (m.youtubeUrl && m.youtubeUrl.trim()) ? m.youtubeUrl.trim() : '';
 
         return `
           <div id="schedule_match_${m.id}" style="animation-delay:${Math.min(idx * 35, 280)}ms" class="animate-fade-up bg-kibl-card border border-kibl-border rounded-3xl p-4 sm:p-5 space-y-3 shadow-md transition-all duration-300">
@@ -4155,11 +4158,7 @@
           <td class="py-2.5 px-1.5 text-center font-display font-bold ${skaterSortBy === 'A' ? 'text-sky-300 bg-sky-500/10' : 'text-sky-400'}">${p.totalA}</td>
           <td class="py-2.5 px-2 text-center font-display font-black text-sm sm:text-base text-kibl-gold bg-kibl-gold/10">${p.totalP}</td>
           <td class="admin-only ${isAdmin ? '' : 'hidden'} py-2.5 pr-2 pl-1 text-center whitespace-nowrap">
-            ${!p.isAutoOnly ? `
-              <button type="button" onclick="askDelete('player-stat', '${p.id}', '${p.name}')" class="text-[11px] text-rose-400 hover:underline font-bold">기록삭제</button>
-            ` : `
-              <button type="button" onclick="askDelete('auto-player-stat', '${p.team}__${p.name}', '${p.name}')" class="text-[11px] text-rose-400 hover:underline font-bold">기록삭제</button>
-            `}
+            <button type="button" onclick="askDelete('player-stat', '${p.id}', '${p.name}')" class="text-[11px] text-rose-400 hover:underline font-bold">기록삭제</button>
           </td>
         </tr>
       `;}).join('') || `<tr><td colspan="8" class="py-6 text-center text-xs text-gray-400">집계된 스케이터 기록이 없습니다.</td></tr>`;
@@ -4562,9 +4561,7 @@
                       <td class="py-2.5 px-2 text-center font-display font-bold text-sky-400">${p.totalA}</td>
                       <td class="py-2.5 px-3 text-center font-display font-black text-sm sm:text-base text-kibl-gold bg-kibl-gold/10">${p.totalP}</td>
                       <td class="admin-only ${isAdmin ? '' : 'hidden'} py-2.5 pr-3 pl-1 text-center whitespace-nowrap">
-                        ${!p.isAutoOnly ? `
-                          <button type="button" onclick="openPlayerModal('${p.id}')" class="text-[11px] text-kibl-gold font-bold">수정</button>
-                        ` : `<span class="text-[10px] text-gray-500">경기자동</span>`}
+                        <button type="button" onclick="openPlayerModal('${p.id}')" class="text-[11px] text-kibl-gold font-bold">수정</button>
                       </td>
                     </tr>
                   `;}).join('') : `<tr><td colspan="7" class="py-6 text-center text-xs text-gray-400">등록된 스케이터 선수가 없습니다.</td></tr>`}
@@ -4926,8 +4923,7 @@
         document.getElementById('mDate').value = m.date;
         document.getElementById('mTime').value = m.time;
         document.getElementById('mRink').value = m.rink;
-        const isBKvsCrush = (m.home === '블랙나이츠' && m.away === '크러쉬') || (m.home === '크러쉬' && m.away === '블랙나이츠');
-        document.getElementById('mYoutubeUrl').value = m.youtubeUrl || (isBKvsCrush ? 'https://youtu.be/fcfyhHUEiuk?si=hutSFiGfTNhiD50j' : '');
+        document.getElementById('mYoutubeUrl').value = m.youtubeUrl || '';
         document.getElementById('mStatus').value = m.status;
         document.getElementById('mHome').value = m.home;
         document.getElementById('mAway').value = m.away;
@@ -4949,13 +4945,13 @@
           : (m.awayGoalieId || (synced?.awayGoalie?.id || 'NONE'));
         populateMatchGoalieDropdowns(effectiveHomeGoalieId, effectiveAwayGoalieId);
       } else {
-        document.getElementById('matchModalTitle').textContent = '새 경기 일정 / 결과 등록';
+        document.getElementById('matchModalTitle').textContent = '새 경기 일정 등록';
         editId.value = '';
         document.getElementById('mDate').value = '2026-12-09';
         document.getElementById('mTime').value = '23:00';
         document.getElementById('mRink').value = '제니스 1링크';
         document.getElementById('mYoutubeUrl').value = '';
-        document.getElementById('mStatus').value = 'FINAL';
+        document.getElementById('mStatus').value = 'UPCOMING';
         if (teams.length >= 2) {
           document.getElementById('mHome').value = teams[0].name;
           document.getElementById('mAway').value = teams[1].name;
@@ -5000,8 +4996,13 @@
     window.toggleScoreArea = function () {
       const status = document.getElementById('mStatus')?.value;
       const scoreBox = document.getElementById('mScoreBox');
+      const lockHint = document.getElementById('mUpcomingScoreLockHint');
+      const isFinal = status === 'FINAL';
       if (scoreBox) {
-        scoreBox.classList.toggle('hidden', status !== 'FINAL');
+        scoreBox.classList.toggle('hidden', !isFinal);
+      }
+      if (lockHint) {
+        lockHint.classList.toggle('hidden', isFinal);
       }
     };
 
@@ -5677,7 +5678,7 @@
       if (type === 'player-permanent') {
         if (titleEl) titleEl.textContent = '선수를 영구 삭제하시겠습니까?';
         if (labelEl) labelEl.textContent = `[${label}] 선수를 구단 로스터 및 리그 전체에서 영구 삭제합니다.`;
-      } else if (type === 'player-stat' || type === 'auto-player-stat') {
+      } else if (type === 'player-stat') {
         if (titleEl) titleEl.textContent = '개인 기록만 삭제하시겠습니까?';
         if (labelEl) labelEl.textContent = `[${label}] 선수의 개인기록만 초기화합니다. (선수등록 탭의 구단 명단은 보존됩니다)`;
       } else {
@@ -5760,27 +5761,6 @@
               await set(ref(db, 'kibl_season12/matches'), Object.fromEntries(matches.map(m => [m.id, m])));
             }
           }
-        } else if (type === 'auto-player-stat') {
-          const [pTeam, pName] = id.split('__');
-          matches = matches.map(m => {
-            const cleanedGoals = normalizeMatchGoals(m.goals)
-              .map(gl => {
-                if ((gl.team || m.home) !== pTeam) return gl;
-                return {
-                  ...gl,
-                  scorer: (gl.scorer || '').trim() === pName ? '' : gl.scorer,
-                  assist1: (gl.assist1 || '').trim() === pName ? '' : gl.assist1,
-                  assist2: (gl.assist2 || '').trim() === pName ? '' : gl.assist2
-                };
-              })
-              .filter(gl => (gl.scorer || '').trim() || (gl.assist1 || '').trim() || (gl.assist2 || '').trim());
-            return {
-              ...m,
-              goals: cleanedGoals,
-              manualGoalsLocked: true
-            };
-          });
-          if (db) await set(ref(db, 'kibl_season12/matches'), Object.fromEntries(matches.map(m => [m.id, m])));
         } else if (type === 'team') {
           teams = teams.filter(x => x.id !== id);
           if (db) await remove(ref(db, `kibl_season12/teams/${id}`));
@@ -5790,7 +5770,7 @@
         populateTeamSelects();
         syncMyTeamSelectUI();
         renderAll();
-        showToast(type === 'player-stat' || type === 'auto-player-stat'
+        showToast(type === 'player-stat'
           ? '🗑️ 개인기록만 삭제되었습니다. (선수등록 명단은 보존됨)'
           : '🗑️ 삭제가 완료되었습니다.');
       };
