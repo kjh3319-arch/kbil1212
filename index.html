@@ -3572,17 +3572,26 @@
       }
       container.innerHTML = draftMatchGoals.map((gl, idx) => {
         const activeTeam = (gl.team === home || gl.team === away) ? gl.team : home;
+        const activePeriod = gl.period || '1P';
         const roster = players.filter(p => p.team === activeTeam);
         const opts = (val, ph) => `<option value="">${ph}</option>` + roster.map(p => `<option value="${p.name}" ${val === p.name ? 'selected' : ''}>${p.number !== undefined && p.number !== '' && p.number !== null ? '#' + p.number + ' ' : ''}${p.name}</option>`).join('');
         return `
           <div class="bg-kibl-card border border-kibl-border rounded-xl p-2.5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
                 <span class="text-xs font-black text-kibl-gold shrink-0">#${idx + 1}</span>
                 <select onchange="updateMatchGoalField(${idx},'team',this.value)" class="bg-kibl-elevated border border-kibl-border rounded-lg px-2 py-1 text-xs font-black ${activeTeam === away ? 'text-sky-400' : 'text-kibl-gold'}">
                   <option value="${home}" ${activeTeam === home ? 'selected' : ''}>HOME · ${home}</option>
                   <option value="${away}" ${activeTeam === away ? 'selected' : ''}>AWAY · ${away}</option>
                 </select>
+                <select onchange="updateMatchGoalField(${idx},'period',this.value)" class="bg-kibl-elevated border border-kibl-border rounded-lg px-2 py-1 text-xs font-black text-white">
+                  <option value="1P" ${activePeriod === '1P' ? 'selected' : ''}>1P</option>
+                  <option value="2P" ${activePeriod === '2P' ? 'selected' : ''}>2P</option>
+                  <option value="3P" ${activePeriod === '3P' ? 'selected' : ''}>3P</option>
+                  <option value="OT" ${activePeriod === 'OT' ? 'selected' : ''}>OT</option>
+                  <option value="SO" ${activePeriod === 'SO' ? 'selected' : ''}>SO</option>
+                </select>
+                <input type="text" value="${(gl.time || '').replace(/"/g, '&quot;')}" oninput="updateMatchGoalField(${idx},'time',this.value)" placeholder="시간 (예: 05:12)" maxlength="8" class="w-24 bg-kibl-bg border border-kibl-border rounded-lg px-2 py-1 text-xs font-display font-bold text-white placeholder:text-gray-500 focus:border-kibl-gold focus:outline-none" />
               </div>
               <button type="button" onclick="removeMatchGoalRow(${idx})" class="text-xs text-rose-400 font-bold shrink-0">삭제</button>
             </div>
